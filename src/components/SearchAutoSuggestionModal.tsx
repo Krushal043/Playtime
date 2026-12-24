@@ -1,0 +1,275 @@
+'use client';
+
+import React, { useEffect, useRef, useMemo } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { Search, X, ArrowRight } from 'lucide-react';
+import { Product } from '@/types';
+import { ALL_PRODUCTS } from '@/data/products';
+
+interface SearchAutoSuggestionModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  query: string;
+  onQueryChange: (q: string) => void;
+  onSelectProduct?: (product: Product) => void;
+}
+
+// Clean showcase products matching the 5-column editorial look in the reference image
+const SHOWCASE_PRODUCTS: Array<{
+  id: string;
+  name: string;
+  category: string;
+  basePrice: number;
+  originalPrice: number;
+  image: string;
+  keywords: string[];
+}> = [
+  {
+    id: 'pt-extend-spray',
+    name: "EXTEND LONG LAST DELAY SPRAY (50G)",
+    category: "extend",
+    basePrice: 499,
+    originalPrice: 699,
+    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&auto=format&fit=crop&q=80",
+    keywords: ['spray', 'delay', 'extend', 'last longer', 'timing', 'clove', 'eugenol'],
+  },
+  {
+    id: 'pt-shilajit-gold',
+    name: "PURE HIMALAYAN SHILAJIT GOLD RESIN",
+    category: "supplements",
+    basePrice: 999,
+    originalPrice: 1399,
+    image: "https://images.unsplash.com/photo-1617897903246-719242758050?w=600&auto=format&fit=crop&q=80",
+    keywords: ['shilajit', 'gold', 'vitality', 'testosterone', 'stamina', 'energy', 'resin', 'swarna'],
+  },
+  {
+    id: 'pt-power-duo-bundle',
+    name: "THE POWER DUO BEDROOM KIT",
+    category: "couples",
+    basePrice: 1299,
+    originalPrice: 1999,
+    image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&auto=format&fit=crop&q=80",
+    keywords: ['kit', 'bundle', 'couple', 'duo', 'power duo', 'gift', 'date night'],
+  },
+  {
+    id: 'pt-organic-glide',
+    name: "SILK TOUCH ORGANIC ALOE GLIDE (100ML)",
+    category: "lubes",
+    basePrice: 399,
+    originalPrice: 599,
+    image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&auto=format&fit=crop&q=80",
+    keywords: ['glide', 'lube', 'lubricant', 'aloe', 'organic', 'seaweed', 'moisture'],
+  },
+  {
+    id: 'pt-shilajit-gold-40g',
+    name: "HIMALAYAN SHILAJIT 40G VALUE JAR",
+    category: "supplements",
+    basePrice: 1699,
+    originalPrice: 2499,
+    image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&auto=format&fit=crop&q=80",
+    keywords: ['shilajit', '40g', 'value pack', 'gold', 'resin', 'brass spoon', 'stamina'],
+  },
+];
+
+export default function SearchAutoSuggestionModal({
+  isOpen,
+  onClose,
+  query,
+  onQueryChange,
+  onSelectProduct,
+}: SearchAutoSuggestionModalProps) {
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Auto-focus input when opened
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 50);
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  // Handle ESC key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (isOpen) window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  // Filter products live
+  const matchingProducts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return SHOWCASE_PRODUCTS;
+
+    const filtered = SHOWCASE_PRODUCTS.filter((prod) => {
+      return (
+        prod.name.toLowerCase().includes(q) ||
+        prod.category.toLowerCase().includes(q) ||
+        prod.keywords.some((k) => k.toLowerCase().includes(q))
+      );
+    });
+
+    return filtered.length > 0 ? filtered : SHOWCASE_PRODUCTS;
+  }, [query]);
+
+  const handleSearchSubmit = (searchTerm?: string) => {
+    const term = (searchTerm ?? query).trim();
+    onClose();
+    if (term) {
+      router.push(`/?search=${encodeURIComponent(term)}#flagship-section`);
+    } else {
+      router.push('/#flagship-section');
+    }
+  };
+
+  const handleSelectProductItem = (productId: string) => {
+    onClose();
+    const actualProd = ALL_PRODUCTS.find((p) => p.id === productId);
+    if (actualProd && onSelectProduct) {
+      onSelectProduct(actualProd);
+    }
+    router.push(`/products/${productId}`);
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[150] flex flex-col justify-start">
+      
+      {/* Backdrop overlay covering below the search dropdown */}
+      <div 
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-200"
+        onClick={onClose}
+      />
+
+      {/* Main Full-Width Top Panel matching reference image */}
+      <div 
+        onClick={(e) => e.stopPropagation()}
+        className="relative z-10 w-full bg-white shadow-2xl border-b border-gray-200 animate-in slide-in-from-top-2 duration-200"
+      >
+        {/* ========================================================
+            TOP BAR: Label "Search", Text Input, Search Icon, X Icon
+           ======================================================== */}
+        <div className="w-full border-b border-gray-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-3">
+            <span className="text-[12px] text-gray-500 font-normal leading-none block mb-1">
+              Search
+            </span>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSearchSubmit();
+              }}
+              className="flex items-center justify-between gap-4"
+            >
+              <div className="flex-1">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => onQueryChange(e.target.value)}
+                  placeholder=""
+                  className="w-full text-xl sm:text-2xl font-normal text-black bg-transparent outline-none border-none p-0 focus:ring-0"
+                  autoComplete="off"
+                  spellCheck="false"
+                />
+              </div>
+
+              {/* Right Search & Close icons */}
+              <div className="flex items-center gap-5 text-gray-700 shrink-0">
+                <button
+                  type="submit"
+                  title="Search"
+                  className="hover:text-black transition-colors cursor-pointer p-0.5"
+                >
+                  <Search className="w-5 h-5 stroke-[1.5]" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  title="Close"
+                  className="hover:text-black transition-colors cursor-pointer p-0.5"
+                >
+                  <X className="w-6 h-6 stroke-[1.5]" />
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {/* ========================================================
+            PRODUCTS SECTION: 5-Card Horizontal Image Grid
+           ======================================================== */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-8">
+          <div className="text-[11px] font-medium uppercase tracking-widest text-gray-500 mb-4">
+            PRODUCTS
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+            {matchingProducts.slice(0, 5).map((product) => (
+              <div
+                key={product.id}
+                onClick={() => handleSelectProductItem(product.id)}
+                className="group cursor-pointer flex flex-col text-left"
+              >
+                {/* Full-bleed Portrait Image */}
+                <div className="relative w-full aspect-[3/4] bg-neutral-100 overflow-hidden">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                  />
+                </div>
+
+                {/* Uppercase Product Title & Price below image */}
+                <div className="pt-2.5 space-y-1">
+                  <h5 className="text-[11px] sm:text-xs font-bold uppercase tracking-tight text-black line-clamp-2 leading-tight group-hover:text-[#007BA7] transition-colors">
+                    {product.name}
+                  </h5>
+
+                  <p className="text-xs font-semibold text-gray-900">
+                    ₹{product.basePrice}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ========================================================
+            BOTTOM ACTION STRIP: SEARCH FOR "<QUERY>" ->
+           ======================================================== */}
+        <div
+          onClick={() => handleSearchSubmit()}
+          className="border-t border-gray-200 bg-white hover:bg-gray-50 transition-colors cursor-pointer"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-black">
+              {query.trim()
+                ? `SEARCH FOR "${query.toUpperCase()}"`
+                : 'EXPLORE ALL FORMULATIONS'}
+            </span>
+
+            <ArrowRight className="w-5 h-5 text-black" />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  );
+}

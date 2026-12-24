@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { ALL_PRODUCTS } from '@/data/products';
+import { BLOG_POSTS } from '@/data/blogPosts';
 import { connectToDatabase } from '@/lib/mongodb';
 import ProductModel from '@/models/Product';
 
@@ -60,5 +61,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...staticRoutes, ...productRoutes];
+  const blogRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: currentDate,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    ...BLOG_POSTS.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...staticRoutes, ...productRoutes, ...blogRoutes];
 }

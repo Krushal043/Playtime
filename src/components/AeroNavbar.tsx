@@ -8,6 +8,7 @@ import { ShoppingBag, User as UserIcon, Menu, X, Search, ShieldCheck } from 'luc
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import TopMarqueeBar from '@/components/TopMarqueeBar';
+import SearchAutoSuggestionModal from '@/components/SearchAutoSuggestionModal';
 import { CategoryType } from '@/types';
 
 export interface AeroNavbarProps {
@@ -43,6 +44,7 @@ export default function AeroNavbar({
   
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [localSearch, setLocalSearch] = useState(searchQuery);
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
 
   useEffect(() => {
     setLocalSearch(searchQuery);
@@ -99,28 +101,20 @@ export default function AeroNavbar({
 
           {/* Center: Search Bar + Nav Links */}
           <div className="hidden lg:flex items-center gap-6">
-            {/* Search Input Form */}
-            <form onSubmit={handleSearchSubmit} className="relative w-72 xl:w-80">
-              <input
-                type="text"
-                value={localSearch}
-                onChange={(e) => {
-                  setLocalSearch(e.target.value);
-                  if (pathname === '/' && onSearchChange) {
-                    onSearchChange(e.target.value);
-                  }
-                }}
-                placeholder="Search formulations, ingredients, concerns..."
-                className="w-full bg-white text-slate-800 placeholder:text-slate-400 text-xs font-medium pl-4 pr-10 py-2.5 rounded-full border border-slate-200/90 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#007BA7] transition-all"
-              />
-              <button
-                type="submit"
-                className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center cursor-pointer hover:bg-[#007BA7] transition-colors shadow-xs"
-                aria-label="Search"
-              >
-                <Search className="w-3.5 h-3.5" />
-              </button>
-            </form>
+            {/* Search Input Form / Modal Trigger */}
+            <div
+              onClick={() => setIsSearchModalOpen(true)}
+              className="relative w-72 xl:w-80 cursor-pointer group"
+            >
+              <div className="w-full bg-white text-slate-800 text-xs font-medium pl-4 pr-10 py-2.5 rounded-full border border-slate-200/90 shadow-sm flex items-center justify-between group-hover:border-[#007BA7] group-hover:ring-2 group-hover:ring-[#007BA7]/30 transition-all">
+                <span className={localSearch ? 'text-[#0A0A0A] font-bold truncate max-w-[200px]' : 'text-slate-400'}>
+                  {localSearch || 'Search formulations, concerns...'}
+                </span>
+                <div className="w-8 h-8 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center shrink-0 group-hover:bg-[#007BA7] transition-colors shadow-xs">
+                  <Search className="w-3.5 h-3.5" />
+                </div>
+              </div>
+            </div>
 
             {/* Navigation Links */}
             <nav className="flex items-center gap-5 xl:gap-6 text-xs font-bold text-slate-200">
@@ -148,14 +142,13 @@ export default function AeroNavbar({
                 <span>Ayurvedic Science</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#007BA7] transition-all duration-200 group-hover:w-full rounded-full" />
               </button>
-              <button
-                type="button"
-                onClick={() => scrollTo('blog-section')}
+              <Link
+                href="/blog"
                 className="hover:text-[#FF2D95] hover:scale-105 transition-all cursor-pointer relative py-1 group"
               >
                 <span>Journal</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FF2D95] transition-all duration-200 group-hover:w-full rounded-full" />
-              </button>
+              </Link>
               <button
                 type="button"
                 onClick={() => scrollTo('trust-strip')}
@@ -216,27 +209,23 @@ export default function AeroNavbar({
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-[#007BA7]/40 bg-[#0A0A0A]/98 backdrop-blur-2xl px-5 py-5 space-y-3 shadow-2xl animate-in slide-in-from-top-2 duration-200">
-          {/* Mobile Search Form */}
-          <form onSubmit={handleSearchSubmit} className="relative w-full mb-3">
-            <input
-              type="text"
-              value={localSearch}
-              onChange={(e) => {
-                setLocalSearch(e.target.value);
-                if (pathname === '/' && onSearchChange) {
-                  onSearchChange(e.target.value);
-                }
-              }}
-              placeholder="Search formulations..."
-              className="w-full bg-white text-slate-800 placeholder:text-slate-400 text-xs font-medium pl-4 pr-10 py-2.5 rounded-full border border-slate-200/90 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#007BA7]"
-            />
-            <button
-              type="submit"
-              className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center cursor-pointer hover:bg-[#007BA7] transition-colors"
-            >
-              <Search className="w-3.5 h-3.5" />
-            </button>
-          </form>
+          {/* Mobile Search Modal Trigger */}
+          <div
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setIsSearchModalOpen(true);
+            }}
+            className="relative w-full mb-3 cursor-pointer"
+          >
+            <div className="w-full bg-white text-slate-800 text-xs font-medium pl-4 pr-10 py-2.5 rounded-full border border-slate-200/90 shadow-sm flex items-center justify-between">
+              <span className={localSearch ? 'text-[#0A0A0A] font-bold truncate' : 'text-slate-400'}>
+                {localSearch || 'Search formulations, concerns...'}
+              </span>
+              <div className="w-8 h-8 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center">
+                <Search className="w-3.5 h-3.5" />
+              </div>
+            </div>
+          </div>
 
           <button
             type="button"
@@ -259,13 +248,13 @@ export default function AeroNavbar({
           >
             Ayurvedic Science
           </button>
-          <button
-            type="button"
-            onClick={() => scrollTo('blog-section')}
+          <Link
+            href="/blog"
+            onClick={() => setMobileMenuOpen(false)}
             className="block w-full text-left py-2 text-sm font-bold text-[#FF2D95] hover:text-white transition-colors"
           >
             Clinical Journal
-          </button>
+          </Link>
           <button
             type="button"
             onClick={() => scrollTo('trust-strip')}
@@ -305,6 +294,18 @@ export default function AeroNavbar({
           </div>
         </div>
       )}
+      {/* Search Auto-Suggestion Modal */}
+      <SearchAutoSuggestionModal
+        isOpen={isSearchModalOpen}
+        onClose={() => setIsSearchModalOpen(false)}
+        query={localSearch}
+        onQueryChange={(q) => {
+          setLocalSearch(q);
+          if (pathname === '/' && onSearchChange) {
+            onSearchChange(q);
+          }
+        }}
+      />
     </header>
   );
 }

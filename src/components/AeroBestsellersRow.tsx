@@ -22,6 +22,7 @@ export default function AeroBestsellersRow({
 }: AeroBestsellersRowProps) {
   const [favorites, setFavorites] = useState<Record<string, boolean>>({});
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
+  const [selectedPackIndexMap, setSelectedPackIndexMap] = useState<Record<string, number>>({});
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -35,7 +36,7 @@ export default function AeroBestsellersRow({
     setFavorites((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleAdd = (product: Product) => {
+  const handleAdd = (product: Product, selectedPack?: ProductPack) => {
     const fallbackPack = {
       packSize: 1,
       label: 'Single Pack',
@@ -43,7 +44,7 @@ export default function AeroBestsellersRow({
       originalPrice: product.originalPrice || Math.round((product.basePrice || 499) * 1.4),
       discount: 'Special Deal',
     };
-    const pack = (product.packs && product.packs[0]) || fallbackPack;
+    const pack = selectedPack || (product.packs && product.packs[0]) || fallbackPack;
     onAddToCart(product, pack);
 
     setAddedIds((prev) => ({ ...prev, [product.id]: true }));
@@ -115,14 +116,15 @@ export default function AeroBestsellersRow({
           </>
         ) : (
           products.map((product, idx) => {
-          const fallbackPack = {
+          const packs = product.packs && product.packs.length > 0 ? product.packs : [{
             packSize: 1,
             label: 'Single Pack',
             price: product.basePrice || 499,
             originalPrice: product.originalPrice || Math.round((product.basePrice || 499) * 1.4),
             discount: 'Special Deal',
-          };
-          const pack = (product.packs && product.packs[0]) || fallbackPack;
+          }];
+          const currentPackIdx = selectedPackIndexMap[product.id] ?? 0;
+          const pack = packs[currentPackIdx] || packs[0];
           const isFav = favorites[product.id];
           const isAdded = addedIds[product.id];
 
@@ -207,6 +209,37 @@ export default function AeroBestsellersRow({
                   <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5 font-medium">
                     {product.tagline}
                   </p>
+
+                  {/* Quick Pack Size Pills directly on Card */}
+                  {packs.length > 1 && (
+                    <div className="flex items-center gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
+                      <span className="text-[9px] font-black uppercase text-slate-400">Pack:</span>
+                      {packs.map((p, pIdx) => (
+                        <button
+                          key={p.packSize}
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setSelectedPackIndexMap((prev) => ({ ...prev, [product.id]: pIdx }));
+                          }}
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition-all ${
+                            currentPackIdx === pIdx
+                              ? 'bg-[#0A0A0A] text-white shadow-xs'
+                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          }`}
+                        >
+                          {p.packSize}x
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Stock Scarcity & Dispatch Alert */}
+                  <div className="flex items-center gap-1.5 mt-2 text-[10px] text-amber-700 font-bold bg-amber-50/80 px-2 py-0.5 rounded-md border border-amber-200/60">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                    <span>Only 6 left in stock • Same-day plain dispatch</span>
+                  </div>
                 </div>
               </div>
 
@@ -232,7 +265,7 @@ export default function AeroBestsellersRow({
                 {/* Add to Bag with ripple */}
                 <button
                   type="button"
-                  onClick={() => handleAdd(product)}
+                  onClick={() => handleAdd(product, pack)}
                   className={`ripple-container py-2 px-3.5 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all duration-300 active:scale-95 magnetic-btn btn-press-pulse ${
                     isAdded
                       ? 'bg-emerald-600 text-white'

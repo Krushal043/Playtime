@@ -18,14 +18,7 @@ export default function AeroHeroIsland({
   onShopClick,
   onQuizClick,
 }: AeroHeroIslandProps) {
-  // 3D tilt on the main island card
-  const { ref: islandRef, handlers: islandHandlers } = use3DTilt<HTMLDivElement>({
-    maxDeg: 6,
-    scale: 1.01,
-    perspective: 1200,
-  });
-
-  // 3D tilt on product image container
+  // 3D tilt ONLY on the product image stage
   const { ref: imgRef, handlers: imgHandlers } = use3DTilt<HTMLDivElement>({
     maxDeg: 14,
     scale: 1.04,
@@ -56,29 +49,32 @@ export default function AeroHeroIsland({
   }, []);
 
   return (
-    <section ref={sectionRef} className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-6 w-full">
-      {/* Grand Rounded Island Container with 3D tilt */}
-      <div
-        ref={islandRef}
-        {...islandHandlers}
-        className="relative rounded-[2.5rem] bg-white/80 backdrop-blur-2xl border border-white/95 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-[0_20px_50px_-10px_rgba(10,10,10,0.08),0_1px_3px_rgba(0,0,0,0.02)] card-3d-tilt"
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        {/* Shine overlay for 3D glass effect */}
-        <div className="card-3d-shine" />
-
+    <section ref={sectionRef} className="w-full pt-1 pb-4">
+      {/* Full Width Hero Banner Container (Solid & Static, No Hover Tilt) */}
+      <div className="relative w-full bg-white/85 backdrop-blur-2xl border-y border-white/95 px-4 sm:px-8 lg:px-16 py-8 sm:py-12 lg:py-16 overflow-hidden shadow-[0_15px_40px_-10px_rgba(10,10,10,0.06)]">
         {/* Ambient Radial Glows with parallax */}
         <div
           ref={blobRef1}
-          className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#007BA7]/10 rounded-full blur-3xl pointer-events-none -z-0"
+          className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#007BA7]/10 rounded-full blur-3xl pointer-events-none -z-0"
         />
         <div
           ref={blobRef2}
-          className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-[#FF2D95]/10 rounded-full blur-3xl pointer-events-none -z-0"
+          className="absolute bottom-0 left-10 w-[500px] h-[500px] bg-[#FF2D95]/10 rounded-full blur-3xl pointer-events-none -z-0"
         />
 
+        {/* Live Social Proof Floating Pill */}
+        <div className="absolute top-6 right-6 sm:right-12 z-20 hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-md">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" />
+          <span className="text-[11px] font-black text-[#0A0A0A]">
+            18 couples ordered in last 1 hr
+          </span>
+          <span className="text-[10px] text-slate-400 font-bold border-l border-slate-200 pl-2">
+            Mumbai • Delhi • Blr
+          </span>
+        </div>
+
         {/* Floating particles */}
-        {[...Array(6)].map((_, i) => (
+        {[...Array(8)].map((_, i) => (
           <div
             key={i}
             className="particle-float absolute rounded-full pointer-events-none"
@@ -87,8 +83,8 @@ export default function AeroHeroIsland({
                 width: `${4 + (i % 3) * 3}px`,
                 height: `${4 + (i % 3) * 3}px`,
                 background: i % 2 === 0 ? 'rgba(0,123,167,0.35)' : 'rgba(255,45,149,0.35)',
-                left: `${10 + i * 15}%`,
-                top: `${20 + (i % 3) * 20}%`,
+                left: `${8 + i * 12}%`,
+                top: `${15 + (i % 4) * 20}%`,
                 '--duration': `${4 + i * 0.7}s`,
                 '--delay': `${i * 0.6}s`,
               } as React.CSSProperties
@@ -96,7 +92,7 @@ export default function AeroHeroIsland({
           />
         ))}
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        <div className="max-w-[1500px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Left Hero Column: Typography & CTAs */}
           <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
@@ -195,6 +191,27 @@ export default function AeroHeroIsland({
                   className="object-contain p-6 sm:p-10 drop-shadow-2xl"
                   priority
                 />
+
+                {/* Interactive Floating Botanical Actives Badges */}
+                <div className="absolute top-8 left-3 z-30 group/herb cursor-pointer animate-float-slow">
+                  <div className="px-3 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#007BA7]/40 shadow-lg flex items-center gap-2 hover:scale-105 transition-all">
+                    <span className="text-sm">🌿</span>
+                    <div className="text-left">
+                      <p className="text-[10px] font-black text-[#0A0A0A] leading-tight">98% Pure Eugenol</p>
+                      <p className="text-[9px] text-[#007BA7] font-bold">Standardized Clove Satva</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="absolute bottom-16 left-4 z-30 group/herb2 cursor-pointer animate-float-alt">
+                  <div className="px-3 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#FF2D95]/40 shadow-lg flex items-center gap-2 hover:scale-105 transition-all">
+                    <span className="text-sm">⛰️</span>
+                    <div className="text-left">
+                      <p className="text-[10px] font-black text-[#0A0A0A] leading-tight">24K Gold Shilajit</p>
+                      <p className="text-[9px] text-[#FF2D95] font-bold">&gt;75% Fulvic Acid</p>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Gradient Bottom Shimmer */}

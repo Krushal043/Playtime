@@ -372,25 +372,52 @@ export default function CartDrawer(props: CartDrawerProps) {
                 <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
                   <div className="flex justify-between items-center mb-1.5 font-bold">
                     <span className="text-slate-700">
-                      {subtotal >= 999
-                        ? '🎉 You unlocked FREE Express Shipping!'
+                      {subtotal >= 1999
+                        ? '🎉 Level 3 Unlocked: VIP 10% Extra OFF + Free Gift!'
+                        : subtotal >= 1499
+                        ? `Add ₹${(1999 - subtotal).toLocaleString('en-IN')} for Level 3 (VIP 10% OFF)`
+                        : subtotal >= 999
+                        ? `Add ₹${(1499 - subtotal).toLocaleString('en-IN')} for Free Couple Play Guide`
                         : `Add ₹${(999 - subtotal).toLocaleString('en-IN')} more for FREE Express Shipping`}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-semibold">Min ₹999</span>
+                    <span className="text-[10px] text-slate-500 font-semibold">Tier Rewards</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+
+                  {/* 3-Tier Multi-Progress Bar */}
+                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden relative">
                     <div
-                      className="h-full bg-gradient-to-r from-[#007BA7] to-[#FF2D95] transition-all duration-300"
-                      style={{ width: `${Math.min(100, (subtotal / 999) * 100)}%` }}
+                      className="h-full bg-gradient-to-r from-[#007BA7] via-[#005f82] to-[#FF2D95] transition-all duration-300"
+                      style={{ width: `${Math.min(100, (subtotal / 1999) * 100)}%` }}
                     />
+                  </div>
+
+                  {/* Tier Milestones */}
+                  <div className="grid grid-cols-3 text-[9px] font-bold text-slate-500 mt-2 text-center">
+                    <div className={subtotal >= 999 ? 'text-emerald-700 font-black' : ''}>
+                      <span>₹999</span>
+                      <p>Free Ship</p>
+                    </div>
+                    <div className={subtotal >= 1499 ? 'text-emerald-700 font-black' : ''}>
+                      <span>₹1,499</span>
+                      <p>Free Guide</p>
+                    </div>
+                    <div className={subtotal >= 1999 ? 'text-[#FF2D95] font-black' : ''}>
+                      <span>₹1,999</span>
+                      <p>10% Extra</p>
+                    </div>
                   </div>
                 </div>
 
-                {/* Discretion Box Note */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 flex items-start gap-2 shadow-2xs">
-                  <Lock className="w-4 h-4 text-[#007BA7] mt-0.5 shrink-0" />
-                  <span>
-                    <strong>Discreet Billing Assured:</strong> Billed under &quot;PT Logistics&quot;. 100% confidential.
+                {/* Discretion Box Note with Packaging Toggle */}
+                <div className="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between gap-2 shadow-2xs">
+                  <div className="flex items-center gap-2">
+                    <EyeOff className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span className="text-[11px] font-bold">
+                      Zero outer brand markings. Unmarked Brown Box.
+                    </span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase">
+                    Included Free
                   </span>
                 </div>
               </>
@@ -434,6 +461,15 @@ export default function CartDrawer(props: CartDrawerProps) {
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Proceed To Discreet Checkout &rarr;</span>
+              </button>
+
+              {/* Instant 1-Click Pay (UPI Express Checkout) */}
+              <button
+                onClick={handleGoToCheckout}
+                className="w-full py-2.5 px-3 rounded-full bg-slate-900 hover:bg-black text-white text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer border border-slate-700/80 shadow-md transition-all active:scale-98"
+              >
+                <span className="text-[#38bdf8]">⚡ Instant UPI 1-Click Pay</span>
+                <span className="text-[10px] text-slate-400 font-bold">(GPay / PhonePe / Paytm)</span>
               </button>
             </div>
           )}

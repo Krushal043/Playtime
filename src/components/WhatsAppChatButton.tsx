@@ -65,6 +65,13 @@ export default function WhatsAppChatButton() {
     window.open(`https://wa.me/919876543210?text=${text}`, '_blank');
   };
 
+  const handleConsultDoctorWhatsApp = () => {
+    const text = encodeURIComponent(
+      'Namaste Dr. Sharma! I am requesting a 100% confidential Ayurvedic intimacy consultation regarding dosage, timing, and discreet home delivery.'
+    );
+    window.open(`https://wa.me/919876543210?text=${text}`, '_blank');
+  };
+
   const handleInstagram = () => {
     window.open('https://instagram.com/playtime.wellness', '_blank');
   };
@@ -235,10 +242,10 @@ export default function WhatsAppChatButton() {
         {/* WhatsApp Floating Button */}
         <div className="relative group animate-float-alt">
           <button
-            onClick={() => handleWhatsApp()}
+            onClick={() => handleConsultDoctorWhatsApp()}
             className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/40 hover:shadow-[#25D366]/70 hover:scale-115 hover:rotate-3 active:scale-90 transition-all duration-300 cursor-pointer border-2 border-white/40"
-            title="Chat on WhatsApp"
-            aria-label="Chat on WhatsApp"
+            title="Confidential Doctor WhatsApp Consultation"
+            aria-label="Confidential Doctor WhatsApp Consultation"
           >
             <MessageCircle className="w-5 h-5 fill-white transition-transform duration-300 group-hover:scale-110" />
             <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
@@ -249,7 +256,8 @@ export default function WhatsAppChatButton() {
 
           {/* Desktop Hover Tooltip with Smooth Slide Transition */}
           <div className="absolute left-full ml-3 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/95 border border-white/15 text-white text-[11px] font-bold shadow-xl whitespace-nowrap backdrop-blur-md pointer-events-none transition-all duration-300 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0">
-            <span>WhatsApp Advisor</span>
+            <span className="text-emerald-400">Dr. Sharma</span>
+            <span>(BAMS, 14y exp) &bull; 1-on-1 WhatsApp</span>
           </div>
         </div>
 

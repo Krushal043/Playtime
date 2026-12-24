@@ -269,6 +269,11 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   </Link>
                 </li>
                 <li>
+                  <Link href="/blog" className="hover:text-[#007BA7] transition-colors font-bold text-[#0A0A0A]">
+                    Clinical Journal
+                  </Link>
+                </li>
+                <li>
                   <button
                     type="button"
                     onClick={() => scrollTo('tech-grid')}

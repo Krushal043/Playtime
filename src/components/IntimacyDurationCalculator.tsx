@@ -23,19 +23,19 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
   const recommendedPack = recommendedProduct.packs[0];
 
   return (
-    <section className="py-16 sm:py-20 relative overflow-hidden text-[#0a193d]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+    <section id="intimacy-duration-calculator" className="py-12 sm:py-16 relative overflow-hidden text-[#0A0A0A] max-w-7xl mx-auto px-4 sm:px-6">
+      <div>
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-black uppercase tracking-wider mb-4 shadow-2xs">
-            <Clock className="w-4 h-4 text-blue-600" />
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007BA7]/10 border border-[#007BA7]/30 text-[#007BA7] text-xs font-black uppercase tracking-wider mb-3 shadow-2xs">
+            <Clock className="w-4 h-4 text-[#007BA7]" />
             Interactive Clinical Estimation
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0a193d] tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight mb-2">
             Calculate Your Intimacy Timeline
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
             Discover how metered micro-dose absorption extends pleasure and synchronizes climax for both partners without numbness or transfer.
           </p>
         </div>
@@ -64,7 +64,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
                 step="1"
                 value={currentMinutes}
                 onChange={(e) => setCurrentMinutes(Number(e.target.value))}
-                className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600"
+                className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#FF2D95]"
               />
 
               <div className="flex justify-between text-[11px] text-slate-500 font-bold mt-2">

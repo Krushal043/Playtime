@@ -25,8 +25,8 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
   const sprayPrice = sprayProduct.packs[selectedSprayPack].price;
   const bulletPrice = includeBullet ? bulletProduct.packs[0].price : 0;
   const rawTotal = sprayPrice + bulletPrice;
-  // 15% custom bundle savings if both selected
-  const bundleDiscount = includeBullet ? Math.round(rawTotal * 0.15) : 0;
+  // 35% custom bundle savings if both selected
+  const bundleDiscount = includeBullet ? Math.round(rawTotal * 0.35) : 0;
   const bundlePrice = rawTotal - bundleDiscount;
 
   const handleAddBundleToCart = () => {
@@ -41,20 +41,20 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
   };
 
   return (
-    <section className="py-16 sm:py-24 relative overflow-hidden text-[#0a193d]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+    <section id="custom-bundle-builder" className="py-12 sm:py-16 relative overflow-hidden text-[#0A0A0A] max-w-7xl mx-auto px-4 sm:px-6">
+      <div>
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-black uppercase tracking-wider mb-4 shadow-2xs">
-            <Gift className="w-4 h-4 text-blue-600" />
-            Custom Couple Kit Builder &bull; Save 15%
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007BA7]/10 border border-[#007BA7]/30 text-[#007BA7] text-xs font-black uppercase tracking-wider mb-3 shadow-2xs">
+            <Gift className="w-4 h-4 text-[#007BA7]" />
+            1-Click Couple Kit Builder &bull; Save 35% Flat
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0a193d] tracking-tight mb-4">
-            Build Your Custom Bedroom Box
+          <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight mb-2">
+            Build Your Custom Couple Bedroom Box
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-            Mix and match your preferred metered endurance spray, stimulation device, and free VIP keepsake accessories into a single plain-box delivery.
+          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
+            Mix and match your preferred metered endurance spray and pure Himalayan Shilajit Gold into a single plain-box delivery.
           </p>
         </div>
 
@@ -230,10 +230,10 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
 
               {/* Bundle Discount Callout */}
               {includeBullet && (
-                <div className="p-3 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-between text-xs text-rose-200 mb-6">
+                <div className="p-3 rounded-xl bg-[#FF2D95]/20 border border-[#FF2D95]/30 flex items-center justify-between text-xs text-rose-200 mb-6">
                   <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-rose-400" />
-                    <span className="font-bold">15% Duo Synergy Discount</span>
+                    <Tag className="w-4 h-4 text-[#FF2D95]" />
+                    <span className="font-bold">35% Duo Synergy Discount Applied</span>
                   </div>
                   <span className="font-black">-₹{bundleDiscount}</span>
                 </div>
@@ -262,9 +262,9 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
               <button
                 type="button"
                 onClick={handleAddBundleToCart}
-                className="w-full py-4 rounded-full btn-navy-red text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-xl transition-all"
+                className="w-full py-4 rounded-full btn-gradient text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-xl transition-all"
               >
-                <span>Add Custom Box To Bag &rarr;</span>
+                <span>Add Custom Box To Bag (Save 35%) &rarr;</span>
               </button>
 
               <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400 mt-2 font-medium">

@@ -19,6 +19,21 @@ export default function AeroSearchCategoryBar({
   onSelectCategory,
   onOpenDoctor,
 }: AeroSearchCategoryBarProps) {
+  const [isSticky, setIsSticky] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      // Sticky when scrolled past hero ~550px
+      if (window.scrollY > 550) {
+        setIsSticky(true);
+      } else {
+        setIsSticky(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const categories = [
     { id: 'all' as CategoryType, label: 'All Formulations', icon: Sparkles },
     { id: 'extend' as CategoryType, label: 'Climax & Delay', icon: Zap },
@@ -28,9 +43,9 @@ export default function AeroSearchCategoryBar({
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-2 w-full">
-      {/* Category Filter Pills (Centered Without Duplicate Search Bar) */}
-      <div className="flex items-center justify-center gap-2 overflow-x-auto w-full py-1 scrollbar-none">
+    <section className={`w-full transition-all duration-300 ${isSticky ? 'sticky top-16 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-md py-2.5' : 'max-w-7xl mx-auto px-4 sm:px-6 py-2'}`}>
+      {/* Category Filter Pills */}
+      <div className="flex items-center justify-center gap-2 overflow-x-auto w-full py-1 scrollbar-none px-4">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isSelected = selectedCategory === cat.id;

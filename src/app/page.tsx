@@ -11,8 +11,8 @@ import AeroBestsellersRow from '@/components/AeroBestsellersRow';
 import AeroBentoCategories from '@/components/AeroBentoCategories';
 import AeroTechnologyGrid from '@/components/AeroTechnologyGrid';
 import AeroTrustStrip from '@/components/AeroTrustStrip';
-import AeroBlogSection from '@/components/AeroBlogSection';
 import AeroFooter from '@/components/AeroFooter';
+import CustomBundleBuilder from '@/components/CustomBundleBuilder';
 import InfluencerVideoSection from '@/components/home/InfluencerVideoSection';
 import DiscreetBillingPreviewModal from '@/components/DiscreetBillingPreviewModal';
 import AgeVerificationModal from '@/components/AgeVerificationModal';
@@ -137,21 +137,20 @@ export default function Home() {
         onAddToCart={(prod, pack) => handleAddToCart(prod, pack, 1)}
       />
 
+      {/* SECTION 4B: 1-Click Couple Kit Builder (Save 35%) */}
+      <CustomBundleBuilder onSuccess={() => setIsCartOpen(true)} />
+
       {/* SECTION 5: 2x2 Bento Category Collection Cards */}
       <AeroBentoCategories
         onSelectCategory={(cat) => {
           setSelectedCategory(cat);
           scrollToBestsellers();
         }}
+        onAddToCart={(prod, pack) => handleAddToCart(prod, pack, 1)}
       />
 
       {/* SECTION 6: 6-Column Ayurvedic Science & Clinical Standards Grid */}
       <AeroTechnologyGrid />
-
-      {/* SECTION 7: Clinical Journal & Medical Insights (Blog Section) */}
-      <AeroBlogSection
-        onAddToCart={(prod, pack) => handleAddToCart(prod, pack, 1)}
-      />
 
       {/* SECTION 8: 4 Horizontal Trust Badges Strip */}
       <AeroTrustStrip />
