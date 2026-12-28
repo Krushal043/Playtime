@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import AccountClient from './AccountClient';
 
 export const metadata: Metadata = {
-  title: 'My Account & Confidential Orders | Playtime Luxury Wellness',
+  title: 'My Account & Confidential Orders | Raftaar Luxury Wellness',
   description:
-    'Manage your confidential delivery addresses, view discreet order history, and update privacy preferences with Playtime.',
+    'Manage your confidential delivery addresses, view discreet order history, and update privacy preferences with Raftaar.',
   openGraph: {
-    title: 'My Account & Confidential Orders | Playtime',
+    title: 'My Account & Confidential Orders | Raftaar',
     description: 'Manage confidential orders, addresses, and delivery preferences.',
-    url: 'https://playtime.in/account',
+    url: 'https://raftaar.in/account',
     type: 'website',
   },
   robots: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     follow: false,
   },
   alternates: {
-    canonical: 'https://playtime.in/account',
+    canonical: 'https://raftaar.in/account',
   },
 };
 

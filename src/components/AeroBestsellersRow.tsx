@@ -3,7 +3,7 @@
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, Heart, ShoppingBag, Check, ChevronLeft, ChevronRight, ArrowRight, Eye, Sparkles } from 'lucide-react';
+import { Star, Heart, ShoppingBag, Check, ChevronLeft, ChevronRight, ArrowRight, Eye } from 'lucide-react';
 import { Product, ProductPack } from '@/types';
 import { ProductCardSkeleton } from '@/components/Skeleton';
 
@@ -27,7 +27,7 @@ export default function AeroBestsellersRow({
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -320 : 320;
+      const scrollAmount = direction === 'left' ? -280 : 280;
       scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
@@ -54,59 +54,56 @@ export default function AeroBestsellersRow({
   };
 
   return (
-    <section id="flagship-section" className="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full">
+    <section id="flagship-section" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <div>
+      <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6">
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-black text-[#0A0A0A] uppercase tracking-tight">
+            <h2 className="text-lg sm:text-2xl font-black text-[#0A0A0A] uppercase tracking-tight truncate">
               BESTSELLER FORMULATIONS
             </h2>
-            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#007BA7]/15 text-[#007BA7]">
+            <span className="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#EB1B23]/15 text-[#EB1B23]">
               {products.length} Items
             </span>
           </div>
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
+          <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
             Signature Ayurvedic solutions with 100% plain box delivery
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/#flagship-section"
-            className="text-xs font-black text-[#0A0A0A] hover:text-[#FF2D95] transition-colors flex items-center gap-1 cursor-pointer icon-spin-hover"
-          >
-            <span>View All</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-
-          {/* Carousel Arrows */}
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => scroll('left')}
-              className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer transition-all shadow-2xs active:scale-95 magnetic-btn"
-              aria-label="Previous products"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scroll('right')}
-              className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer transition-all shadow-2xs active:scale-95 magnetic-btn"
-              aria-label="Next products"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        <Link
+          href="/#flagship-section"
+          className="hidden sm:flex shrink-0 text-xs font-black text-[#0A0A0A] hover:text-[#EB1B23] transition-colors items-center gap-1 cursor-pointer icon-spin-hover"
+        >
+          <span>View All</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
 
-      {/* Scrollable Carousel / Grid */}
-      <div
-        ref={scrollContainerRef}
-        className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto sm:overflow-x-visible pb-4 sm:pb-0 scrollbar-none snap-x"
-      >
+      {/* Single-Row Horizontal Carousel on Mobile with Floating Edge Arrows, Grid on Tablet/Desktop */}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => scroll('left')}
+          className="sm:hidden absolute left-0 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 text-[#0A0A0A] flex items-center justify-center shadow-lg active:scale-90 transition-all cursor-pointer"
+          aria-label="Previous products"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => scroll('right')}
+          className="sm:hidden absolute right-0 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 text-[#0A0A0A] flex items-center justify-center shadow-lg active:scale-90 transition-all cursor-pointer"
+          aria-label="Next products"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+
+        <div
+          ref={scrollContainerRef}
+          className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 overflow-x-auto sm:overflow-x-visible pb-2 sm:pb-0 snap-x snap-mandatory scrollbar-none touch-pan-x"
+        >
         {loading ? (
           <>
             <ProductCardSkeleton />
@@ -131,7 +128,7 @@ export default function AeroBestsellersRow({
           return (
             <div
               key={product.id}
-              className="product-card-3d group relative rounded-3xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col justify-between min-w-[260px] sm:min-w-0 snap-start shrink-0 sm:shrink perspective-container animate-fade-in-up"
+              className="product-card-3d group relative rounded-3xl bg-white border border-slate-200/90 p-3.5 sm:p-5 shadow-xs flex flex-col justify-between w-[76vw] max-w-[280px] sm:w-auto sm:max-w-none snap-start shrink-0 sm:shrink perspective-container animate-fade-in-up"
               style={{ animationDelay: `${idx * 0.08}s` }}
             >
               {/* 3D depth shine overlay */}
@@ -151,7 +148,7 @@ export default function AeroBestsellersRow({
                       </span>
                     )}
                     {pack.discount && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950 shadow-xs">
+                      <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950 shadow-xs">
                         {pack.discount}
                       </span>
                     )}
@@ -165,33 +162,33 @@ export default function AeroBestsellersRow({
                   >
                     <Heart
                       className={`w-3.5 h-3.5 transition-all duration-300 ${
-                        isFav ? 'fill-[#FF2D95] text-[#FF2D95] scale-110' : 'text-slate-400'
+                        isFav ? 'fill-[#EB1B23] text-[#EB1B23] scale-110' : 'text-slate-400'
                       }`}
                     />
                   </button>
                 </div>
 
                 {/* 3D Product Image Stage */}
-                <div className="relative w-full h-44 sm:h-48 my-2 flex items-center justify-center bg-gradient-to-b from-slate-50/50 via-white to-slate-100/50 rounded-2xl overflow-hidden group/img img-zoom-container">
+                <div className="relative w-full h-40 sm:h-48 my-2 flex items-center justify-center bg-gradient-to-b from-slate-50/50 via-white to-slate-100/50 rounded-2xl overflow-hidden group/img img-zoom-container">
                   <Link
                     href={`/products/${product.id}`}
-                    className="relative w-full h-full p-4 flex items-center justify-center"
+                    className="relative w-full h-full p-3 sm:p-4 flex items-center justify-center"
                   >
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
-                      sizes="(max-width: 640px) 100vw, 300px"
+                      sizes="(max-width: 640px) 80vw, 300px"
                       className="object-contain drop-shadow-md transition-transform duration-700"
                     />
                   </Link>
 
-                  {/* Quick View Button on Hover */}
+                  {/* Quick View Button on Hover (always visible on mobile touch) */}
                   {onQuickView && (
                     <button
                       type="button"
                       onClick={() => onQuickView(product)}
-                      className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 text-slate-800 border border-slate-200 shadow-md flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-all cursor-pointer hover:bg-slate-100 hover:scale-110 active:scale-90"
+                      className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 text-slate-800 border border-slate-200 shadow-md flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover/img:opacity-100 transition-all cursor-pointer hover:bg-slate-100 hover:scale-110 active:scale-90"
                       title="Quick View"
                     >
                       <Eye className="w-3.5 h-3.5 text-[#0A0A0A]" />
@@ -202,11 +199,11 @@ export default function AeroBestsellersRow({
                 {/* Title & Active Herb */}
                 <div className="mt-3">
                   <Link href={`/products/${product.id}`} className="block group/title">
-                    <h3 className="text-sm font-black text-[#0A0A0A] group-hover/title:text-[#FF2D95] transition-colors line-clamp-1 tracking-tight">
+                    <h3 className="text-sm font-black text-[#0A0A0A] group-hover/title:text-[#EB1B23] transition-colors line-clamp-1 tracking-tight">
                       {product.name}
                     </h3>
                   </Link>
-                  <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5 font-medium">
+                  <p className="hidden sm:block text-[11px] text-slate-500 line-clamp-1 mt-0.5 font-medium">
                     {product.tagline}
                   </p>
 
@@ -223,7 +220,7 @@ export default function AeroBestsellersRow({
                             e.stopPropagation();
                             setSelectedPackIndexMap((prev) => ({ ...prev, [product.id]: pIdx }));
                           }}
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-black cursor-pointer transition-all ${
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-black cursor-pointer transition-all ${
                             currentPackIdx === pIdx
                               ? 'bg-[#0A0A0A] text-white shadow-xs'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -235,8 +232,8 @@ export default function AeroBestsellersRow({
                     </div>
                   )}
 
-                  {/* Stock Scarcity & Dispatch Alert */}
-                  <div className="flex items-center gap-1.5 mt-2 text-[10px] text-amber-700 font-bold bg-amber-50/80 px-2 py-0.5 rounded-md border border-amber-200/60">
+                  {/* Stock Scarcity & Dispatch Alert (desktop/tablet only) */}
+                  <div className="hidden sm:flex items-center gap-1.5 mt-2 text-[10px] text-amber-700 font-bold bg-amber-50/80 px-2 py-0.5 rounded-md border border-amber-200/60">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
                     <span>Only 6 left in stock • Same-day plain dispatch</span>
                   </div>
@@ -266,10 +263,10 @@ export default function AeroBestsellersRow({
                 <button
                   type="button"
                   onClick={() => handleAdd(product, pack)}
-                  className={`ripple-container py-2 px-3.5 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all duration-300 active:scale-95 magnetic-btn btn-press-pulse ${
+                  className={`ripple-container py-2.5 px-4 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all duration-300 active:scale-95 magnetic-btn btn-press-pulse ${
                     isAdded
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-gradient-to-r from-[#0A0A0A] via-[#005f82] to-[#007BA7] hover:from-[#0A0A0A] hover:to-[#FF2D95] text-white shadow-sm hover:shadow-md'
+                      : 'bg-gradient-to-r from-[#0A0A0A] via-[#C4121A] to-[#EB1B23] hover:from-[#0A0A0A] hover:to-[#EB1B23] text-white shadow-sm hover:shadow-md'
                   }`}
                 >
                   {isAdded ? (
@@ -289,6 +286,7 @@ export default function AeroBestsellersRow({
             </div>
           );
         }))}
+        </div>
       </div>
     </section>
   );

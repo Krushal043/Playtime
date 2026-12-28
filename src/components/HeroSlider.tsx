@@ -195,25 +195,25 @@ export default function HeroSlider({ onSelectCategory }: HeroSliderProps) {
       {/* 1. FULL-WIDTH TRUST TICKER BAR */}
       <div className="w-full border-b border-slate-200/70 bg-white/70 backdrop-blur-md py-2.5 mb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-4 overflow-x-auto text-[11px] sm:text-xs font-bold text-slate-700 whitespace-nowrap scrollbar-none">
-          <div className="flex items-center gap-2 shrink-0 text-[#0a193d]">
+          <div className="flex items-center gap-2 shrink-0 text-[#0A0A0A]">
             <ShieldCheck className="w-4 h-4 text-rose-600" />
             <span>India&apos;s No. 1 Luxury Wellness Boutique</span>
           </div>
           <span className="text-slate-300">&bull;</span>
 
-          <div className="flex items-center gap-2 shrink-0 text-[#0a193d]">
+          <div className="flex items-center gap-2 shrink-0 text-[#0A0A0A]">
             <span className="text-emerald-700 font-extrabold text-sm leading-none">₹</span>
             <span>COD Available Across India</span>
           </div>
           <span className="text-slate-300">&bull;</span>
 
-          <div className="flex items-center gap-2 shrink-0 text-[#0a193d]">
+          <div className="flex items-center gap-2 shrink-0 text-[#0A0A0A]">
             <CheckCircle2 className="w-4 h-4 text-blue-600" />
             <span>Trusted by 25 Lakh+ Happy Indians</span>
           </div>
           <span className="text-slate-300">&bull;</span>
 
-          <div className="flex items-center gap-2 shrink-0 text-[#0a193d]">
+          <div className="flex items-center gap-2 shrink-0 text-[#0A0A0A]">
             <EyeOff className="w-4 h-4 text-emerald-600" />
             <span>100% Free, Fast &amp; Discreet Plain-Box Delivery</span>
           </div>
@@ -235,7 +235,7 @@ export default function HeroSlider({ onSelectCategory }: HeroSliderProps) {
             <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
               
               {/* Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200/90 text-[#0a193d] text-xs font-black tracking-wider uppercase shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200/90 text-[#0A0A0A] text-xs font-black tracking-wider uppercase shadow-2xs">
                 <BadgeIcon className="w-3.5 h-3.5 text-rose-600" />
                 <span>{slide.badge}</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
@@ -243,7 +243,7 @@ export default function HeroSlider({ onSelectCategory }: HeroSliderProps) {
 
               {/* Main Headline */}
               <div>
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-[#0a193d]">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-[#0A0A0A]">
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-600 to-rose-600 block">
                     {slide.titlePrefix}
                   </span>
@@ -326,7 +326,7 @@ export default function HeroSlider({ onSelectCategory }: HeroSliderProps) {
                     </div>
 
                     <div className="text-center pt-2">
-                      <p className="text-xs font-black text-[#0a193d] line-clamp-1 group-hover:text-rose-600 transition-colors">
+                      <p className="text-xs font-black text-[#0A0A0A] line-clamp-1 group-hover:text-rose-600 transition-colors">
                         {prod.name}
                       </p>
                       <p className="text-[10px] text-slate-500 font-medium line-clamp-1">
@@ -357,7 +357,7 @@ export default function HeroSlider({ onSelectCategory }: HeroSliderProps) {
             <button
               type="button"
               onClick={prevSlide}
-              className="p-2.5 rounded-full bg-white hover:bg-slate-50 text-[#0a193d] transition-colors cursor-pointer border border-slate-200 shadow-xs"
+              className="p-2.5 rounded-full bg-white hover:bg-slate-50 text-[#0A0A0A] transition-colors cursor-pointer border border-slate-200 shadow-xs"
               title="Previous Slide"
               aria-label="Previous Slide"
             >
@@ -383,7 +383,7 @@ export default function HeroSlider({ onSelectCategory }: HeroSliderProps) {
             <button
               type="button"
               onClick={nextSlide}
-              className="p-2.5 rounded-full bg-white hover:bg-slate-50 text-[#0a193d] transition-colors cursor-pointer border border-slate-200 shadow-xs"
+              className="p-2.5 rounded-full bg-white hover:bg-slate-50 text-[#0A0A0A] transition-colors cursor-pointer border border-slate-200 shadow-xs"
               title="Next Slide"
               aria-label="Next Slide"
             >

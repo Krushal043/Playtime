@@ -237,7 +237,7 @@ export default function SearchAutoSuggestionModal({
 
                 {/* Uppercase Product Title & Price below image */}
                 <div className="pt-2.5 space-y-1">
-                  <h5 className="text-[11px] sm:text-xs font-bold uppercase tracking-tight text-black line-clamp-2 leading-tight group-hover:text-[#007BA7] transition-colors">
+                  <h5 className="text-[11px] sm:text-xs font-bold uppercase tracking-tight text-black line-clamp-2 leading-tight group-hover:text-[#EB1B23] transition-colors">
                     {product.name}
                   </h5>
 

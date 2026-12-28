@@ -18,11 +18,11 @@ export default function FAQSection() {
         
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0a193d] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0A0A0A] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
             <HelpCircle className="w-3.5 h-3.5 text-rose-600" />
             Frequently Asked Questions
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a193d] mb-2 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] mb-2 tracking-tight">
             Discretion, Quality &amp; Safety Answers
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium">
@@ -48,7 +48,7 @@ export default function FAQSection() {
                   onClick={() => toggle(idx)}
                   className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
-                  <span className="text-xs sm:text-sm font-bold text-[#0a193d] flex-1">
+                  <span className="text-xs sm:text-sm font-bold text-[#0A0A0A] flex-1">
                     {faq.q}
                   </span>
                   <div

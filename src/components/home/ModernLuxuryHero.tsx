@@ -63,13 +63,13 @@ export default function ModernLuxuryHero({ flagship, onShopClick, onQuizClick }:
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
             
             {/* Top Minimalist Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#051336] text-white text-[11px] font-bold tracking-wider uppercase shadow-xs border border-blue-600/30">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#050505] text-white text-[11px] font-bold tracking-wider uppercase shadow-xs border border-blue-600/30">
               <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
               <span>Ayurvedic Science &bull; Modern Intimacy</span>
             </div>
 
             {/* Main Editorial Headline with Signature Logo Palette */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#051336] tracking-tight leading-[1.08]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#050505] tracking-tight leading-[1.08]">
               {heroContent.heading1}{' '}
               <span className="text-[#16a34a]">
                 {heroContent.headingGreen}
@@ -114,7 +114,7 @@ export default function ModernLuxuryHero({ flagship, onShopClick, onQuizClick }:
               <button
                 type="button"
                 onClick={onQuizClick}
-                className="px-7 py-4 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#051336] text-xs sm:text-sm font-bold tracking-wider flex items-center justify-center gap-2 shadow-2xs active:scale-95 transition-all cursor-pointer"
+                className="px-7 py-4 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#050505] text-xs sm:text-sm font-bold tracking-wider flex items-center justify-center gap-2 shadow-2xs active:scale-95 transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-amber-500" />
                 <span>30-Sec Intimacy Matcher</span>

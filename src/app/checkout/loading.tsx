@@ -8,7 +8,7 @@ export default function Loading() {
       <HybridLoadingBadge text="Preparing Secure Discreet Checkout..." />
 
       {/* Header Placeholder */}
-      <div className="sticky top-0 z-50 w-full bg-[#051336] h-16 border-b border-blue-900/40 flex items-center px-4 sm:px-8 justify-between">
+      <div className="sticky top-0 z-50 w-full bg-[#050505] h-16 border-b border-blue-900/40 flex items-center px-4 sm:px-8 justify-between">
         <Skeleton className="h-8 w-36 rounded-xl bg-slate-800/80" />
         <Skeleton className="h-9 w-24 rounded-full bg-slate-800/80" />
       </div>

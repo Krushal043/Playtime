@@ -200,11 +200,11 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
           <div>
             {/* Top pill badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-slate-200/90 shadow-2xs mb-2.5 animate-badge-pop">
-              <Sparkles className="w-3.5 h-3.5 text-[#007BA7]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#EB1B23]" />
               <span className="text-[11px] font-black uppercase tracking-wider text-[#0A0A0A]">
                 Targeted Formulations &bull; Clinically Proven
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF2D95] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#EB1B23] animate-pulse" />
               <span className="text-[10px] font-bold text-slate-500">AYUSH Approved</span>
             </div>
 
@@ -259,7 +259,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
             {/* Card Header */}
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#007BA7] bg-[#007BA7]/10 border border-[#007BA7]/20 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#EB1B23] bg-[#EB1B23]/10 border border-[#EB1B23]/20 px-2.5 py-0.5 rounded-full">
                   {currentFeatured.categoryTag}
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-black shadow-2xs">
@@ -297,7 +297,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
             >
               {/* Product cutout image with soft ambient glow */}
               <div className="relative w-full h-52 transition-transform duration-700 ease-out group-hover:scale-105">
-                <div className="absolute inset-0 bg-radial from-[#007BA7]/10 via-transparent to-transparent blur-xl pointer-events-none" />
+                <div className="absolute inset-0 bg-radial from-[#EB1B23]/10 via-transparent to-transparent blur-xl pointer-events-none" />
                 <Image
                   src={currentFeatured.image}
                   alt={currentFeatured.title}
@@ -325,7 +325,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                 <div className="space-y-1 my-2">
                   {currentFeatured.bullets.slice(0, 2).map((bullet, bIdx) => (
                     <div key={bIdx} className="flex items-center gap-1.5 text-[11px] text-slate-700 font-medium">
-                      <CheckCircle2 className="w-3 h-3 text-[#007BA7] shrink-0" />
+                      <CheckCircle2 className="w-3 h-3 text-[#EB1B23] shrink-0" />
                       <span className="truncate">{bullet}</span>
                     </div>
                   ))}
@@ -336,7 +336,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                   <button
                     type="button"
                     onClick={(e) => handleQuickAdd(currentFeatured.productId, e)}
-                    className="px-3.5 py-1.5 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white text-xs font-black uppercase tracking-wider transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95"
+                    className="px-3.5 py-1.5 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white text-xs font-black uppercase tracking-wider transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95"
                   >
                     <ShoppingBag className="w-3 h-3" />
                     <span>Quick Add &bull; ₹{currentFeatured.price}</span>
@@ -350,7 +350,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                   >
                     <Heart 
                       className={`w-4 h-4 transition-colors ${
-                        favorites[currentFeatured.id] ? 'fill-[#FF2D95] text-[#FF2D95]' : 'text-slate-500 hover:text-[#FF2D95]'
+                        favorites[currentFeatured.id] ? 'fill-[#EB1B23] text-[#EB1B23]' : 'text-slate-500 hover:text-[#EB1B23]'
                       }`} 
                     />
                   </button>
@@ -379,7 +379,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
               <button
                 type="button"
                 onClick={handleNextSlide}
-                className="w-10 h-10 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white shadow-md active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white shadow-md active:scale-95 flex items-center justify-center transition-all cursor-pointer"
                 title="Next formulation"
               >
                 <ArrowRight className="w-4 h-4 text-white" />
@@ -449,7 +449,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
 
                 <div className="flex items-center justify-between pt-3 border-t border-slate-100/90 text-xs font-bold text-slate-500 mt-2">
                   <span className="text-[#0A0A0A] font-black">From ₹999 &bull; Free Brass Dosing Spoon</span>
-                  <span className="text-[#007BA7] font-black flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="text-[#EB1B23] font-black flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                     <span>Explore Shilajit</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -462,7 +462,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                 className="sm:col-span-5 bg-white rounded-[2rem] p-6 border border-slate-200/70 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between relative overflow-hidden group cursor-pointer hover:shadow-[0_15px_35px_rgb(0,0,0,0.08)] transition-all min-h-[250px]"
               >
                 <div>
-                  <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FF2D95]/10 text-[#FF2D95] border border-[#FF2D95]/20 mb-1.5">
+                  <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EB1B23]/10 text-[#EB1B23] border border-[#EB1B23]/20 mb-1.5">
                     <span>Couples Ritual &bull; Save 35%</span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-black text-[#0A0A0A] tracking-tight leading-snug">
@@ -489,7 +489,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                   <span className="text-xs font-black text-[#0A0A0A]">
                     Explore Date Night
                   </span>
-                  <div className="w-9 h-9 rounded-full bg-[#0A0A0A] group-hover:bg-[#FF2D95] text-white flex items-center justify-center transition-all shadow-md group-hover:rotate-45">
+                  <div className="w-9 h-9 rounded-full bg-[#0A0A0A] group-hover:bg-[#EB1B23] text-white flex items-center justify-center transition-all shadow-md group-hover:rotate-45">
                     <ArrowUpRight className="w-4 h-4 text-white" />
                   </div>
                 </div>
@@ -513,7 +513,7 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                 <button
                   type="button"
                   onClick={() => onSelectCategory('all')}
-                  className="text-xs font-bold text-slate-600 hover:text-[#007BA7] flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-xs font-bold text-slate-600 hover:text-[#EB1B23] flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <span>View all solutions</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -544,10 +544,10 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                       <button
                         type="button"
                         onClick={(e) => toggleFavorite('mini-extend', e)}
-                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#FF2D95] flex items-center justify-center transition-all cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#EB1B23] flex items-center justify-center transition-all cursor-pointer"
                         title="Like"
                       >
-                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-extend'] ? 'fill-[#FF2D95] text-[#FF2D95]' : ''}`} />
+                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-extend'] ? 'fill-[#EB1B23] text-[#EB1B23]' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -602,10 +602,10 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                       <button
                         type="button"
                         onClick={(e) => toggleFavorite('mini-shilajit', e)}
-                        className="w-7 h-7 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#FF2D95] flex items-center justify-center transition-all cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#EB1B23] flex items-center justify-center transition-all cursor-pointer"
                         title="Like"
                       >
-                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-shilajit'] ? 'fill-[#FF2D95] text-[#FF2D95]' : ''}`} />
+                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-shilajit'] ? 'fill-[#EB1B23] text-[#EB1B23]' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -660,10 +660,10 @@ export default function AeroBentoCategories({ onSelectCategory, onAddToCart }: A
                       <button
                         type="button"
                         onClick={(e) => toggleFavorite('mini-lubes', e)}
-                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#FF2D95] flex items-center justify-center transition-all cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#EB1B23] flex items-center justify-center transition-all cursor-pointer"
                         title="Like"
                       >
-                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-lubes'] ? 'fill-[#FF2D95] text-[#FF2D95]' : ''}`} />
+                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-lubes'] ? 'fill-[#EB1B23] text-[#EB1B23]' : ''}`} />
                       </button>
                     </div>
                   </div>

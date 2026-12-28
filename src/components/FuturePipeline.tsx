@@ -30,11 +30,11 @@ export default function FuturePipeline() {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-slate-200/80">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0a193d] text-xs font-black uppercase tracking-wider mb-2.5 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0A0A0A] text-xs font-black uppercase tracking-wider mb-2.5 shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-rose-600" />
             EXPANSION PIPELINE
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#0a193d] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">
             Upcoming Innovations &bull; Coming Soon
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
@@ -43,7 +43,7 @@ export default function FuturePipeline() {
         </div>
 
         <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
-          <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill border border-slate-200/80 shadow-2xs text-[#0a193d]">
+          <span className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill border border-slate-200/80 shadow-2xs text-[#0A0A0A]">
             <Lock className="w-3.5 h-3.5 text-emerald-600" />
             Zero Spam &bull; 100% Discreet
           </span>
@@ -74,7 +74,7 @@ export default function FuturePipeline() {
 
                   {/* Badge */}
                   <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/90 text-[#0a193d] backdrop-blur-sm border border-slate-200/80 shadow-xs">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/90 text-[#0A0A0A] backdrop-blur-sm border border-slate-200/80 shadow-xs">
                       {item.badge}
                     </span>
                   </div>
@@ -89,7 +89,7 @@ export default function FuturePipeline() {
 
                 {/* Details */}
                 <div className="p-4 space-y-2">
-                  <h3 className="text-sm font-black text-[#0a193d] leading-snug line-clamp-1 group-hover:text-rose-600 transition-colors">
+                  <h3 className="text-sm font-black text-[#0A0A0A] leading-snug line-clamp-1 group-hover:text-rose-600 transition-colors">
                     {item.name}
                   </h3>
                   <p className="text-xs text-slate-600 font-medium leading-relaxed line-clamp-2">
@@ -128,12 +128,12 @@ export default function FuturePipeline() {
       </div>
 
       {/* VIP Early Access Banner Box */}
-      <div className="rounded-3xl glass-card-elevated p-6 sm:p-8 text-[#0a193d] shadow-xl border border-white/95 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="rounded-3xl glass-card-elevated p-6 sm:p-8 text-[#0A0A0A] shadow-xl border border-white/95 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="max-w-xl text-center md:text-left">
           <span className="text-xs font-black text-rose-600 uppercase tracking-widest block mb-1">
             VIP EARLY ACCESS PRIVILEGES
           </span>
-          <h3 className="text-xl sm:text-2xl font-black text-[#0a193d]">
+          <h3 className="text-xl sm:text-2xl font-black text-[#0A0A0A]">
             Be The First To Experience New Launches
           </h3>
           <p className="text-xs text-slate-600 mt-1 font-medium">
@@ -157,7 +157,7 @@ export default function FuturePipeline() {
                   onChange={(e) => setWaitlistEmail(e.target.value)}
                   placeholder="Enter your email for private invites"
                   required
-                  className="w-full pl-10 pr-4 py-3 rounded-full bg-white border border-slate-200/90 text-[#0a193d] placeholder-slate-400 text-xs focus:outline-none focus:border-rose-500 shadow-2xs"
+                  className="w-full pl-10 pr-4 py-3 rounded-full bg-white border border-slate-200/90 text-[#0A0A0A] placeholder-slate-400 text-xs focus:outline-none focus:border-rose-500 shadow-2xs"
                 />
               </div>
               <button

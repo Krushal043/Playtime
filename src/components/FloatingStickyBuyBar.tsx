@@ -46,7 +46,7 @@ export default function FloatingStickyBuyBar({
           : 'translate-y-16 opacity-0 pointer-events-none'
       }`}
     >
-      <div className="bg-white/95 backdrop-blur-2xl rounded-full border border-slate-200/90 shadow-[0_16px_50px_rgba(0,123,167,0.18)] px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between sm:justify-start gap-2.5 sm:gap-4 text-[#0A0A0A]">
+      <div className="bg-white/95 backdrop-blur-2xl rounded-full border border-slate-200/90 shadow-[0_16px_50px_rgba(235,27,35,0.18)] px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between sm:justify-start gap-2.5 sm:gap-4 text-[#0A0A0A]">
         
         {/* Product Thumbnail + Name & Variant */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -98,7 +98,7 @@ export default function FloatingStickyBuyBar({
               </>
             ) : (
               <>
-                <ShoppingBag className="w-3.5 h-3.5 text-[#007BA7]" />
+                <ShoppingBag className="w-3.5 h-3.5 text-[#EB1B23]" />
                 <span>Add To Bag</span>
               </>
             )}
@@ -108,7 +108,7 @@ export default function FloatingStickyBuyBar({
           <button
             type="button"
             onClick={onBuyNow}
-            className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] hover:opacity-95 active:scale-95 text-white text-[11px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-[0_4px_16px_rgba(0,123,167,0.35)] transition-all cursor-pointer whitespace-nowrap"
+            className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 active:scale-95 text-white text-[11px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-[0_4px_16px_rgba(235,27,35,0.35)] transition-all cursor-pointer whitespace-nowrap"
           >
             <Zap className="w-3.5 h-3.5 fill-current text-white" />
             <span>Buy Now</span>

@@ -17,7 +17,7 @@ export default function TrendingMarquee() {
     <div className="w-full bg-white/60 backdrop-blur-md border-y border-slate-200/80 py-3 overflow-hidden select-none">
       <div className="flex gap-8 whitespace-nowrap animate-marquee">
         {[...highlights, ...highlights].map((item, idx) => (
-          <div key={idx} className="inline-flex items-center gap-2 text-xs font-bold text-[#0a193d]">
+          <div key={idx} className="inline-flex items-center gap-2 text-xs font-bold text-[#0A0A0A]">
             {item.icon}
             <span>{item.text}</span>
             <span className="text-slate-300 ml-6">&bull;</span>

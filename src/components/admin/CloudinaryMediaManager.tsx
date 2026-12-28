@@ -206,7 +206,7 @@ export default function CloudinaryMediaManager() {
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       {/* Header with Cloudinary Info */}
-      <div className="bg-gradient-to-r from-[#051336] via-[#092257] to-[#1e1b4b] rounded-3xl p-6 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#050505] via-[#092257] to-[#1e1b4b] rounded-3xl p-6 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
@@ -244,7 +244,7 @@ export default function CloudinaryMediaManager() {
       <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
-            <h3 className="text-sm font-black text-[#051336] flex items-center gap-2">
+            <h3 className="text-sm font-black text-[#050505] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-rose-500" />
               Quick Upload to Cloudinary
             </h3>

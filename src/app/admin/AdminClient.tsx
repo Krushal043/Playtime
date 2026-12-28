@@ -596,7 +596,7 @@ export default function AdminClient() {
     return (
       <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center text-white">
         <div className="flex items-center gap-3 font-mono text-sm">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#007BA7]" />
+          <RefreshCw className="w-5 h-5 animate-spin text-[#EB1B23]" />
           <span>Verifying Admin Session...</span>
         </div>
       </div>
@@ -606,20 +606,20 @@ export default function AdminClient() {
   // 2. Unauthenticated Login Screen
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-radial from-[#0A0A0A] via-[#005f82] to-[#0A0A0A] flex items-center justify-center p-4">
-        <div className="relative w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl border border-[#007BA7]/30 overflow-hidden">
+      <div className="min-h-screen bg-radial from-[#0A0A0A] via-[#C4121A] to-[#0A0A0A] flex items-center justify-center p-4">
+        <div className="relative w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl border border-[#EB1B23]/30 overflow-hidden">
           
           {/* Top Logo */}
           <div className="text-center mb-6">
-            <div className="inline-block bg-[#0A0A0A] p-3 rounded-2xl shadow-md border border-[#007BA7]/40 mb-3">
-              <Image src="/logo.png" alt="Playtime Admin" width={110} height={45} className="object-contain" priority />
+            <div className="inline-block bg-[#0A0A0A] p-3 rounded-2xl shadow-md border border-[#EB1B23]/40 mb-3">
+              <Image src="/logo.svg" alt="Raftaar Admin" width={110} height={45} className="object-contain" priority />
             </div>
-            <h1 className="text-2xl font-black text-[#0A0A0A] tracking-tight">Playtime Command Center</h1>
+            <h1 className="text-2xl font-black text-[#0A0A0A] tracking-tight">Raftaar Command Center</h1>
             <p className="text-xs text-slate-500 font-medium mt-1">Authorized Operations &amp; Database Desk</p>
           </div>
 
           {loginError && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-[#FF2D95] text-xs font-bold flex items-center gap-2">
+            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-[#EB1B23] text-xs font-bold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{loginError}</span>
             </div>
@@ -633,7 +633,7 @@ export default function AdminClient() {
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0A0A0A] font-bold focus:outline-none focus:border-[#007BA7]"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0A0A0A] font-bold focus:outline-none focus:border-[#EB1B23]"
               />
             </div>
 
@@ -644,59 +644,59 @@ export default function AdminClient() {
                 required
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0A0A0A] font-mono focus:outline-none focus:border-[#007BA7]"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0A0A0A] font-mono focus:outline-none focus:border-[#EB1B23]"
               />
             </div>
 
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] text-white text-xs font-black tracking-widest uppercase shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] text-white text-xs font-black tracking-widest uppercase shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
             >
               {isLoggingIn ? 'AUTHENTICATING...' : 'ENTER ADMIN PORTAL'}
             </button>
 
-            {/* Fast 1-Click Admin Access */}
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={async () => {
-                  setLoginEmail('admin@playtime.in');
-                  setLoginPassword('PlaytimeAdmin#2026!');
-                  setIsLoggingIn(true);
-                  setLoginError('');
-                  try {
-                    const res = await fetch('/api/admin/auth', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ email: 'admin@playtime.in', password: 'PlaytimeAdmin#2026!' }),
-                    });
-                    const data = await res.json();
-                    if (data.success) {
-                      setIsAuthenticated(true);
-                      showToast('Logged in via Fast Admin Access!');
-                    } else {
-                      setLoginError(data.message || 'Fast login failed');
+            {/* Fast 1-Click Admin Access (development only) */}
+            {process.env.NODE_ENV !== 'production' && (
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setIsLoggingIn(true);
+                    setLoginError('');
+                    try {
+                      const res = await fetch('/api/admin/auth', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ fastLogin: true }),
+                      });
+                      const data = await res.json();
+                      if (data.success) {
+                        setIsAuthenticated(true);
+                        showToast('Logged in via Fast Admin Access!');
+                      } else {
+                        setLoginError(data.message || 'Fast login failed');
+                      }
+                    } catch {
+                      setLoginError('Server error during fast login');
+                    } finally {
+                      setIsLoggingIn(false);
                     }
-                  } catch {
-                    setLoginError('Server error during fast login');
-                  } finally {
-                    setIsLoggingIn(false);
-                  }
-                }}
-                className="w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-[#0A0A0A] text-xs font-black flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 shadow-xs"
-              >
-                <Zap className="w-4 h-4 text-amber-600 fill-amber-500 shrink-0" />
-                <span>⚡ FAST ADMIN 1-CLICK LOGIN</span>
-              </button>
-            </div>
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-[#0A0A0A] text-xs font-black flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 shadow-xs"
+                >
+                  <Zap className="w-4 h-4 text-amber-600 fill-amber-500 shrink-0" />
+                  <span>⚡ FAST ADMIN 1-CLICK LOGIN</span>
+                </button>
+              </div>
+            )}
           </form>
 
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-medium">
             <span className="flex items-center gap-1 text-emerald-600 font-bold">
               <ShieldCheck className="w-3.5 h-3.5" /> 256-Bit SSL Encrypted
             </span>
-            <Link href="/" className="hover:text-[#007BA7] underline">
+            <Link href="/" className="hover:text-[#EB1B23] underline">
               Return to Store &rarr;
             </Link>
           </div>
@@ -711,8 +711,8 @@ export default function AdminClient() {
       
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-60 bg-[#0A0A0A] text-white px-5 py-3 rounded-2xl shadow-2xl border border-[#007BA7]/40 text-xs font-bold flex items-center gap-2.5 animate-in fade-in slide-in-from-top-3">
-          <Sparkles className="w-4 h-4 text-[#FF2D95]" />
+        <div className="fixed top-5 right-5 z-60 bg-[#0A0A0A] text-white px-5 py-3 rounded-2xl shadow-2xl border border-[#EB1B23]/40 text-xs font-bold flex items-center gap-2.5 animate-in fade-in slide-in-from-top-3">
+          <Sparkles className="w-4 h-4 text-[#EB1B23]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -724,12 +724,12 @@ export default function AdminClient() {
           <div className="p-5 border-b border-white/10">
             <Link href="/" target="_blank" className="flex items-center gap-2">
               <div className="bg-white rounded-xl p-1.5 w-32 shadow-xs">
-                <Image src="/logo.png" alt="Playtime" width={110} height={40} className="object-contain" priority />
+                <Image src="/logo.svg" alt="Playtime" width={110} height={40} className="object-contain" priority />
               </div>
             </Link>
             <div className="mt-3 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#007BA7]/20 text-[#007BA7] text-[10px] font-black uppercase tracking-wider border border-[#007BA7]/30">
-                <Zap className="w-2.5 h-2.5 fill-[#007BA7] text-[#007BA7]" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EB1B23]/20 text-[#EB1B23] text-[10px] font-black uppercase tracking-wider border border-[#EB1B23]/30">
+                <Zap className="w-2.5 h-2.5 fill-[#EB1B23] text-[#EB1B23]" />
                 <span>ADMIN v2.0</span>
               </span>
               <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-mono">
@@ -744,7 +744,7 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('overview')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'overview' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'overview' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <LayoutDashboard className="w-4 h-4" />
@@ -754,7 +754,7 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('products')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'products' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'products' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <Package className="w-4 h-4" />
@@ -764,7 +764,7 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('orders')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'orders' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'orders' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <ShoppingBag className="w-4 h-4" />
@@ -774,7 +774,7 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('coupons')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'coupons' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'coupons' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <Tag className="w-4 h-4" />
@@ -784,7 +784,7 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('cms')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'cms' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'cms' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <Edit className="w-4 h-4" />
@@ -794,7 +794,7 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('videos')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'videos' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'videos' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <Video className="w-4 h-4" />
@@ -804,14 +804,14 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('media')}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'media' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'media' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <div className="flex items-center gap-3">
-                <UploadCloud className="w-4 h-4 text-[#007BA7]" />
+                <UploadCloud className="w-4 h-4 text-[#EB1B23]" />
                 <span>Cloudinary Media</span>
               </div>
-              <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#007BA7]/20 text-[#007BA7] border border-[#007BA7]/30 font-mono">
+              <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-[#EB1B23]/20 text-[#EB1B23] border border-[#EB1B23]/30 font-mono">
                 CDN
               </span>
             </button>
@@ -819,7 +819,7 @@ export default function AdminClient() {
             <button
               onClick={() => setActiveTab('database')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'database' ? 'bg-gradient-to-r from-[#007BA7] to-[#FF2D95] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+                activeTab === 'database' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
               <Database className="w-4 h-4" />
@@ -866,11 +866,11 @@ export default function AdminClient() {
               className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-all cursor-pointer shadow-2xs"
               title="Refresh Live Data"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#007BA7]' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#EB1B23]' : ''}`} />
             </button>
 
             <div className="flex items-center gap-2 pl-3 border-l border-slate-200">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#007BA7] to-[#FF2D95] text-white font-black text-xs flex items-center justify-center shadow-xs">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EB1B23] to-[#EB1B23] text-white font-black text-xs flex items-center justify-center shadow-xs">
                 PA
               </div>
               <div className="hidden sm:block text-left text-xs">
@@ -890,7 +890,7 @@ export default function AdminClient() {
               <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Sales</p>
-                  <h3 className="text-2xl font-black text-[#051336] mt-1">₹{(stats?.totalRevenue || 1708).toLocaleString('en-IN')}</h3>
+                  <h3 className="text-2xl font-black text-[#050505] mt-1">₹{(stats?.totalRevenue || 1708).toLocaleString('en-IN')}</h3>
                   <p className="text-[10px] text-emerald-600 font-bold mt-1 flex items-center gap-1">
                     <TrendingUp className="w-3 h-3" /> Live Gross Volume
                   </p>
@@ -903,7 +903,7 @@ export default function AdminClient() {
               <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Orders</p>
-                  <h3 className="text-2xl font-black text-[#051336] mt-1">{stats?.totalOrders || 2}</h3>
+                  <h3 className="text-2xl font-black text-[#050505] mt-1">{stats?.totalOrders || 2}</h3>
                   <p className="text-[10px] text-slate-400 mt-1">100% Discreet Packaging</p>
                 </div>
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -944,7 +944,7 @@ export default function AdminClient() {
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-                    <h3 className="text-sm font-black text-[#051336]">Regional Dispatch Velocity Radar</h3>
+                    <h3 className="text-sm font-black text-[#050505]">Regional Dispatch Velocity Radar</h3>
                   </div>
                   <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-bold border border-emerald-200">
                     BlueDart Air &bull; Delhivery Prime
@@ -954,22 +954,22 @@ export default function AdminClient() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-center">
                     <span className="text-[10px] font-bold text-slate-500 uppercase">Mumbai MMR</span>
-                    <p className="text-lg font-black text-[#051336] mt-0.5">42%</p>
+                    <p className="text-lg font-black text-[#050505] mt-0.5">42%</p>
                     <span className="text-[9px] text-emerald-600 font-bold">Same-Day Dispatch</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-center">
                     <span className="text-[10px] font-bold text-slate-500 uppercase">Delhi-NCR</span>
-                    <p className="text-lg font-black text-[#051336] mt-0.5">28%</p>
+                    <p className="text-lg font-black text-[#050505] mt-0.5">28%</p>
                     <span className="text-[9px] text-blue-600 font-bold">24-48h Transit</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-center">
                     <span className="text-[10px] font-bold text-slate-500 uppercase">Bangalore</span>
-                    <p className="text-lg font-black text-[#051336] mt-0.5">18%</p>
+                    <p className="text-lg font-black text-[#050505] mt-0.5">18%</p>
                     <span className="text-[9px] text-indigo-600 font-bold">Express Transit</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-center">
                     <span className="text-[10px] font-bold text-slate-500 uppercase">Tier 2 / Rest</span>
-                    <p className="text-lg font-black text-[#051336] mt-0.5">12%</p>
+                    <p className="text-lg font-black text-[#050505] mt-0.5">12%</p>
                     <span className="text-[9px] text-slate-500 font-bold">OTP-Delivery</span>
                   </div>
                 </div>
@@ -977,7 +977,7 @@ export default function AdminClient() {
 
               <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                  <h4 className="text-xs font-black text-[#051336] uppercase tracking-wider">Packaging Compliance</h4>
+                  <h4 className="text-xs font-black text-[#050505] uppercase tracking-wider">Packaging Compliance</h4>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                     100% Strict
                   </span>
@@ -1003,12 +1003,12 @@ export default function AdminClient() {
             <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
               <div className="p-5 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-black text-[#051336]">Recent Customer Orders</h3>
+                  <h3 className="text-base font-black text-[#050505]">Recent Customer Orders</h3>
                   <p className="text-xs text-slate-500">Live order queue from MongoDB</p>
                 </div>
                 <button
                   onClick={() => setActiveTab('orders')}
-                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#051336] transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#050505] transition-colors cursor-pointer"
                 >
                   View All Orders &rarr;
                 </button>
@@ -1030,15 +1030,15 @@ export default function AdminClient() {
                   <tbody className="divide-y divide-slate-100 font-medium">
                     {orders.slice(0, 5).map((order) => (
                       <tr key={order.orderId} className="hover:bg-slate-50/60 transition-colors">
-                        <td className="py-3 px-4 font-mono font-black text-[#051336]">{order.orderId}</td>
+                        <td className="py-3 px-4 font-mono font-black text-[#050505]">{order.orderId}</td>
                         <td className="py-3 px-4">
-                          <p className="font-bold text-[#051336]">{order.customer.name}</p>
+                          <p className="font-bold text-[#050505]">{order.customer.name}</p>
                           <p className="text-[10px] text-slate-500">{order.customer.city}, {order.customer.state}</p>
                         </td>
                         <td className="py-3 px-4 text-slate-600">
                           {order.items?.map((i) => `${i.productName} (${i.quantity})`).join(', ')}
                         </td>
-                        <td className="py-3 px-4 font-black text-[#051336]">
+                        <td className="py-3 px-4 font-black text-[#050505]">
                           ₹{(order.pricing?.totalAmount || 0).toLocaleString('en-IN')}
                         </td>
                         <td className="py-3 px-4">
@@ -1067,7 +1067,7 @@ export default function AdminClient() {
                               setCourierPartner(order.tracking?.courierPartner || 'BlueDart Air');
                               setTrackingNumber(order.tracking?.trackingNumber || '');
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-[#051336] text-white hover:bg-blue-900 text-[11px] font-bold cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-[#050505] text-white hover:bg-blue-900 text-[11px] font-bold cursor-pointer"
                           >
                             Update
                           </button>
@@ -1095,13 +1095,13 @@ export default function AdminClient() {
                   placeholder="Search products by name or category..."
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#051336] bg-white shadow-2xs"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#050505] bg-white shadow-2xs"
                 />
               </div>
 
               <button
                 onClick={() => setShowAddProductModal(true)}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#071844] via-[#0e2a66] to-[#dc2626] text-white text-xs font-black tracking-wider uppercase flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#111111] via-[#1A1A1A] to-[#dc2626] text-white text-xs font-black tracking-wider uppercase flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add New Product</span>
@@ -1132,7 +1132,7 @@ export default function AdminClient() {
                               <Image src={product.image} alt={product.name} fill className="object-cover" />
                             </div>
                             <div>
-                              <p className="font-bold text-[#051336]">{product.name}</p>
+                              <p className="font-bold text-[#050505]">{product.name}</p>
                               <p className="text-[10px] text-slate-400 font-mono">{product.id}</p>
                             </div>
                           </td>
@@ -1141,7 +1141,7 @@ export default function AdminClient() {
                               {product.category}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 font-black text-[#051336]">
+                          <td className="py-3.5 px-4 font-black text-[#050505]">
                             ₹{product.basePrice.toLocaleString('en-IN')}
                             {product.originalPrice && (
                               <span className="text-slate-400 line-through text-[10px] ml-1.5 font-normal">
@@ -1165,7 +1165,7 @@ export default function AdminClient() {
                           <td className="py-3.5 px-4 text-right space-x-2">
                             <button
                               onClick={() => setEditingProduct(product)}
-                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#051336] cursor-pointer"
+                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#050505] cursor-pointer"
                               title="Edit Product"
                             >
                               <Edit className="w-3.5 h-3.5" />
@@ -1204,7 +1204,7 @@ export default function AdminClient() {
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition-colors cursor-pointer whitespace-nowrap ${
                       orderStatusFilter === st
-                        ? 'bg-[#051336] text-white shadow-xs'
+                        ? 'bg-[#050505] text-white shadow-xs'
                         : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -1221,7 +1221,7 @@ export default function AdminClient() {
                   value={orderSearch}
                   onChange={(e) => setOrderSearch(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') fetchAllData(); }}
-                  className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#051336] bg-white shadow-2xs"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#050505] bg-white shadow-2xs"
                 />
               </div>
             </div>
@@ -1245,11 +1245,11 @@ export default function AdminClient() {
                     {orders.map((order) => (
                       <tr key={order.orderId} className="hover:bg-slate-50/60 transition-colors">
                         <td className="py-3.5 px-4">
-                          <p className="font-mono font-black text-[#051336]">{order.orderId}</p>
+                          <p className="font-mono font-black text-[#050505]">{order.orderId}</p>
                           <p className="text-[10px] text-slate-400">{new Date(order.createdAt).toLocaleDateString()}</p>
                         </td>
                         <td className="py-3.5 px-4 max-w-xs">
-                          <p className="font-bold text-[#051336]">{order.customer.name}</p>
+                          <p className="font-bold text-[#050505]">{order.customer.name}</p>
                           <p className="text-[11px] text-slate-600">{order.customer.phone}</p>
                           <p className="text-[10px] text-slate-400 truncate">{order.customer.address}, {order.customer.city} - {order.customer.pincode}</p>
                         </td>
@@ -1260,7 +1260,7 @@ export default function AdminClient() {
                             </div>
                           ))}
                         </td>
-                        <td className="py-3.5 px-4 font-black text-[#051336]">
+                        <td className="py-3.5 px-4 font-black text-[#050505]">
                           ₹{(order.pricing?.totalAmount || 0).toLocaleString('en-IN')}
                         </td>
                         <td className="py-3.5 px-4">
@@ -1294,7 +1294,7 @@ export default function AdminClient() {
                               setCourierPartner(order.tracking?.courierPartner || 'BlueDart Air');
                               setTrackingNumber(order.tracking?.trackingNumber || '');
                             }}
-                            className="px-3 py-1.5 rounded-xl bg-[#051336] text-white hover:bg-blue-900 text-xs font-bold transition-all cursor-pointer shadow-xs"
+                            className="px-3 py-1.5 rounded-xl bg-[#050505] text-white hover:bg-blue-900 text-xs font-bold transition-all cursor-pointer shadow-xs"
                           >
                             Dispatch Desk
                           </button>
@@ -1314,13 +1314,13 @@ export default function AdminClient() {
           <div className="p-6 space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-black text-[#051336]">Active Promo Codes &amp; Flash Drops</h3>
+                <h3 className="text-base font-black text-[#050505]">Active Promo Codes &amp; Flash Drops</h3>
                 <p className="text-xs text-slate-500">Live coupons validated on checkout</p>
               </div>
 
               <button
                 onClick={() => setShowAddCouponModal(true)}
-                className="px-4 py-2 rounded-xl bg-[#051336] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="px-4 py-2 rounded-xl bg-[#050505] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Create Promo Code</span>
@@ -1340,7 +1340,7 @@ export default function AdminClient() {
                       </span>
                     </div>
 
-                    <p className="text-sm font-black text-[#051336]">
+                    <p className="text-sm font-black text-[#050505]">
                       {coupon.discountValue}% Instant Discount
                     </p>
                     <p className="text-xs text-slate-500 mt-1">
@@ -1388,7 +1388,7 @@ export default function AdminClient() {
                     onClick={() => setCmsSubTab(tab.id as any)}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       cmsSubTab === tab.id
-                        ? 'bg-[#051336] text-white shadow-sm'
+                        ? 'bg-[#050505] text-white shadow-sm'
                         : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                     }`}
                   >
@@ -1414,7 +1414,7 @@ export default function AdminClient() {
                     alert('Error seeding demo data');
                   }
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-[#051336] text-xs font-black flex items-center gap-1.5 cursor-pointer shrink-0 transition-all shadow-xs"
+                className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-[#050505] text-xs font-black flex items-center gap-1.5 cursor-pointer shrink-0 transition-all shadow-xs"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                 <span>Synchronize Demo Data to Store</span>
@@ -1426,7 +1426,7 @@ export default function AdminClient() {
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <h4 className="text-base font-black text-[#051336]">Top Running Marquee Items</h4>
+                    <h4 className="text-base font-black text-[#050505]">Top Running Marquee Items</h4>
                     <p className="text-xs text-slate-500">Add, edit, or remove ticker points running above the header</p>
                   </div>
                   <div className="flex gap-2">
@@ -1449,7 +1449,7 @@ export default function AdminClient() {
                     </button>
                     <button
                       onClick={() => handleSaveCms('marquee_items', cmsSettings.marquee_items)}
-                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#071844] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#111111] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Marquee</span>
@@ -1550,7 +1550,7 @@ export default function AdminClient() {
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <h4 className="text-base font-black text-[#051336]">Customer Testimonials &amp; Verified Reviews</h4>
+                    <h4 className="text-base font-black text-[#050505]">Customer Testimonials &amp; Verified Reviews</h4>
                     <p className="text-xs text-slate-500">Live testimonials showcased on home and product pages</p>
                   </div>
                   <div className="flex gap-2">
@@ -1576,7 +1576,7 @@ export default function AdminClient() {
                     </button>
                     <button
                       onClick={() => handleSaveCms('testimonials', cmsSettings.testimonials)}
-                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#071844] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#111111] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Reviews</span>
@@ -1698,7 +1698,7 @@ export default function AdminClient() {
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <h4 className="text-base font-black text-[#051336]">Frequently Asked Questions (FAQ)</h4>
+                    <h4 className="text-base font-black text-[#050505]">Frequently Asked Questions (FAQ)</h4>
                     <p className="text-xs text-slate-500">Manages question &amp; answer accordions on homepage</p>
                   </div>
                   <div className="flex gap-2">
@@ -1719,7 +1719,7 @@ export default function AdminClient() {
                     </button>
                     <button
                       onClick={() => handleSaveCms('faqs', cmsSettings.faqs)}
-                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#071844] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#111111] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save FAQs</span>
@@ -1740,7 +1740,7 @@ export default function AdminClient() {
                               updated[idx].q = e.target.value;
                               setCmsSettings({ ...cmsSettings, faqs: updated });
                             }}
-                            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-black text-[#051336] bg-white"
+                            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-black text-[#050505] bg-white"
                             placeholder="Question"
                           />
                           <button
@@ -1777,12 +1777,12 @@ export default function AdminClient() {
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <h4 className="text-base font-black text-[#051336]">Clinical Absorption Milestones</h4>
+                    <h4 className="text-base font-black text-[#050505]">Clinical Absorption Milestones</h4>
                     <p className="text-xs text-slate-500">Live 4-step timeline slider displayed on product pages</p>
                   </div>
                   <button
                     onClick={() => handleSaveCms('timeline_steps', cmsSettings.timeline_steps)}
-                    className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#071844] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                    className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#111111] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Timeline</span>
@@ -1875,7 +1875,7 @@ export default function AdminClient() {
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <h4 className="text-base font-black text-[#051336]">Ayurvedic Science &amp; Standards Grid</h4>
+                    <h4 className="text-base font-black text-[#050505]">Ayurvedic Science &amp; Standards Grid</h4>
                     <p className="text-xs text-slate-500">6-Card clinical guarantee cards on homepage</p>
                   </div>
                   <div className="flex gap-2">
@@ -1897,7 +1897,7 @@ export default function AdminClient() {
                     </button>
                     <button
                       onClick={() => handleSaveCms('standards_grid', cmsSettings.standards_grid)}
-                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#071844] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#111111] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Grid</span>
@@ -1971,12 +1971,12 @@ export default function AdminClient() {
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <h4 className="text-base font-black text-[#051336]">Footer &amp; Store Contact Information</h4>
+                    <h4 className="text-base font-black text-[#050505]">Footer &amp; Store Contact Information</h4>
                     <p className="text-xs text-slate-500">Live contact details, registered address, and hours</p>
                   </div>
                   <button
                     onClick={() => handleSaveCms('footer_config', cmsSettings.footer_config)}
-                    className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#071844] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                    className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#111111] to-rose-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Footer</span>
@@ -2068,12 +2068,12 @@ export default function AdminClient() {
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
-                      <h4 className="text-base font-black text-[#051336]">Hero Headline &amp; Subtitle CMS</h4>
+                      <h4 className="text-base font-black text-[#050505]">Hero Headline &amp; Subtitle CMS</h4>
                       <p className="text-xs text-slate-500">Customizes the main homepage hero copy</p>
                     </div>
                     <button
                       onClick={() => handleSaveCms('hero_section', cmsSettings.hero_section)}
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#071844] via-[#0e2a66] to-[#dc2626] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#111111] via-[#1A1A1A] to-[#dc2626] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Hero</span>
@@ -2116,12 +2116,12 @@ export default function AdminClient() {
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
-                      <h4 className="text-base font-black text-[#051336]">Top Announcement Bar &amp; Flash Ticker</h4>
+                      <h4 className="text-base font-black text-[#050505]">Top Announcement Bar &amp; Flash Ticker</h4>
                       <p className="text-xs text-slate-500">Updates live across all pages instantly</p>
                     </div>
                     <button
                       onClick={() => handleSaveCms('promo_banner', cmsSettings.promo_banner)}
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#071844] via-[#0e2a66] to-[#dc2626] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#111111] via-[#1A1A1A] to-[#dc2626] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Banner</span>
@@ -2171,14 +2171,14 @@ export default function AdminClient() {
           <div className="p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl font-black text-[#051336]">Creator Reels &amp; Video Reviews</h3>
+                <h3 className="text-xl font-black text-[#050505]">Creator Reels &amp; Video Reviews</h3>
                 <p className="text-xs text-slate-500 font-medium">
                   Dynamic influencer unboxings, medical breakdowns, and review videos stored in MongoDB
                 </p>
               </div>
               <button
                 onClick={() => setShowAddVideoModal(true)}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#051336] to-rose-600 text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#050505] to-rose-600 text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Video Reel</span>
@@ -2232,7 +2232,7 @@ export default function AdminClient() {
                     {/* Linked Product Box */}
                     <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">
                       <div className="min-w-0">
-                        <p className="font-bold text-[#051336] truncate">{vid.productName}</p>
+                        <p className="font-bold text-[#050505] truncate">{vid.productName}</p>
                         <p className="text-rose-600 font-black">₹{vid.productPrice}</p>
                       </div>
                       <span className="text-[10px] text-slate-400 font-mono">{vid.views} views</span>
@@ -2242,7 +2242,7 @@ export default function AdminClient() {
                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                       <button
                         onClick={() => handleToggleVideoPublished(vid)}
-                        className="text-xs font-bold text-slate-600 hover:text-[#051336] transition-colors cursor-pointer"
+                        className="text-xs font-bold text-slate-600 hover:text-[#050505] transition-colors cursor-pointer"
                       >
                         {vid.isPublished ? 'Hide from Store' : 'Publish to Store'}
                       </button>
@@ -2278,16 +2278,16 @@ export default function AdminClient() {
         {activeTab === 'database' && (
           <div className="p-6 space-y-6 max-w-3xl">
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-              <h3 className="text-base font-black text-[#051336]">MongoDB Atlas Connection Health</h3>
+              <h3 className="text-base font-black text-[#050505]">MongoDB Atlas Connection Health</h3>
               
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 font-mono text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Database Name:</span>
-                  <span className="font-bold text-[#051336]">playtime</span>
+                  <span className="font-bold text-[#050505]">playtime</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Cluster:</span>
-                  <span className="font-bold text-[#051336]">atlas-j9691g-shard-0</span>
+                  <span className="font-bold text-[#050505]">atlas-j9691g-shard-0</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">State:</span>
@@ -2301,7 +2301,7 @@ export default function AdminClient() {
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-[#051336]">Catalog &amp; Sample Data Reset</h4>
+                  <h4 className="text-xs font-bold text-[#050505]">Catalog &amp; Sample Data Reset</h4>
                   <p className="text-[11px] text-slate-500">Resets or synchronizes all default products, packs, and coupons</p>
                 </div>
                 <button
@@ -2321,7 +2321,7 @@ export default function AdminClient() {
       {editingProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 max-w-lg w-full border border-slate-200 shadow-2xl relative animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-lg font-black text-[#051336] mb-4">Edit Product in MongoDB</h3>
+            <h3 className="text-lg font-black text-[#050505] mb-4">Edit Product in MongoDB</h3>
             
             <div className="space-y-3.5">
               <div>
@@ -2443,7 +2443,7 @@ export default function AdminClient() {
                 <button
                   type="button"
                   onClick={() => handleSaveProduct(editingProduct)}
-                  className="px-5 py-2 rounded-xl bg-[#051336] text-white hover:bg-blue-950 text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
+                  className="px-5 py-2 rounded-xl bg-[#050505] text-white hover:bg-blue-950 text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
                 >
                   Save Changes
                 </button>
@@ -2457,7 +2457,7 @@ export default function AdminClient() {
       {showAddProductModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 max-w-lg w-full border border-slate-200 shadow-2xl relative animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-lg font-black text-[#051336] mb-4">Add New Product to Catalog</h3>
+            <h3 className="text-lg font-black text-[#050505] mb-4">Add New Product to Catalog</h3>
             
             <form onSubmit={handleCreateProduct} className="space-y-3.5">
               <div>
@@ -2568,7 +2568,7 @@ export default function AdminClient() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#051336] text-white text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
+                  className="px-5 py-2 rounded-xl bg-[#050505] text-white text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
                 >
                   Create In MongoDB
                 </button>
@@ -2582,7 +2582,7 @@ export default function AdminClient() {
       {fulfillmentModalOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 max-w-md w-full border border-slate-200 shadow-2xl relative animate-in fade-in zoom-in-95">
-            <h3 className="text-lg font-black text-[#051336] mb-1">Discreet Fulfillment Desk</h3>
+            <h3 className="text-lg font-black text-[#050505] mb-1">Discreet Fulfillment Desk</h3>
             <p className="text-xs text-slate-500 mb-4">Update Order #{fulfillmentModalOrder.orderId}</p>
 
             <form onSubmit={handleUpdateOrderStatus} className="space-y-4">
@@ -2641,7 +2641,7 @@ export default function AdminClient() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#051336] text-white text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
+                  className="px-5 py-2 rounded-xl bg-[#050505] text-white text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
                 >
                   Save Dispatch Info
                 </button>
@@ -2655,7 +2655,7 @@ export default function AdminClient() {
       {showAddCouponModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 max-w-sm w-full border border-slate-200 shadow-2xl relative animate-in fade-in zoom-in-95">
-            <h3 className="text-lg font-black text-[#051336] mb-4">Create Promo Code</h3>
+            <h3 className="text-lg font-black text-[#050505] mb-4">Create Promo Code</h3>
 
             <form onSubmit={handleCreateCoupon} className="space-y-3.5">
               <div>
@@ -2703,7 +2703,7 @@ export default function AdminClient() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#051336] text-white text-xs font-black uppercase cursor-pointer shadow-md"
+                  className="px-5 py-2 rounded-xl bg-[#050505] text-white text-xs font-black uppercase cursor-pointer shadow-md"
                 >
                   Create Code
                 </button>
@@ -2717,7 +2717,7 @@ export default function AdminClient() {
       {showAddVideoModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 max-w-lg w-full border border-slate-200 shadow-2xl relative animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-lg font-black text-[#051336] mb-4">Add Creator Video Reel to MongoDB</h3>
+            <h3 className="text-lg font-black text-[#050505] mb-4">Add Creator Video Reel to MongoDB</h3>
 
             <form onSubmit={handleCreateVideo} className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
@@ -2874,7 +2874,7 @@ export default function AdminClient() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#051336] to-rose-600 text-white text-xs font-black uppercase shadow-md cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#050505] to-rose-600 text-white text-xs font-black uppercase shadow-md cursor-pointer"
                   >
                     Add Reel
                   </button>
@@ -2889,7 +2889,7 @@ export default function AdminClient() {
       {editingVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
           <div className="bg-white rounded-3xl p-6 max-w-lg w-full border border-slate-200 shadow-2xl relative animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-lg font-black text-[#051336] mb-4">Edit Video Reel #{editingVideo.id}</h3>
+            <h3 className="text-lg font-black text-[#050505] mb-4">Edit Video Reel #{editingVideo.id}</h3>
 
             <div className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
@@ -2992,7 +2992,7 @@ export default function AdminClient() {
                   <button
                     type="button"
                     onClick={() => handleSaveVideo(editingVideo)}
-                    className="px-5 py-2 rounded-xl bg-[#051336] text-white text-xs font-black uppercase shadow-md cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-[#050505] text-white text-xs font-black uppercase shadow-md cursor-pointer"
                   >
                     Save Changes
                   </button>

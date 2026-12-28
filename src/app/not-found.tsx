@@ -33,7 +33,7 @@ export default function NotFound() {
           <div className="relative inline-block">
             <div className="absolute -inset-4 bg-gradient-to-r from-red-500/20 via-rose-500/10 to-indigo-500/20 blur-2xl rounded-full pointer-events-none" />
             <div className="relative">
-              <span className="text-8xl sm:text-9xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-[#0a193d] via-slate-700 to-rose-600 font-mono select-none drop-shadow-sm">
+              <span className="text-8xl sm:text-9xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-[#0A0A0A] via-slate-700 to-rose-600 font-mono select-none drop-shadow-sm">
                 404
               </span>
               <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200/90 shadow-md text-[11px] font-black uppercase tracking-wider text-rose-600">
@@ -45,7 +45,7 @@ export default function NotFound() {
 
           {/* Heading & Subtitle */}
           <div className="space-y-3">
-            <h1 className="text-2xl sm:text-4xl font-black text-[#0a193d] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">
               Page Disappeared Discreetly
             </h1>
             <p className="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -65,7 +65,7 @@ export default function NotFound() {
 
             <Link
               href="/#products"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0a193d] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0A0A0A] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
             >
               <span>Explore Formulations</span>
               <ArrowRight className="w-4 h-4 text-rose-600" />
@@ -89,7 +89,7 @@ export default function NotFound() {
                     <div className="w-7 h-7 rounded-xl bg-slate-100 group-hover:bg-rose-50 text-slate-700 group-hover:text-rose-600 flex items-center justify-center shrink-0 transition-colors">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-xs font-bold text-slate-800 group-hover:text-[#0a193d] truncate">
+                    <span className="text-xs font-bold text-slate-800 group-hover:text-[#0A0A0A] truncate">
                       {link.label}
                     </span>
                   </Link>

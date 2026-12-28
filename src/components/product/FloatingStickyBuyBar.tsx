@@ -46,7 +46,7 @@ export default function FloatingStickyBuyBar({
           : 'translate-y-16 opacity-0 pointer-events-none'
       }`}
     >
-      <div className="bg-white/95 backdrop-blur-2xl rounded-full border border-slate-200/90 shadow-[0_16px_50px_rgba(5,19,54,0.22)] px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between sm:justify-start gap-2.5 sm:gap-4 text-[#051336]">
+      <div className="bg-white/95 backdrop-blur-2xl rounded-full border border-slate-200/90 shadow-[0_16px_50px_rgba(5,5,5,0.22)] px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between sm:justify-start gap-2.5 sm:gap-4 text-[#050505]">
         
         {/* Product Thumbnail + Name & Variant */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -60,7 +60,7 @@ export default function FloatingStickyBuyBar({
           </div>
 
           <div className="min-w-0">
-            <h4 className="text-xs sm:text-sm font-black text-[#051336] truncate leading-tight max-w-[100px] xs:max-w-[140px] sm:max-w-[200px]">
+            <h4 className="text-xs sm:text-sm font-black text-[#050505] truncate leading-tight max-w-[100px] xs:max-w-[140px] sm:max-w-[200px]">
               {product.name}
             </h4>
             <p className="text-[10px] text-slate-500 font-semibold truncate">
@@ -74,7 +74,7 @@ export default function FloatingStickyBuyBar({
 
         {/* Price & Taxes */}
         <div className="shrink-0 text-left">
-          <span className="text-sm sm:text-base font-black text-[#051336] block leading-tight">
+          <span className="text-sm sm:text-base font-black text-[#050505] block leading-tight">
             ₹{selectedPack.price.toLocaleString('en-IN')}
           </span>
           <span className="text-[9px] text-slate-400 font-semibold block leading-none">
@@ -89,7 +89,7 @@ export default function FloatingStickyBuyBar({
           <button
             type="button"
             onClick={handleAdd}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#051336] text-[11px] sm:text-xs font-black uppercase tracking-wider active:scale-95 transition-all cursor-pointer whitespace-nowrap shadow-xs"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#050505] text-[11px] sm:text-xs font-black uppercase tracking-wider active:scale-95 transition-all cursor-pointer whitespace-nowrap shadow-xs"
           >
             {added ? (
               <>

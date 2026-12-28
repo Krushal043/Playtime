@@ -67,14 +67,14 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
             </div>
 
             <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-              <div className="w-8 h-8 rounded-full bg-[#007BA7]/15 text-[#007BA7] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#EB1B23]/15 text-[#EB1B23] flex items-center justify-center shrink-0">
                 <Lock className="w-4 h-4" />
               </div>
               <div className="text-left">
                 <button
                   type="button"
                   onClick={handleBillingModal}
-                  className="font-extrabold text-[#0A0A0A] hover:text-[#007BA7] text-[11px] leading-tight text-left cursor-pointer"
+                  className="font-extrabold text-[#0A0A0A] hover:text-[#EB1B23] text-[11px] leading-tight text-left cursor-pointer"
                 >
                   Discreet Billing &rarr;
                 </button>
@@ -83,7 +83,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
             </div>
 
             <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-              <div className="w-8 h-8 rounded-full bg-[#FF2D95]/15 text-[#FF2D95] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#EB1B23]/15 text-[#EB1B23] flex items-center justify-center shrink-0">
                 <Truck className="w-4 h-4" />
               </div>
               <div className="text-left">
@@ -114,7 +114,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
               <Link href="/" className="flex items-center cursor-pointer group">
                 <div className="relative h-11 w-40 transition-all duration-200 group-hover:scale-105">
                   <Image
-                    src="/logo.png"
+                    src="/logo.svg"
                     alt="Playtime"
                     fill
                     className="object-contain object-left"
@@ -172,7 +172,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('extend')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     Climax Delay Sprays
                   </button>
@@ -181,7 +181,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('supplements')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     Himalayan Shilajit Gold
                   </button>
@@ -190,7 +190,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('lubes')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     Organic Lubes &amp; Glides
                   </button>
@@ -199,7 +199,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('couples')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     Couples Date Night Kits
                   </button>
@@ -208,7 +208,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('all')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     All Formulations
                   </button>
@@ -226,7 +226,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => scrollTo('trust-strip')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     Discreet Packaging Guide
                   </button>
@@ -235,13 +235,13 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={handleBillingModal}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     Discreet Billing Preview
                   </button>
                 </li>
                 <li>
-                  <Link href="/privacy-policy" className="hover:text-[#007BA7] transition-colors">
+                  <Link href="/privacy-policy" className="hover:text-[#EB1B23] transition-colors">
                     Delivery &amp; Privacy Policy
                   </Link>
                 </li>
@@ -249,7 +249,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => scrollTo('tech-grid')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     AYUSH Certifications
                   </button>
@@ -264,12 +264,12 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
               </h4>
               <ul className="space-y-2 font-medium text-slate-500">
                 <li>
-                  <Link href="/" className="hover:text-[#007BA7] transition-colors">
+                  <Link href="/" className="hover:text-[#EB1B23] transition-colors">
                     About Playtime Labs
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="hover:text-[#007BA7] transition-colors font-bold text-[#0A0A0A]">
+                  <Link href="/blog" className="hover:text-[#EB1B23] transition-colors font-bold text-[#0A0A0A]">
                     Clinical Journal
                   </Link>
                 </li>
@@ -277,18 +277,18 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
                   <button
                     type="button"
                     onClick={() => scrollTo('tech-grid')}
-                    className="hover:text-[#007BA7] transition-colors cursor-pointer"
+                    className="hover:text-[#EB1B23] transition-colors cursor-pointer"
                   >
                     Ayurvedic Science
                   </button>
                 </li>
                 <li>
-                  <Link href="/privacy-policy" className="hover:text-[#007BA7] transition-colors">
+                  <Link href="/privacy-policy" className="hover:text-[#EB1B23] transition-colors">
                     Medical Panel &amp; Ethics
                   </Link>
                 </li>
                 <li>
-                  <Link href="/account" className="hover:text-[#007BA7] transition-colors">
+                  <Link href="/account" className="hover:text-[#EB1B23] transition-colors">
                     My Account
                   </Link>
                 </li>

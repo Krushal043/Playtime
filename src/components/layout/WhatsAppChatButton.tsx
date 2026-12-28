@@ -202,7 +202,7 @@ export default function WhatsAppChatButton() {
             <Gift className="w-5 h-5 text-yellow-200 animate-bounce" />
             <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-300 opacity-75" />
-              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400 border border-[#0a193d]" />
+              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400 border border-[#0A0A0A]" />
             </span>
           </button>
 
@@ -265,11 +265,11 @@ export default function WhatsAppChatButton() {
           <div className="mb-3 w-[calc(100vw-32px)] sm:w-[380px] h-[520px] max-h-[75vh] rounded-3xl bg-[#030917]/95 border border-emerald-500/30 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300 text-white z-50">
             
             {/* Header */}
-            <div className="p-4 bg-gradient-to-r from-[#051336] via-[#092257] to-[#041d42] border-b border-white/10 flex items-center justify-between shrink-0">
+            <div className="p-4 bg-gradient-to-r from-[#050505] via-[#092257] to-[#041d42] border-b border-white/10 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="relative w-9 h-9 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shadow-md">
                   <Bot className="w-5 h-5 text-emerald-400" />
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-[#051336]" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-[#050505]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -379,7 +379,7 @@ export default function WhatsAppChatButton() {
         <div className="relative group animate-float-slow">
           <button
             onClick={() => setIsBotOpen(!isBotOpen)}
-            className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-[#051336] via-[#092257] to-[#041d42] border-2 border-emerald-400/60 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/60 hover:scale-115 active:scale-90 transition-all duration-300 cursor-pointer relative"
+            className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-[#050505] via-[#092257] to-[#041d42] border-2 border-emerald-400/60 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/60 hover:scale-115 active:scale-90 transition-all duration-300 cursor-pointer relative"
             title={isBotOpen ? 'Close AI Advisor' : 'Open Ayurvedic AI Advisor'}
             aria-label={isBotOpen ? 'Close AI Advisor' : 'Open Ayurvedic AI Advisor'}
           >

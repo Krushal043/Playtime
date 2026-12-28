@@ -32,7 +32,7 @@ export function HybridLoadingBadge({
 }) {
   return (
     <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-none animate-in fade-in slide-in-from-top-3 duration-300">
-      <div className="bg-white/95 backdrop-blur-2xl px-4 py-2 rounded-full border border-slate-200/90 shadow-[0_10px_35px_-5px_rgba(5,19,54,0.25)] flex items-center gap-2.5 text-[#051336]">
+      <div className="bg-white/95 backdrop-blur-2xl px-4 py-2 rounded-full border border-slate-200/90 shadow-[0_10px_35px_-5px_rgba(5,5,5,0.25)] flex items-center gap-2.5 text-[#050505]">
         {/* Animated Couple Kiss Heart Badge (Blue Man + Red Woman) */}
         <div className="flex items-center gap-0.5 shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-kiss-man" />
@@ -82,7 +82,7 @@ export function ProductDetailSkeleton() {
       <HybridLoadingBadge text="Loading Formulation Details..." />
 
       {/* Header Placeholder */}
-      <div className="sticky top-0 z-50 w-full bg-[#051336] h-16 border-b border-blue-900/40 flex items-center px-4 sm:px-8 justify-between">
+      <div className="sticky top-0 z-50 w-full bg-[#050505] h-16 border-b border-blue-900/40 flex items-center px-4 sm:px-8 justify-between">
         <Skeleton className="h-8 w-36 rounded-xl bg-slate-800/80" />
         <Skeleton className="h-9 w-72 rounded-full hidden lg:block bg-slate-800/80" />
         <div className="flex gap-2">
@@ -173,7 +173,7 @@ export function HomePageSkeleton() {
       <HybridLoadingBadge text="Loading Playtime Formulations..." />
 
       {/* Header Placeholder */}
-      <div className="sticky top-0 z-50 w-full bg-[#051336] h-16 border-b border-blue-900/40 flex items-center px-4 sm:px-8 justify-between">
+      <div className="sticky top-0 z-50 w-full bg-[#050505] h-16 border-b border-blue-900/40 flex items-center px-4 sm:px-8 justify-between">
         <Skeleton className="h-8 w-36 rounded-xl bg-slate-800/80" />
         <Skeleton className="h-9 w-72 rounded-full hidden lg:block bg-slate-800/80" />
         <div className="flex gap-2">

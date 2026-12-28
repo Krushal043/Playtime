@@ -51,15 +51,15 @@ export default function AeroHeroIsland({
   return (
     <section ref={sectionRef} className="w-full pt-1 pb-4">
       {/* Full Width Hero Banner Container (Solid & Static, No Hover Tilt) */}
-      <div className="relative w-full bg-white/85 backdrop-blur-2xl border-y border-white/95 px-4 sm:px-8 lg:px-16 py-8 sm:py-12 lg:py-16 overflow-hidden shadow-[0_15px_40px_-10px_rgba(10,10,10,0.06)]">
+      <div className="relative w-full bg-white/85 backdrop-blur-2xl border-y border-white/95 px-4 sm:px-8 lg:px-16 py-5 sm:py-12 lg:py-16 overflow-hidden shadow-[0_15px_40px_-10px_rgba(10,10,10,0.06)]">
         {/* Ambient Radial Glows with parallax */}
         <div
           ref={blobRef1}
-          className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#007BA7]/10 rounded-full blur-3xl pointer-events-none -z-0"
+          className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#EB1B23]/10 rounded-full blur-3xl pointer-events-none -z-0"
         />
         <div
           ref={blobRef2}
-          className="absolute bottom-0 left-10 w-[500px] h-[500px] bg-[#FF2D95]/10 rounded-full blur-3xl pointer-events-none -z-0"
+          className="absolute bottom-0 left-10 w-[500px] h-[500px] bg-[#EB1B23]/10 rounded-full blur-3xl pointer-events-none -z-0"
         />
 
         {/* Live Social Proof Floating Pill */}
@@ -73,16 +73,16 @@ export default function AeroHeroIsland({
           </span>
         </div>
 
-        {/* Floating particles */}
+        {/* Floating particles (hidden on mobile) */}
         {[...Array(8)].map((_, i) => (
           <div
             key={i}
-            className="particle-float absolute rounded-full pointer-events-none"
+            className="hidden sm:block particle-float absolute rounded-full pointer-events-none"
             style={
               {
                 width: `${4 + (i % 3) * 3}px`,
                 height: `${4 + (i % 3) * 3}px`,
-                background: i % 2 === 0 ? 'rgba(0,123,167,0.35)' : 'rgba(255,45,149,0.35)',
+                background: i % 2 === 0 ? 'rgba(235, 27, 35,0.35)' : 'rgba(235, 27, 35,0.35)',
                 left: `${8 + i * 12}%`,
                 top: `${15 + (i % 4) * 20}%`,
                 '--duration': `${4 + i * 0.7}s`,
@@ -92,24 +92,24 @@ export default function AeroHeroIsland({
           />
         ))}
 
-        <div className="max-w-[1500px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="max-w-[1500px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center">
 
           {/* Left Hero Column: Typography & CTAs */}
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-3 sm:space-y-6">
 
-            {/* Top Pill Tag — entrance #1 */}
+            {/* Top Pill Tag — desktop/tablet only */}
             <div
               data-entrance
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-[#0A0A0A] text-[11px] font-black uppercase tracking-wider w-fit shadow-xs badge-3d-rotate"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-[#0A0A0A] text-[11px] font-black uppercase tracking-wider w-fit shadow-xs badge-3d-rotate"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#007BA7]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#EB1B23]" />
               <span>PREMIUM AYURVEDIC FORMULATIONS</span>
             </div>
 
             {/* Giant Bold Headline — entrance #2 */}
             <h1
               data-entrance
-              className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0A0A0A] tracking-tight leading-[1.08] uppercase"
+              className="text-[22px] leading-[1.15] sm:text-5xl lg:text-6xl font-black text-[#0A0A0A] tracking-tight sm:leading-[1.08] uppercase"
             >
               BOTANICAL WELLNESS <br className="hidden sm:inline" />
               FOR ENDURANCE, <br className="hidden sm:inline" />
@@ -121,36 +121,36 @@ export default function AeroHeroIsland({
             {/* Subtitle — entrance #3 */}
             <p
               data-entrance
-              className="text-slate-600 text-xs sm:text-sm font-medium max-w-lg leading-relaxed"
+              className="text-slate-600 text-xs sm:text-sm font-medium max-w-lg leading-relaxed line-clamp-2 sm:line-clamp-none"
             >
               Clinically tested, transfer-free Ayurvedic solutions engineered for prolonged endurance and cellular vitality. 100% plain brown box delivery guaranteed.
             </p>
 
             {/* Dual Pill CTA Buttons — entrance #4 */}
-            <div data-entrance className="flex flex-wrap items-center gap-3 pt-2">
+            <div data-entrance className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3 pt-1 sm:pt-2">
               <button
                 onClick={onShopClick}
-                className="ripple-container magnetic-btn bg-gradient-to-r from-[#0A0A0A] via-[#005f82] to-[#007BA7] hover:from-[#0A0A0A] hover:via-[#FF2D95] hover:to-[#FF2D95] text-white px-7 py-3.5 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-3 cursor-pointer transition-all duration-300 shadow-lg hover:shadow-xl group btn-press-pulse"
+                className="ripple-container magnetic-btn bg-gradient-to-r from-[#0A0A0A] via-[#C4121A] to-[#EB1B23] hover:from-[#0A0A0A] hover:via-[#EB1B23] hover:to-[#EB1B23] text-white px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-xs font-black uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer transition-all duration-300 shadow-lg hover:shadow-xl group btn-press-pulse"
               >
                 <span>Explore Formulations</span>
-                <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
                   <ArrowRight className="w-3.5 h-3.5 text-white" />
                 </span>
               </button>
 
               <button
                 onClick={onQuizClick}
-                className="magnetic-btn bg-white hover:bg-slate-50 text-[#0A0A0A] hover:text-[#007BA7] border-2 border-slate-200/90 hover:border-[#007BA7] px-6 py-3.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer transition-all shadow-xs hover:shadow-md btn-press-pulse"
+                className="hidden sm:block magnetic-btn bg-white hover:bg-slate-50 text-[#0A0A0A] hover:text-[#EB1B23] border-2 border-slate-200/90 hover:border-[#EB1B23] px-6 py-3.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer transition-all shadow-xs hover:shadow-md btn-press-pulse text-center"
               >
                 Take 30s Intimacy Quiz
               </button>
             </div>
 
-            {/* Trust chips — entrance #5 */}
-            <div data-entrance className="flex flex-wrap items-center gap-2 pt-1">
+            {/* Trust chips — desktop/tablet only to keep mobile clean */}
+            <div data-entrance className="hidden sm:flex flex-wrap items-center gap-2 pt-1">
               {[
                 { icon: EyeOff, label: 'Plain Box Delivery', color: 'text-emerald-600' },
-                { icon: ShieldCheck, label: 'AYUSH Certified', color: 'text-[#007BA7]' },
+                { icon: ShieldCheck, label: 'AYUSH Certified', color: 'text-[#EB1B23]' },
                 { icon: Star, label: '4.9 ★ 10K+ Couples', color: 'text-amber-500' },
               ].map(({ icon: Icon, label, color }) => (
                 <span
@@ -165,14 +165,14 @@ export default function AeroHeroIsland({
 
           </div>
 
-          {/* Right Hero Column: 3D Product Visual */}
-          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[360px] sm:min-h-[440px]">
+          {/* Right Hero Column: 3D Product Visual (desktop only) */}
+          <div className="hidden lg:flex lg:col-span-5 relative flex-col items-center justify-center min-h-[180px] sm:min-h-[380px] lg:min-h-[440px]">
 
             {/* 3D tilting product stage */}
             <div
               ref={imgRef}
               {...imgHandlers}
-              className="relative w-full h-[360px] sm:h-[440px] rounded-3xl overflow-hidden border border-slate-200/80 shadow-md bg-gradient-to-b from-white via-[#fcfbf9] to-slate-100/60 flex items-center justify-center cursor-pointer"
+              className="relative w-full h-[180px] sm:h-[380px] lg:h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 shadow-md bg-gradient-to-b from-white via-[#fcfbf9] to-slate-100/60 flex items-center justify-center cursor-pointer"
               style={{ transformStyle: 'preserve-3d' }}
             >
               {/* Shine layer */}
@@ -185,30 +185,30 @@ export default function AeroHeroIsland({
               <div className="product-3d-float w-full h-full relative">
                 <Image
                   src={flagship?.image || 'https://images.unsplash.com/photo-1608248597358-1e4e69d7634f?w=800&auto=format&fit=crop&q=80'}
-                  alt="Playtime Flagship Formulation"
+                  alt="Raftaar Flagship Formulation"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain p-6 sm:p-10 drop-shadow-2xl"
+                  className="object-contain p-4 sm:p-10 drop-shadow-2xl"
                   priority
                 />
 
-                {/* Interactive Floating Botanical Actives Badges */}
-                <div className="absolute top-8 left-3 z-30 group/herb cursor-pointer animate-float-slow">
-                  <div className="px-3 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#007BA7]/40 shadow-lg flex items-center gap-2 hover:scale-105 transition-all">
+                {/* Interactive Floating Botanical Actives Badges (desktop/tablet) */}
+                <div className="hidden sm:block absolute top-8 left-3 z-30 group/herb cursor-pointer animate-float-slow">
+                  <div className="px-3 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#EB1B23]/40 shadow-lg flex items-center gap-2 hover:scale-105 transition-all">
                     <span className="text-sm">🌿</span>
                     <div className="text-left">
                       <p className="text-[10px] font-black text-[#0A0A0A] leading-tight">98% Pure Eugenol</p>
-                      <p className="text-[9px] text-[#007BA7] font-bold">Standardized Clove Satva</p>
+                      <p className="text-[9px] text-[#EB1B23] font-bold">Standardized Clove Satva</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="absolute bottom-16 left-4 z-30 group/herb2 cursor-pointer animate-float-alt">
-                  <div className="px-3 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#FF2D95]/40 shadow-lg flex items-center gap-2 hover:scale-105 transition-all">
+                <div className="hidden sm:block absolute bottom-16 left-4 z-30 group/herb2 cursor-pointer animate-float-alt">
+                  <div className="px-3 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md border border-[#EB1B23]/40 shadow-lg flex items-center gap-2 hover:scale-105 transition-all">
                     <span className="text-sm">⛰️</span>
                     <div className="text-left">
                       <p className="text-[10px] font-black text-[#0A0A0A] leading-tight">24K Gold Shilajit</p>
-                      <p className="text-[9px] text-[#FF2D95] font-bold">&gt;75% Fulvic Acid</p>
+                      <p className="text-[9px] text-[#EB1B23] font-bold">&gt;75% Fulvic Acid</p>
                     </div>
                   </div>
                 </div>
@@ -221,8 +221,8 @@ export default function AeroHeroIsland({
               <div className="hidden lg:flex flex-col gap-2.5 absolute top-5 right-5 z-20 pointer-events-none">
                 {[
                   { icon: EyeOff, title: 'Plain Box Delivery', sub: '100% Discreet Brown Carton', bg: 'bg-emerald-50', border: 'border-emerald-100', iconColor: 'text-emerald-700' },
-                  { icon: ShieldCheck, title: 'AYUSH Certified', sub: 'Doctor Panel Approved', bg: 'bg-blue-50', border: 'border-blue-100', iconColor: 'text-[#007BA7]' },
-                  { icon: Zap, title: 'Zero Numbness', sub: 'Transfer-free Action', bg: 'bg-rose-50', border: 'border-rose-100', iconColor: 'text-[#FF2D95]' },
+                  { icon: ShieldCheck, title: 'AYUSH Certified', sub: 'Doctor Panel Approved', bg: 'bg-blue-50', border: 'border-blue-100', iconColor: 'text-[#EB1B23]' },
+                  { icon: Zap, title: 'Zero Numbness', sub: 'Transfer-free Action', bg: 'bg-rose-50', border: 'border-rose-100', iconColor: 'text-[#EB1B23]' },
                 ].map(({ icon: Icon, title, sub, bg, border, iconColor }, i) => (
                   <div
                     key={title}
@@ -240,8 +240,8 @@ export default function AeroHeroIsland({
                 ))}
               </div>
 
-              {/* Bottom-Right Social Proof Pill */}
-              <div className="absolute bottom-4 left-4 sm:left-auto sm:right-4 z-20 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl py-2 px-3.5 shadow-lg flex items-center gap-3 animate-badge-pop">
+              {/* Bottom-Right Social Proof Pill (desktop/tablet) */}
+              <div className="hidden sm:flex absolute bottom-4 right-4 z-20 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl py-2 px-3.5 shadow-lg items-center gap-3 animate-badge-pop">
                 <div className="flex -space-x-2 overflow-hidden">
                   {[
                     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
@@ -265,23 +265,6 @@ export default function AeroHeroIsland({
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Mobile Feature Strip */}
-            <div className="flex lg:hidden flex-wrap items-center justify-center gap-2 mt-4 w-full">
-              {[
-                { icon: EyeOff, label: 'Plain Box Delivery', color: 'text-emerald-600' },
-                { icon: ShieldCheck, label: 'AYUSH Certified', color: 'text-[#007BA7]' },
-                { icon: Zap, label: 'Zero Numbness', color: 'text-[#FF2D95]' },
-              ].map(({ icon: Icon, label, color }) => (
-                <span
-                  key={label}
-                  className="trust-card-3d inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-700 shadow-2xs"
-                >
-                  <Icon className={`w-3 h-3 ${color}`} />
-                  {label}
-                </span>
-              ))}
             </div>
 
           </div>

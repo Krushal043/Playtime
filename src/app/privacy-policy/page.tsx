@@ -19,21 +19,21 @@ import {
 export const metadata: Metadata = {
   title: 'Discreet Shipping & Privacy Policy | 100% Confidential Guarantee',
   description:
-    'Playtime Privacy Policy & Discreet Delivery Protocol. Learn how our 100% plain, unmarked brown boxes, anonymous billing statements, and 256-bit data encryption keep your intimate wellness completely private.',
+    'Raftaar Privacy Policy & Discreet Delivery Protocol. Learn how our 100% plain, unmarked brown boxes, anonymous billing statements, and 256-bit data encryption keep your intimate wellness completely private.',
   openGraph: {
-    title: 'Discreet Shipping & Privacy Policy | Playtime Luxury Wellness',
+    title: 'Discreet Shipping & Privacy Policy | Raftaar Luxury Wellness',
     description:
       'Learn how our 100% plain unmarked packaging and anonymous billing statements keep your adult wellness purchases completely private.',
-    url: 'https://playtime.in/privacy-policy',
+    url: 'https://raftaar.in/privacy-policy',
     type: 'article',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Discreet Shipping & Privacy Policy | Playtime',
+    title: 'Discreet Shipping & Privacy Policy | Raftaar',
     description: '100% Plain packaging guarantee and anonymous billing descriptors across India.',
   },
   alternates: {
-    canonical: 'https://playtime.in/privacy-policy',
+    canonical: 'https://raftaar.in/privacy-policy',
   },
 };
 
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
             <EyeOff className="w-3.5 h-3.5 text-emerald-600" />
             100% Zero-Trace Confidentiality
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-[#0a193d] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black text-[#0A0A0A] tracking-tight">
             Discreet Shipping &amp; Privacy Policy
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
             <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200">
               <EyeOff className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0a193d]">100% Plain Packaging</h3>
+            <h3 className="text-base font-bold text-[#0A0A0A]">100% Plain Packaging</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Every parcel leaves our facility in a plain, unmarked brown cardboard box or heavy opaque polybag with tamper-proof black security tape. Zero outer logos, zero product descriptions, zero brand names.
             </p>
@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
             <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200">
               <Lock className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0a193d]">Anonymous Billing Descriptor</h3>
+            <h3 className="text-base font-bold text-[#0A0A0A]">Anonymous Billing Descriptor</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Your bank account, credit card, or UPI statement will display only a generic billing descriptor such as &ldquo;PT Logistics Services&rdquo;. No mention of adult products or wellness.
             </p>
@@ -87,7 +87,7 @@ export default function PrivacyPolicyPage() {
             <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0a193d]">Zero Third-Party Data Sharing</h3>
+            <h3 className="text-base font-bold text-[#0A0A0A]">Zero Third-Party Data Sharing</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               We never sell, rent, or monetize your contact information, phone numbers, or order histories with data brokers, ad networks, or telemarketers.
             </p>
@@ -97,7 +97,7 @@ export default function PrivacyPolicyPage() {
             <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
               <Truck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0a193d]">Discreet Delivery Couriers</h3>
+            <h3 className="text-base font-bold text-[#0A0A0A]">Discreet Delivery Couriers</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               We partner exclusively with top tier logistics providers (BlueDart, Delhivery, Xpressbees). Delivery couriers have zero knowledge of parcel contents and require an OTP upon handover.
             </p>
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
         <div className="glass-card rounded-3xl p-6 sm:p-10 border border-white/90 space-y-8 text-xs sm:text-sm text-slate-700 leading-relaxed">
           
           <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0a193d] flex items-center gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0A0A0A] flex items-center gap-2">
               <FileText className="w-5 h-5 text-rose-600" />
               1. What Information We Collect
             </h2>
@@ -123,7 +123,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3 border-t border-slate-200/80 pt-6">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0a193d] flex items-center gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0A0A0A] flex items-center gap-2">
               <UserCheck className="w-5 h-5 text-rose-600" />
               2. Strict 18+ Age Verification
             </h2>
@@ -133,7 +133,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3 border-t border-slate-200/80 pt-6">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0a193d] flex items-center gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0A0A0A] flex items-center gap-2">
               <Lock className="w-5 h-5 text-rose-600" />
               3. Data Encryption &amp; Security Standards
             </h2>
@@ -148,7 +148,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3 border-t border-slate-200/80 pt-6">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0a193d] flex items-center gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0A0A0A] flex items-center gap-2">
               <Truck className="w-5 h-5 text-rose-600" />
               4. Return &amp; Hygiene Policy
             </h2>
@@ -158,7 +158,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3 border-t border-slate-200/80 pt-6">
-            <h2 className="text-lg sm:text-xl font-bold text-[#0a193d] flex items-center gap-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0A0A0A] flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-rose-600" />
               5. Contact Our Privacy Officer
             </h2>

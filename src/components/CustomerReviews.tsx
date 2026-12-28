@@ -14,11 +14,11 @@ export default function CustomerReviews() {
       {/* Header with aggregate score */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-slate-200/80">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0a193d] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0A0A0A] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
             <MessageSquareHeart className="w-3.5 h-3.5 text-rose-600" />
             Real Customer Stories
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0a193d] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0A0A0A] tracking-tight">
             Loved By 5,00,000+ Couples
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
@@ -28,7 +28,7 @@ export default function CustomerReviews() {
 
         {/* Score Card in Frosted Glass */}
         <div className="flex items-center gap-4 p-4 rounded-2xl glass-card-elevated border border-white/95 shadow-md">
-          <div className="text-3xl font-black text-[#0a193d]">4.9</div>
+          <div className="text-3xl font-black text-[#0A0A0A]">4.9</div>
           <div className="space-y-0.5">
             <div className="flex text-amber-500">
               {[...Array(5)].map((_, i) => (
@@ -78,7 +78,7 @@ export default function CustomerReviews() {
                 />
               </div>
               <div className="min-w-0">
-                <h4 className="text-xs font-bold text-[#0a193d] truncate">{review.name}</h4>
+                <h4 className="text-xs font-bold text-[#0A0A0A] truncate">{review.name}</h4>
                 <p className="text-[10px] text-slate-500 font-semibold">{review.location}</p>
                 <p className="text-[9px] text-blue-900 font-bold truncate mt-0.5">Purchased: {review.product}</p>
               </div>

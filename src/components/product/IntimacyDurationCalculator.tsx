@@ -23,7 +23,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
   const recommendedPack = recommendedProduct.packs[0];
 
   return (
-    <section className="py-16 sm:py-20 relative overflow-hidden text-[#0a193d]">
+    <section className="py-16 sm:py-20 relative overflow-hidden text-[#0A0A0A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         
         {/* Header */}
@@ -32,7 +32,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
             <Clock className="w-4 h-4 text-blue-600" />
             Interactive Clinical Estimation
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0a193d] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#0A0A0A] tracking-tight mb-4">
             Calculate Your Intimacy Timeline
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
@@ -49,10 +49,10 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
             {/* Slider 1: Current Intimacy Window */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <label className="text-sm font-black text-[#0a193d] flex items-center gap-2">
+                <label className="text-sm font-black text-[#0A0A0A] flex items-center gap-2">
                   <span>Current Average Climax Window:</span>
                 </label>
-                <span className="px-3.5 py-1 rounded-full bg-slate-100 text-[#0a193d] text-sm font-black border border-slate-200">
+                <span className="px-3.5 py-1 rounded-full bg-slate-100 text-[#0A0A0A] text-sm font-black border border-slate-200">
                   {currentMinutes} {currentMinutes === 1 ? 'Minute' : 'Minutes'}
                 </span>
               </div>
@@ -77,7 +77,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
 
             {/* Selector: Primary Couple Goal */}
             <div>
-              <label className="block text-sm font-black text-[#0a193d] mb-3">
+              <label className="block text-sm font-black text-[#0A0A0A] mb-3">
                 Select Your Main Intimacy Objective:
               </label>
 
@@ -101,7 +101,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
                       }`}
                     >
                       <Icon className={`w-5 h-5 mb-2 ${isSelected ? 'text-rose-600' : 'text-slate-400'}`} />
-                      <p className="text-xs font-black text-[#0a193d]">{item.title}</p>
+                      <p className="text-xs font-black text-[#0A0A0A]">{item.title}</p>
                       <p className="text-[11px] text-slate-500 font-medium mt-0.5">{item.desc}</p>
                     </button>
                   );
@@ -124,7 +124,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
           </div>
 
           {/* Right Column: Projected Results Box */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#07173e] via-[#0a193d] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#111111] via-[#0A0A0A] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
             
             {/* Ambient Lighting Glow */}
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-rose-500/20 rounded-full blur-2xl pointer-events-none" />

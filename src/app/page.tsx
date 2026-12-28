@@ -95,7 +95,7 @@ export default function Home() {
   }, [products, selectedCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen silver-shade-bg flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+    <div className="min-h-screen silver-shade-bg flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
       
       {/* 18+ Discretion Gate */}
       <AgeVerificationModal />

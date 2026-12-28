@@ -22,20 +22,20 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   if (!post) {
     return {
-      title: 'Article Not Found | Playtime Clinical Journal',
+      title: 'Article Not Found | Raftaar Clinical Journal',
     };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://playtime.in';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://raftaar.in';
 
   return {
-    title: `${post.title} | Playtime Clinical Journal`,
+    title: `${post.title} | Raftaar Clinical Journal`,
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
       url: `${siteUrl}/blog/${post.slug}`,
-      siteName: 'Playtime Intimate Wellness',
+      siteName: 'Raftaar Intimate Wellness',
       images: [
         {
           url: post.image,

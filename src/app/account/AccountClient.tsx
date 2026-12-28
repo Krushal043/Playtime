@@ -74,12 +74,12 @@ export default function AccountClient() {
 
   if (!user) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
         <AeroNavbar />
 
         <main className="flex-1 max-w-lg mx-auto px-4 py-16 text-center space-y-6">
           <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-[#FF2D95]/10 border border-[#FF2D95]/30 text-[#FF2D95] flex items-center justify-center mx-auto shadow-sm">
+            <div className="w-16 h-16 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/30 text-[#EB1B23] flex items-center justify-center mx-auto shadow-sm">
               <UserIcon className="w-8 h-8" />
             </div>
 
@@ -94,7 +94,7 @@ export default function AccountClient() {
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="w-full py-4 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(0,123,167,0.35)] cursor-pointer transition-all active:scale-95"
+                className="w-full py-4 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] cursor-pointer transition-all active:scale-95"
               >
                 Sign In with Mobile OTP / Email &rarr;
               </button>
@@ -102,9 +102,9 @@ export default function AccountClient() {
               <button
                 type="button"
                 onClick={demoLogin}
-                className="w-full py-3.5 rounded-full bg-[#0A0A0A] hover:bg-[#181818] text-slate-100 border border-[#007BA7]/30 text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all active:scale-95"
+                className="w-full py-3.5 rounded-full bg-[#0A0A0A] hover:bg-[#181818] text-slate-100 border border-[#EB1B23]/30 text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all active:scale-95"
               >
-                <Zap className="w-4 h-4 fill-current text-[#007BA7]" />
+                <Zap className="w-4 h-4 fill-current text-[#EB1B23]" />
                 <span>⚡ 1-Click Instant Demo Login (Rahul Sharma)</span>
               </button>
             </div>
@@ -117,7 +117,7 @@ export default function AccountClient() {
   }
 
   return (
-    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
       <AeroNavbar />
 
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-8">
@@ -125,13 +125,13 @@ export default function AccountClient() {
         {/* User Profile Header Card */}
         <div className="glass-card-elevated rounded-3xl p-6 sm:p-8 border border-white/90 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#0A0A0A] to-[#007BA7] text-white font-black text-2xl flex items-center justify-center shadow-md">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#0A0A0A] to-[#EB1B23] text-white font-black text-2xl flex items-center justify-center shadow-md">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black text-[#0A0A0A]">{user.name}</h1>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FF2D95]/15 text-[#FF2D95] border border-[#FF2D95]/30 text-[10px] font-black uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EB1B23]/15 text-[#EB1B23] border border-[#EB1B23]/30 text-[10px] font-black uppercase tracking-wider">
                   Member
                 </span>
               </div>
@@ -144,7 +144,7 @@ export default function AccountClient() {
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={logout}
-              className="px-4 py-2.5 rounded-full border border-slate-300/80 bg-white/80 hover:bg-[#FF2D95]/10 hover:text-[#FF2D95] hover:border-[#FF2D95]/30 text-slate-700 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
+              className="px-4 py-2.5 rounded-full border border-slate-300/80 bg-white/80 hover:bg-[#EB1B23]/10 hover:text-[#EB1B23] hover:border-[#EB1B23]/30 text-slate-700 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
             >
               <LogOut className="w-4 h-4" />
               <span>Sign Out</span>
@@ -157,7 +157,7 @@ export default function AccountClient() {
           <button
             onClick={() => setActiveTab('orders')}
             className={`pb-3 border-b-2 flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
-              activeTab === 'orders' ? 'border-[#FF2D95] text-[#FF2D95] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
+              activeTab === 'orders' ? 'border-[#EB1B23] text-[#EB1B23] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
             }`}
           >
             <Package className="w-4 h-4" />
@@ -167,7 +167,7 @@ export default function AccountClient() {
           <button
             onClick={() => setActiveTab('addresses')}
             className={`pb-3 border-b-2 flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
-              activeTab === 'addresses' ? 'border-[#FF2D95] text-[#FF2D95] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
+              activeTab === 'addresses' ? 'border-[#EB1B23] text-[#EB1B23] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
             }`}
           >
             <MapPin className="w-4 h-4" />
@@ -177,7 +177,7 @@ export default function AccountClient() {
           <button
             onClick={() => setActiveTab('privacy')}
             className={`pb-3 border-b-2 flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
-              activeTab === 'privacy' ? 'border-[#FF2D95] text-[#FF2D95] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
+              activeTab === 'privacy' ? 'border-[#EB1B23] text-[#EB1B23] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
             }`}
           >
             <EyeOff className="w-4 h-4" />
@@ -214,7 +214,7 @@ export default function AccountClient() {
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        Placed on {new Date(ord.createdAt).toLocaleDateString()} • Tracking: <span className="font-mono text-[#FF2D95] font-bold">{ord.trackingNumber}</span>
+                        Placed on {new Date(ord.createdAt).toLocaleDateString()} • Tracking: <span className="font-mono text-[#EB1B23] font-bold">{ord.trackingNumber}</span>
                       </p>
                     </div>
 
@@ -237,7 +237,7 @@ export default function AccountClient() {
                         </div>
                         <div className="flex-1 min-w-0 text-xs">
                           <p className="font-black text-[#0A0A0A] truncate">{item.productName}</p>
-                          <p className="text-[11px] text-[#FF2D95] font-bold">{item.packLabel}</p>
+                          <p className="text-[11px] text-[#EB1B23] font-bold">{item.packLabel}</p>
                           <p className="text-[10px] text-slate-500">Qty: {item.quantity} • ₹{item.price}</p>
                         </div>
                       </div>
@@ -256,7 +256,7 @@ export default function AccountClient() {
                       className="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#0A0A0A] font-black flex items-center gap-1.5 cursor-pointer shadow-sm border border-slate-300/80 hover:shadow-md transition-all"
                     >
                       <span>View Full Order Summary &amp; Invoice</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-[#FF2D95]" />
+                      <ExternalLink className="w-3.5 h-3.5 text-[#EB1B23]" />
                     </Link>
                   </div>
                 </div>
@@ -292,7 +292,7 @@ export default function AccountClient() {
                     key={addr.id}
                     className={`rounded-3xl p-6 border transition-all text-xs flex flex-col justify-between space-y-4 ${
                       isDefault
-                        ? 'glass-card-elevated border-[#FF2D95]/80 shadow-xl ring-2 ring-[#FF2D95]/20'
+                        ? 'glass-card-elevated border-[#EB1B23]/80 shadow-xl ring-2 ring-[#EB1B23]/20'
                         : 'glass-card border-white/80 shadow-md'
                     }`}
                   >
@@ -304,7 +304,7 @@ export default function AccountClient() {
                             {addr.addressType}
                           </span>
                           {isDefault && (
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FF2D95] text-white text-[10px] font-black shadow-xs">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#EB1B23] text-white text-[10px] font-black shadow-xs">
                               Default
                             </span>
                           )}
@@ -323,7 +323,7 @@ export default function AccountClient() {
                         <button
                           type="button"
                           onClick={() => setDefaultAddress(addr.id)}
-                          className="text-xs text-[#FF2D95] font-bold hover:underline cursor-pointer"
+                          className="text-xs text-[#EB1B23] font-bold hover:underline cursor-pointer"
                         >
                           Set as Default
                         </button>
@@ -333,7 +333,7 @@ export default function AccountClient() {
                       <button
                         type="button"
                         onClick={() => deleteAddress(addr.id)}
-                        className="text-slate-400 hover:text-[#FF2D95] p-1 cursor-pointer transition-colors"
+                        className="text-slate-400 hover:text-[#EB1B23] p-1 cursor-pointer transition-colors"
                         title="Delete Address"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -358,7 +358,7 @@ export default function AccountClient() {
                         required
                         value={newAddr.fullName}
                         onChange={(e) => setNewAddr({ ...newAddr, fullName: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-bold"
+                        className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-bold"
                       />
                     </div>
 
@@ -370,7 +370,7 @@ export default function AccountClient() {
                           required
                           value={newAddr.phone}
                           onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-bold"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-bold"
                         />
                       </div>
                       <div>
@@ -380,7 +380,7 @@ export default function AccountClient() {
                           required
                           value={newAddr.pincode}
                           onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-bold"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-bold"
                         />
                       </div>
                     </div>
@@ -392,7 +392,7 @@ export default function AccountClient() {
                         required
                         value={newAddr.addressLine1}
                         onChange={(e) => setNewAddr({ ...newAddr, addressLine1: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#007BA7]"
+                        className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23]"
                       />
                     </div>
 
@@ -402,7 +402,7 @@ export default function AccountClient() {
                         type="text"
                         value={newAddr.addressLine2}
                         onChange={(e) => setNewAddr({ ...newAddr, addressLine2: e.target.value })}
-                        className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#007BA7]"
+                        className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23]"
                       />
                     </div>
 
@@ -414,7 +414,7 @@ export default function AccountClient() {
                           required
                           value={newAddr.city}
                           onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#007BA7]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23]"
                         />
                       </div>
                       <div>
@@ -424,7 +424,7 @@ export default function AccountClient() {
                           required
                           value={newAddr.state}
                           onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
-                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#007BA7]"
+                          className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-slate-200 text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23]"
                         />
                       </div>
                     </div>
@@ -476,7 +476,7 @@ export default function AccountClient() {
               </div>
 
               <div className="p-5 rounded-2xl bg-white/70 border border-slate-200/80 space-y-2 shadow-xs">
-                <div className="w-10 h-10 rounded-full bg-[#007BA7]/10 text-[#007BA7] border border-[#007BA7]/20 flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-full bg-[#EB1B23]/10 text-[#EB1B23] border border-[#EB1B23]/20 flex items-center justify-center font-black">
                   💳
                 </div>
                 <h3 className="font-black text-[#0A0A0A] text-sm">PT Logistics Statement</h3>
@@ -486,7 +486,7 @@ export default function AccountClient() {
               </div>
 
               <div className="p-5 rounded-2xl bg-white/70 border border-slate-200/80 space-y-2 shadow-xs">
-                <div className="w-10 h-10 rounded-full bg-[#FF2D95]/10 text-[#FF2D95] border border-[#FF2D95]/20 flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-full bg-[#EB1B23]/10 text-[#EB1B23] border border-[#EB1B23]/20 flex items-center justify-center font-black">
                   🔒
                 </div>
                 <h3 className="font-black text-[#0A0A0A] text-sm">Zero Courier Leakage</h3>

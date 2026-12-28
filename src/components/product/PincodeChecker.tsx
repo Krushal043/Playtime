@@ -89,7 +89,7 @@ export default function PincodeChecker({ compact = false }: PincodeCheckerProps)
   return (
     <div className={`rounded-2xl bg-white/70 border border-slate-200/90 ${compact ? 'p-3 text-xs' : 'p-4 text-xs'} shadow-xs`}>
       <div className="flex items-center justify-between mb-2">
-        <span className="font-bold text-[#0a193d] flex items-center gap-1.5">
+        <span className="font-bold text-[#0A0A0A] flex items-center gap-1.5">
           <Truck className="w-3.5 h-3.5 text-rose-500" />
           Discreet Delivery &amp; PIN Code ETA
         </span>
@@ -107,7 +107,7 @@ export default function PincodeChecker({ compact = false }: PincodeCheckerProps)
             placeholder="Enter 6-digit PIN (e.g. 400001)"
             value={pincode}
             onChange={handleInputChange}
-            className="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-[#0a193d] placeholder-slate-400 font-mono text-xs font-bold focus:outline-none focus:border-rose-500 shadow-2xs"
+            className="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-[#0A0A0A] placeholder-slate-400 font-mono text-xs font-bold focus:outline-none focus:border-rose-500 shadow-2xs"
           />
         </div>
 
@@ -123,7 +123,7 @@ export default function PincodeChecker({ compact = false }: PincodeCheckerProps)
 
       {result && (
         <div className="mt-2.5 pt-2.5 border-t border-slate-200/80 space-y-1 text-[11px] animate-in fade-in duration-200">
-          <div className="flex items-center justify-between text-[#0a193d]">
+          <div className="flex items-center justify-between text-[#0A0A0A]">
             <span className="font-bold flex items-center gap-1 text-emerald-700">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Serviceable to {result.city}

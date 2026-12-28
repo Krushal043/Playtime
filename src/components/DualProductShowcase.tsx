@@ -52,11 +52,11 @@ export default function DualProductShowcase({
       
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0a193d] text-[11px] font-black uppercase tracking-wider mb-2.5 shadow-2xs">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[#0A0A0A] text-[11px] font-black uppercase tracking-wider mb-2.5 shadow-2xs">
           <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
           <span>OUR 2 AYURVEDIC SIGNATURE HEROES</span>
         </div>
-        <h2 className="text-2xl sm:text-4xl font-black text-[#0a193d] tracking-tight">
+        <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">
           Formulated For Pure Natural Intimacy
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1.5">
@@ -133,7 +133,7 @@ export default function DualProductShowcase({
                 <div className="absolute bottom-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                   <Link
                     href={`/products/${product.id}`}
-                    className="px-4 py-2 rounded-full bg-white/95 text-[#0a193d] text-xs font-black shadow-lg backdrop-blur-md flex items-center gap-1.5 border border-slate-200"
+                    className="px-4 py-2 rounded-full bg-white/95 text-[#0A0A0A] text-xs font-black shadow-lg backdrop-blur-md flex items-center gap-1.5 border border-slate-200"
                   >
                     <span>Inspect Details</span>
                     <ArrowRight className="w-3.5 h-3.5 text-rose-600" />
@@ -150,7 +150,7 @@ export default function DualProductShowcase({
                       <div className="flex items-center text-amber-500">
                         <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                       </div>
-                      <span className="font-black text-sm text-[#0a193d]">{product.rating}</span>
+                      <span className="font-black text-sm text-[#0A0A0A]">{product.rating}</span>
                       <span className="text-xs text-slate-500 font-medium">({product.reviewsCount.toLocaleString()} reviews)</span>
                     </div>
                     <span className="text-[11px] font-extrabold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60">
@@ -160,7 +160,7 @@ export default function DualProductShowcase({
 
                   {/* Title & Tagline */}
                   <Link href={`/products/${product.id}`} className="block group/title">
-                    <h3 className="text-xl sm:text-2xl font-black text-[#0a193d] group-hover/title:text-rose-600 transition-colors line-clamp-1 tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#0A0A0A] group-hover/title:text-rose-600 transition-colors line-clamp-1 tracking-tight">
                       {product.name}
                     </h3>
                   </Link>
@@ -185,7 +185,7 @@ export default function DualProductShowcase({
                             onClick={() => handlePackChange(product.id, idx)}
                             className={`py-2 px-3 rounded-2xl text-xs font-black transition-all duration-200 cursor-pointer flex flex-col items-center justify-center active:scale-95 ${
                               isSelected
-                                ? 'bg-gradient-to-r from-[#051336] via-[#0c245c] to-[#1d4ed8] text-white shadow-md ring-1 ring-blue-400/50'
+                                ? 'bg-gradient-to-r from-[#050505] via-[#0c245c] to-[#1d4ed8] text-white shadow-md ring-1 ring-blue-400/50'
                                 : 'bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700'
                             }`}
                           >
@@ -205,7 +205,7 @@ export default function DualProductShowcase({
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <div className="flex items-baseline gap-2">
-                        <span className="text-2xl sm:text-3xl font-black text-[#051336]">
+                        <span className="text-2xl sm:text-3xl font-black text-[#050505]">
                           ₹{currentPack.price.toLocaleString('en-IN')}
                         </span>
                         {currentPack.originalPrice > currentPack.price && (

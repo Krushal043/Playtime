@@ -48,7 +48,7 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
               <Lock className="w-3.5 h-3.5" />
               Secure Error Recovery
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#0a193d]">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#0A0A0A]">
               Something Didn&apos;t Go As Planned
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -76,7 +76,7 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
 
             <Link
               href="/"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0a193d] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0A0A0A] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
             >
               <Home className="w-4 h-4" />
               <span>Return Home</span>

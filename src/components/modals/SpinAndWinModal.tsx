@@ -205,7 +205,7 @@ export default function SpinAndWinModal() {
       {/* Main Interactive Modal */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md bg-[#0a193d] rounded-3xl p-6 sm:p-7 border border-amber-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.6)] text-white text-center overflow-hidden">
+          <div className="relative w-full max-w-md bg-[#0A0A0A] rounded-3xl p-6 sm:p-7 border border-amber-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.6)] text-white text-center overflow-hidden">
             
             {/* Ambient Background Aura */}
             <div className="absolute -top-24 -left-24 w-60 h-60 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -294,10 +294,10 @@ export default function SpinAndWinModal() {
                     type="button"
                     onClick={handleSpin}
                     disabled={isSpinning}
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-linear-to-b from-amber-200 via-amber-400 to-amber-600 border-3 border-white text-[#0a193d] font-black text-xs uppercase shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer disabled:opacity-80"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-linear-to-b from-amber-200 via-amber-400 to-amber-600 border-3 border-white text-[#0A0A0A] font-black text-xs uppercase shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer disabled:opacity-80"
                   >
                     {isSpinning ? (
-                      <RotateCw className="w-5 h-5 animate-spin text-[#0a193d]" />
+                      <RotateCw className="w-5 h-5 animate-spin text-[#0A0A0A]" />
                     ) : (
                       <span className="tracking-widest">SPIN</span>
                     )}
@@ -373,7 +373,7 @@ export default function SpinAndWinModal() {
                   <button
                     type="button"
                     onClick={handleCopyAndApply}
-                    className="w-full py-3 rounded-full bg-linear-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-[#0a193d] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-98 transition-all cursor-pointer"
+                    className="w-full py-3 rounded-full bg-linear-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-[#0A0A0A] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg active:scale-98 transition-all cursor-pointer"
                   >
                     {applied ? (
                       <>

@@ -12,7 +12,7 @@ export default function SpinTeaserBanner() {
 
   return (
     <section className="py-6 px-4 max-w-7xl mx-auto w-full">
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#0a193d] via-[#161233] to-[#29081e] border-2 border-amber-500/40 p-6 sm:p-8 shadow-[0_15px_40px_rgba(245,158,11,0.18)]">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#0A0A0A] via-[#161233] to-[#29081e] border-2 border-amber-500/40 p-6 sm:p-8 shadow-[0_15px_40px_rgba(245,158,11,0.18)]">
         
         {/* Ambient Glows */}
         <div className="absolute -top-16 -left-16 w-52 h-52 bg-amber-500/25 rounded-full blur-3xl pointer-events-none" />
@@ -23,7 +23,7 @@ export default function SpinTeaserBanner() {
           {/* Left Icon + Text */}
           <div className="flex items-center gap-4 text-center md:text-left">
             <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-linear-to-br from-amber-400 via-amber-500 to-rose-600 p-0.5 shadow-lg shrink-0 flex items-center justify-center animate-bounce-gentle">
-              <div className="w-full h-full bg-[#0a193d] rounded-[14px] flex items-center justify-center">
+              <div className="w-full h-full bg-[#0A0A0A] rounded-[14px] flex items-center justify-center">
                 <Gift className="w-8 h-8 sm:w-9 sm:h-9 text-amber-300 animate-pulse" />
               </div>
             </div>
@@ -47,7 +47,7 @@ export default function SpinTeaserBanner() {
             <button
               type="button"
               onClick={triggerSpin}
-              className="w-full md:w-auto px-7 py-3.5 rounded-full bg-linear-to-r from-amber-400 via-amber-500 to-rose-600 hover:from-amber-300 hover:to-rose-500 active:scale-95 text-[#0a193d] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(245,158,11,0.4)] transition-all cursor-pointer btn-shimmer"
+              className="w-full md:w-auto px-7 py-3.5 rounded-full bg-linear-to-r from-amber-400 via-amber-500 to-rose-600 hover:from-amber-300 hover:to-rose-500 active:scale-95 text-[#0A0A0A] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(245,158,11,0.4)] transition-all cursor-pointer btn-shimmer"
             >
               <Sparkles className="w-4 h-4 fill-current" />
               <span>Spin & Win Now</span>

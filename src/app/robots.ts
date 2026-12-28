@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const rawBase = process.env.NEXT_PUBLIC_SITE_URL || 'https://playtime.in';
+  const rawBase = process.env.NEXT_PUBLIC_SITE_URL || 'https://raftaar.in';
   const baseUrl = rawBase.replace(/^http:\/\//, 'https://');
 
   return {

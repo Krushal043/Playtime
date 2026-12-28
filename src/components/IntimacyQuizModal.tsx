@@ -130,15 +130,15 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
             {/* Header */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF2D95]/10 text-[#FF2D95] text-[10px] font-black uppercase tracking-wider border border-[#FF2D95]/20">
-                  <Sparkles className="w-3 h-3 text-[#FF2D95]" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EB1B23]/10 text-[#EB1B23] text-[10px] font-black uppercase tracking-wider border border-[#EB1B23]/20">
+                  <Sparkles className="w-3 h-3 text-[#EB1B23]" />
                   30-Second Intimacy Matcher
                 </span>
                 <span className="text-xs font-bold text-slate-400">Step {step} of 3</span>
               </div>
               <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#007BA7] to-[#FF2D95] transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] transition-all duration-300"
                   style={{ width: `${(step / 3) * 100}%` }}
                 />
               </div>
@@ -162,10 +162,10 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
                         key={opt.id}
                         type="button"
                         onClick={() => handleSelect('goal', opt.id)}
-                        className="w-full p-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-left transition-all hover:scale-[1.01] hover:border-[#007BA7] cursor-pointer shadow-xs group flex items-center justify-between"
+                        className="w-full p-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-left transition-all hover:scale-[1.01] hover:border-[#EB1B23] cursor-pointer shadow-xs group flex items-center justify-between"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="p-2.5 rounded-xl bg-slate-100 group-hover:bg-[#007BA7]/10 text-[#0A0A0A] group-hover:text-[#007BA7] transition-colors">
+                          <div className="p-2.5 rounded-xl bg-slate-100 group-hover:bg-[#EB1B23]/10 text-[#0A0A0A] group-hover:text-[#EB1B23] transition-colors">
                             <Icon className="w-5 h-5" />
                           </div>
                           <div>
@@ -173,7 +173,7 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
                             <p className="text-[11px] text-slate-500">{opt.desc}</p>
                           </div>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#007BA7] group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#EB1B23] group-hover:translate-x-1 transition-all" />
                       </button>
                     );
                   })}
@@ -197,13 +197,13 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
                       key={opt.id}
                       type="button"
                       onClick={() => handleSelect('forWhom', opt.id)}
-                      className="w-full p-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-left transition-all hover:scale-[1.01] hover:border-[#007BA7] cursor-pointer shadow-xs group flex items-center justify-between"
+                      className="w-full p-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-left transition-all hover:scale-[1.01] hover:border-[#EB1B23] cursor-pointer shadow-xs group flex items-center justify-between"
                     >
                       <div>
                         <p className="text-xs font-black text-[#0A0A0A]">{opt.title}</p>
                         <p className="text-[11px] text-slate-500">{opt.desc}</p>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#007BA7] group-hover:translate-x-1 transition-all" />
+                      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#EB1B23] group-hover:translate-x-1 transition-all" />
                     </button>
                   ))}
                 </div>
@@ -226,13 +226,13 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
                       key={opt.id}
                       type="button"
                       onClick={() => handleSelect('priority', opt.id)}
-                      className="w-full p-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-left transition-all hover:scale-[1.01] hover:border-[#007BA7] cursor-pointer shadow-xs group flex items-center justify-between"
+                      className="w-full p-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-left transition-all hover:scale-[1.01] hover:border-[#EB1B23] cursor-pointer shadow-xs group flex items-center justify-between"
                     >
                       <div>
                         <p className="text-xs font-black text-[#0A0A0A]">{opt.title}</p>
                         <p className="text-[11px] text-slate-500">{opt.desc}</p>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#007BA7] group-hover:translate-x-1 transition-all" />
+                      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#EB1B23] group-hover:translate-x-1 transition-all" />
                     </button>
                   ))}
                 </div>
@@ -261,7 +261,7 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
                 <Image src={rec.image} alt={rec.title} fill className="object-cover" />
               </div>
               <div className="flex-1 min-w-0 text-left">
-                <span className="text-[10px] font-bold text-[#FF2D95] uppercase tracking-wide">
+                <span className="text-[10px] font-bold text-[#EB1B23] uppercase tracking-wide">
                   {rec.subtitle}
                 </span>
                 <h4 className="text-sm font-black text-[#0A0A0A] truncate mt-0.5">
@@ -278,10 +278,10 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
             </div>
 
             {/* Special Quiz Promo */}
-            <div className="p-3 rounded-2xl bg-[#FF2D95]/10 border border-[#FF2D95]/30 text-xs text-[#0A0A0A] flex items-center justify-between">
+            <div className="p-3 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/30 text-xs text-[#0A0A0A] flex items-center justify-between">
               <span className="font-bold flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#FF2D95] shrink-0" />
-                Bonus Quiz Discount Applied: <strong className="font-mono text-[#FF2D95]">{rec.coupon}</strong>
+                <Sparkles className="w-4 h-4 text-[#EB1B23] shrink-0" />
+                Bonus Quiz Discount Applied: <strong className="font-mono text-[#EB1B23]">{rec.coupon}</strong>
               </span>
               <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                 Active

@@ -192,7 +192,7 @@ export default function CloudinaryMediaUpload({
             value={value}
             placeholder={placeholder}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#051336]/20 focus:border-[#051336] transition-all bg-white"
+            className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-[#050505]/20 focus:border-[#050505] transition-all bg-white"
           />
         </div>
 
@@ -209,7 +209,7 @@ export default function CloudinaryMediaUpload({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploading}
-          className="px-3 py-2 bg-gradient-to-r from-[#051336] to-blue-900 hover:from-blue-950 hover:to-indigo-900 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+          className="px-3 py-2 bg-gradient-to-r from-[#050505] to-blue-900 hover:from-blue-950 hover:to-indigo-900 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
           title="Upload to Cloudinary"
         >
           {isUploading ? (

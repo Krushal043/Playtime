@@ -250,11 +250,11 @@ export default function CheckoutClient() {
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
         <Navbar />
         <div className="flex-1 max-w-md mx-auto px-4 py-20 text-center space-y-6">
           <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-5">
-            <div className="w-16 h-16 rounded-2xl bg-[#FF2D95]/10 text-[#FF2D95] flex items-center justify-center mx-auto border border-[#FF2D95]/30 shadow-md">
+            <div className="w-16 h-16 rounded-2xl bg-[#EB1B23]/10 text-[#EB1B23] flex items-center justify-center mx-auto border border-[#EB1B23]/30 shadow-md">
               <ShieldCheck className="w-8 h-8" />
             </div>
             <h2 className="text-2xl font-black text-[#0A0A0A]">Your Bag is Empty</h2>
@@ -263,7 +263,7 @@ export default function CheckoutClient() {
             </p>
             <Link
               href="/"
-              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(0,123,167,0.35)] transition-all"
+              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] transition-all"
             >
               Explore Formulations &rarr;
             </Link>
@@ -275,7 +275,7 @@ export default function CheckoutClient() {
   }
 
   return (
-    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
       <Navbar />
 
       {/* Checkout Progress Stepper in Frosted Pearl */}
@@ -306,7 +306,7 @@ export default function CheckoutClient() {
               }`}
             >
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
-                activeStep >= 2 ? 'bg-[#007BA7] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
+                activeStep >= 2 ? 'bg-[#EB1B23] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
               }`}>
                 2
               </span>
@@ -316,10 +316,10 @@ export default function CheckoutClient() {
             <ChevronRight className="w-4 h-4 text-slate-300" />
 
             <div className={`flex items-center gap-2 ${
-              activeStep === 3 ? 'text-[#FF2D95] font-black' : 'text-slate-400'
+              activeStep === 3 ? 'text-[#EB1B23] font-black' : 'text-slate-400'
             }`}>
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
-                activeStep === 3 ? 'bg-[#FF2D95] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
+                activeStep === 3 ? 'bg-[#EB1B23] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
               }`}>
                 3
               </span>
@@ -343,7 +343,7 @@ export default function CheckoutClient() {
                 <div className="flex items-center justify-between pb-4 border-b border-slate-200/80">
                   <div>
                     <h2 className="text-xl font-black text-[#0A0A0A] flex items-center gap-2">
-                      <MapPin className="w-5 h-5 text-[#FF2D95]" />
+                      <MapPin className="w-5 h-5 text-[#EB1B23]" />
                       Delivery Address
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5 font-medium">Where should we deliver your unmarked parcel?</p>
@@ -355,7 +355,7 @@ export default function CheckoutClient() {
                       onClick={demoLogin}
                       className="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0A0A0A] border border-slate-200/80 text-[11px] font-black flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                     >
-                      <Zap className="w-3 h-3 fill-current text-[#007BA7]" />
+                      <Zap className="w-3 h-3 fill-current text-[#EB1B23]" />
                       Sign In Demo Account
                     </button>
                   )}
@@ -374,7 +374,7 @@ export default function CheckoutClient() {
                             onClick={() => setSelectedAddressId(addr.id)}
                             className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                               isSelected
-                                ? 'border-[#007BA7] bg-[#0A0A0A] shadow-md text-white'
+                                ? 'border-[#EB1B23] bg-[#0A0A0A] shadow-md text-white'
                                 : 'border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-700'
                             }`}
                           >
@@ -383,7 +383,7 @@ export default function CheckoutClient() {
                                 type="radio"
                                 checked={isSelected}
                                 onChange={() => setSelectedAddressId(addr.id)}
-                                className="w-4 h-4 accent-[#FF2D95]"
+                                className="w-4 h-4 accent-[#EB1B23]"
                               />
                             </div>
                             <div className="flex-1 text-xs">
@@ -407,7 +407,7 @@ export default function CheckoutClient() {
                     <button
                       type="button"
                       onClick={() => setIsAddingNewAddress(true)}
-                      className="text-xs text-[#FF2D95] font-black hover:underline cursor-pointer block pt-2"
+                      className="text-xs text-[#EB1B23] font-black hover:underline cursor-pointer block pt-2"
                     >
                       + Deliver to a Different Address
                     </button>
@@ -461,7 +461,7 @@ export default function CheckoutClient() {
                           placeholder="e.g. Rahul Sharma"
                           value={addressForm.fullName}
                           onChange={(e) => setAddressForm({ ...addressForm, fullName: e.target.value })}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-bold shadow-2xs"
+                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-bold shadow-2xs"
                         />
                       </div>
 
@@ -479,7 +479,7 @@ export default function CheckoutClient() {
                             placeholder="9876543210"
                             value={addressForm.phone}
                             onChange={(e) => setAddressForm({ ...addressForm, phone: e.target.value.replace(/\D/g, '') })}
-                            className="w-full px-4 py-2.5 rounded-r-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-bold shadow-2xs"
+                            className="w-full px-4 py-2.5 rounded-r-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-bold shadow-2xs"
                           />
                         </div>
                       </div>
@@ -495,7 +495,7 @@ export default function CheckoutClient() {
                           placeholder="400050"
                           value={addressForm.pincode}
                           onChange={(e) => setAddressForm({ ...addressForm, pincode: e.target.value.replace(/\D/g, '') })}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-bold shadow-2xs"
+                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-bold shadow-2xs"
                         />
                       </div>
 
@@ -507,7 +507,7 @@ export default function CheckoutClient() {
                           placeholder="Mumbai"
                           value={addressForm.city}
                           onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-bold shadow-2xs"
+                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-bold shadow-2xs"
                         />
                       </div>
 
@@ -519,7 +519,7 @@ export default function CheckoutClient() {
                           placeholder="Maharashtra"
                           value={addressForm.state}
                           onChange={(e) => setAddressForm({ ...addressForm, state: e.target.value })}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-bold shadow-2xs"
+                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-bold shadow-2xs"
                         />
                       </div>
                     </div>
@@ -532,7 +532,7 @@ export default function CheckoutClient() {
                         placeholder="Flat 402, Sea Breeze Apts"
                         value={addressForm.addressLine1}
                         onChange={(e) => setAddressForm({ ...addressForm, addressLine1: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-medium shadow-2xs"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-medium shadow-2xs"
                       />
                     </div>
 
@@ -543,7 +543,7 @@ export default function CheckoutClient() {
                         placeholder="Hill Road, Bandra West"
                         value={addressForm.addressLine2}
                         onChange={(e) => setAddressForm({ ...addressForm, addressLine2: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-medium shadow-2xs"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-medium shadow-2xs"
                       />
                     </div>
 
@@ -555,7 +555,7 @@ export default function CheckoutClient() {
                             name="addressType"
                             checked={addressForm.addressType === type}
                             onChange={() => setAddressForm({ ...addressForm, addressType: type })}
-                            className="accent-[#FF2D95]"
+                            className="accent-[#EB1B23]"
                           />
                           <span>{type}</span>
                         </label>
@@ -591,7 +591,7 @@ export default function CheckoutClient() {
                 <div className="flex items-center justify-between pb-4 border-b border-slate-200/80">
                   <div>
                     <h2 className="text-xl font-black text-[#0A0A0A] flex items-center gap-2">
-                      <EyeOff className="w-5 h-5 text-[#007BA7]" />
+                      <EyeOff className="w-5 h-5 text-[#EB1B23]" />
                       Discreet Packaging &amp; Delivery Instructions
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5 font-medium">Customize how your parcel will be delivered in 100% confidentiality.</p>
@@ -601,14 +601,14 @@ export default function CheckoutClient() {
                 <div className="space-y-4">
                   
                   {/* Plain Box */}
-                  <div className="p-4 rounded-2xl bg-[#007BA7]/10 border border-[#007BA7]/30 flex items-start gap-3.5 shadow-2xs">
-                    <div className="p-2 rounded-xl bg-[#007BA7] text-white shrink-0 mt-0.5">
+                  <div className="p-4 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/30 flex items-start gap-3.5 shadow-2xs">
+                    <div className="p-2 rounded-xl bg-[#EB1B23] text-white shrink-0 mt-0.5">
                       <EyeOff className="w-4 h-4" />
                     </div>
                     <div className="flex-1 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-black text-[#0A0A0A] text-sm">100% Plain Unmarked Outer Box</span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#007BA7] text-white font-black text-[10px]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#EB1B23] text-white font-black text-[10px]">
                           GUARANTEED
                         </span>
                       </div>
@@ -624,7 +624,7 @@ export default function CheckoutClient() {
                       type="checkbox"
                       checked={discreteCallOnArrival}
                       onChange={(e) => setDiscreteCallOnArrival(e.target.checked)}
-                      className="w-4 h-4 accent-[#FF2D95] rounded-md mt-1"
+                      className="w-4 h-4 accent-[#EB1B23] rounded-md mt-1"
                     />
                     <div className="flex-1 text-xs">
                       <p className="font-black text-[#0A0A0A] text-sm">Discreet Call on Arrival</p>
@@ -640,7 +640,7 @@ export default function CheckoutClient() {
                       type="checkbox"
                       checked={hideContentsFromPartner}
                       onChange={(e) => setHideContentsFromPartner(e.target.checked)}
-                      className="w-4 h-4 accent-[#FF2D95] rounded-md mt-1"
+                      className="w-4 h-4 accent-[#EB1B23] rounded-md mt-1"
                     />
                     <div className="flex-1 text-xs">
                       <p className="font-black text-[#0A0A0A] text-sm">Do Not Hand Over to Neighbors</p>
@@ -656,7 +656,7 @@ export default function CheckoutClient() {
                       <label className="block text-xs font-bold text-slate-700">
                         Special Delivery Instructions (Optional)
                       </label>
-                      <span className="text-[10px] text-[#007BA7] font-bold bg-[#007BA7]/10 px-2 py-0.5 rounded-full border border-[#007BA7]/20">
+                      <span className="text-[10px] text-[#EB1B23] font-bold bg-[#EB1B23]/10 px-2 py-0.5 rounded-full border border-[#EB1B23]/20">
                         🔒 Printed on Outer Courier Label
                       </span>
                     </div>
@@ -691,7 +691,7 @@ export default function CheckoutClient() {
                           onClick={() => setCustomDeliveryNote(preset.text)}
                           className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer flex items-start gap-2 ${
                             customDeliveryNote === preset.text
-                              ? 'bg-[#007BA7]/15 border-[#007BA7] text-[#0A0A0A] font-bold'
+                              ? 'bg-[#EB1B23]/15 border-[#EB1B23] text-[#0A0A0A] font-bold'
                               : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
                           }`}
                         >
@@ -709,7 +709,7 @@ export default function CheckoutClient() {
                       placeholder="Or type custom note e.g. Call before reaching, do not hand to neighbors..."
                       value={customDeliveryNote}
                       onChange={(e) => setCustomDeliveryNote(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] text-xs font-medium shadow-2xs"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-medium shadow-2xs"
                     />
                   </div>
 
@@ -741,14 +741,14 @@ export default function CheckoutClient() {
                 <div className="flex items-center justify-between pb-4 border-b border-slate-200/80">
                   <div>
                     <h2 className="text-xl font-black text-[#0A0A0A] flex items-center gap-2">
-                      <CreditCard className="w-5 h-5 text-[#007BA7]" />
+                      <CreditCard className="w-5 h-5 text-[#EB1B23]" />
                       Payment Method
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5 font-medium">Encrypted 256-bit SSL transaction.</p>
                   </div>
 
                   <div className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200/80 text-[11px] font-black flex items-center gap-1 shadow-2xs">
-                    <Lock className="w-3 h-3 text-[#007BA7]" />
+                    <Lock className="w-3 h-3 text-[#EB1B23]" />
                     <span>PT LOGISTICS Bill</span>
                   </div>
                 </div>
@@ -760,11 +760,11 @@ export default function CheckoutClient() {
                     onClick={() => setPaymentMethod('UPI')}
                     className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'UPI'
-                        ? 'border-[#007BA7] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <QrCode className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'UPI' ? 'text-[#FF2D95]' : 'text-[#007BA7]'}`} />
+                    <QrCode className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'UPI' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
                     <span className="text-xs">UPI / QR</span>
                   </button>
 
@@ -773,11 +773,11 @@ export default function CheckoutClient() {
                     onClick={() => setPaymentMethod('Card')}
                     className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'Card'
-                        ? 'border-[#007BA7] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <CreditCard className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'Card' ? 'text-[#FF2D95]' : 'text-[#007BA7]'}`} />
+                    <CreditCard className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'Card' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
                     <span className="text-xs">Cards</span>
                   </button>
 
@@ -786,11 +786,11 @@ export default function CheckoutClient() {
                     onClick={() => setPaymentMethod('NetBanking')}
                     className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'NetBanking'
-                        ? 'border-[#007BA7] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <Building2 className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'NetBanking' ? 'text-[#FF2D95]' : 'text-[#007BA7]'}`} />
+                    <Building2 className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'NetBanking' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
                     <span className="text-xs">Net Banking</span>
                   </button>
 
@@ -799,11 +799,11 @@ export default function CheckoutClient() {
                     onClick={() => setPaymentMethod('COD')}
                     className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'COD'
-                        ? 'border-[#007BA7] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <Banknote className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'COD' ? 'text-[#FF2D95]' : 'text-[#007BA7]'}`} />
+                    <Banknote className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'COD' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
                     <span className="text-xs">Discreet COD</span>
                   </button>
                 </div>
@@ -814,7 +814,7 @@ export default function CheckoutClient() {
                     <div className="space-y-3 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-black text-[#0A0A0A]">Pay via Instant UPI</span>
-                        <span className="text-[10px] font-bold text-[#007BA7] bg-[#007BA7]/10 px-2 py-0.5 rounded-md border border-[#007BA7]/20">
+                        <span className="text-[10px] font-bold text-[#EB1B23] bg-[#EB1B23]/10 px-2 py-0.5 rounded-md border border-[#EB1B23]/20">
                           ⚡ 1-Tap Checkout
                         </span>
                       </div>
@@ -824,11 +824,11 @@ export default function CheckoutClient() {
                           value={upiId}
                           onChange={(e) => setUpiId(e.target.value)}
                           placeholder="e.g. yourname@oksbi"
-                          className="flex-1 px-4 py-2.5 rounded-full border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-bold shadow-2xs"
+                          className="flex-1 px-4 py-2.5 rounded-full border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-bold shadow-2xs"
                         />
                         <button
                           type="button"
-                          className="px-5 py-2.5 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white font-black shadow-xs transition-colors"
+                          className="px-5 py-2.5 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white font-black shadow-xs transition-colors"
                         >
                           Verify
                         </button>
@@ -847,7 +847,7 @@ export default function CheckoutClient() {
                           type="text"
                           value={cardData.number}
                           onChange={(e) => setCardData({ ...cardData, number: e.target.value })}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-mono font-bold shadow-2xs"
+                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-mono font-bold shadow-2xs"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-3">
@@ -857,7 +857,7 @@ export default function CheckoutClient() {
                             type="text"
                             value={cardData.expiry}
                             onChange={(e) => setCardData({ ...cardData, expiry: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-bold shadow-2xs"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-bold shadow-2xs"
                           />
                         </div>
                         <div>
@@ -867,7 +867,7 @@ export default function CheckoutClient() {
                             maxLength={4}
                             value={cardData.cvv}
                             onChange={(e) => setCardData({ ...cardData, cvv: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-bold shadow-2xs"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-bold shadow-2xs"
                           />
                         </div>
                       </div>
@@ -880,7 +880,7 @@ export default function CheckoutClient() {
                       <select
                         value={selectedBank}
                         onChange={(e) => setSelectedBank(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#007BA7] font-bold shadow-2xs"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] font-bold shadow-2xs"
                       >
                         <option value="HDFC Bank">HDFC Bank</option>
                         <option value="ICICI Bank">ICICI Bank</option>
@@ -903,7 +903,7 @@ export default function CheckoutClient() {
 
                 {/* Final Statement & Security Highlight */}
                 <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 flex items-start gap-2.5 shadow-2xs">
-                  <Lock className="w-4 h-4 text-[#007BA7] mt-0.5 shrink-0" />
+                  <Lock className="w-4 h-4 text-[#EB1B23] mt-0.5 shrink-0" />
                   <div>
                     <span className="font-bold text-[#0A0A0A]">Confidential Billing Statement: </span>
                     <span>Your credit card or bank SMS will show &ldquo;<strong>PT Logistics</strong>&rdquo;. No product name or adult references will ever appear.</span>
@@ -958,7 +958,7 @@ export default function CheckoutClient() {
                   </div>
                   <div className="flex-1 min-w-0 text-xs">
                     <h4 className="font-black text-[#0A0A0A] truncate">{item.product.name}</h4>
-                    <p className="text-[11px] text-[#FF2D95] font-bold mt-0.5">{item.selectedPack.label}</p>
+                    <p className="text-[11px] text-[#EB1B23] font-bold mt-0.5">{item.selectedPack.label}</p>
                     <p className="text-[10px] text-slate-500 font-medium">Qty: {item.quantity}</p>
                   </div>
                   <div className="text-right text-xs font-black text-[#0A0A0A]">
@@ -978,30 +978,30 @@ export default function CheckoutClient() {
                     placeholder="Coupon (Try PLAY10)"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
-                    className="w-full pl-8 pr-3 py-2 text-xs rounded-full bg-slate-50 border border-slate-200/90 text-[#0A0A0A] uppercase placeholder-slate-400 focus:outline-none focus:border-[#007BA7] font-bold"
+                    className="w-full pl-8 pr-3 py-2 text-xs rounded-full bg-slate-50 border border-slate-200/90 text-[#0A0A0A] uppercase placeholder-slate-400 focus:outline-none focus:border-[#EB1B23] font-bold"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-xs font-black text-white cursor-pointer transition-colors shadow-2xs"
+                  className="px-5 py-2 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-xs font-black text-white cursor-pointer transition-colors shadow-2xs"
                 >
                   Apply
                 </button>
               </div>
 
               {couponMsg && (
-                <p className={`text-[11px] font-bold ${couponMsg.error ? 'text-[#FF2D95]' : 'text-[#007BA7]'}`}>
+                <p className={`text-[11px] font-bold ${couponMsg.error ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`}>
                   {couponMsg.text}
                 </p>
               )}
 
               {promoCode && (
-                <div className="flex items-center justify-between text-[11px] text-[#007BA7] font-black">
+                <div className="flex items-center justify-between text-[11px] text-[#EB1B23] font-black">
                   <span>✓ Code {promoCode} Applied (10% Off)</span>
                   <button
                     type="button"
                     onClick={removePromo}
-                    className="text-slate-400 hover:text-[#FF2D95] cursor-pointer text-[10px]"
+                    className="text-slate-400 hover:text-[#EB1B23] cursor-pointer text-[10px]"
                   >
                     Remove
                   </button>
@@ -1017,7 +1017,7 @@ export default function CheckoutClient() {
               </div>
 
               {discount > 0 && (
-                <div className="flex justify-between text-[#007BA7] font-black">
+                <div className="flex justify-between text-[#EB1B23] font-black">
                   <span>Promo Discount (10%)</span>
                   <span>-₹{discount.toLocaleString('en-IN')}</span>
                 </div>
@@ -1027,7 +1027,7 @@ export default function CheckoutClient() {
                 <span>Discreet Express Shipping</span>
                 <span>
                   {shippingFee === 0 ? (
-                    <strong className="text-[#007BA7] font-black">FREE</strong>
+                    <strong className="text-[#EB1B23] font-black">FREE</strong>
                   ) : (
                     `₹${shippingFee}`
                   )}
@@ -1043,7 +1043,7 @@ export default function CheckoutClient() {
             {/* Trust Assurance Card */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-[11px] text-slate-600">
               <div className="flex items-center gap-2 font-black text-[#0A0A0A]">
-                <ShieldCheck className="w-4 h-4 text-[#007BA7]" />
+                <ShieldCheck className="w-4 h-4 text-[#EB1B23]" />
                 <span>The Playtime Discretion Guarantee</span>
               </div>
               <ul className="space-y-1 text-slate-600 list-disc list-inside text-[10px] font-medium">

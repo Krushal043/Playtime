@@ -48,14 +48,14 @@ export default function AgeVerificationModal() {
       <div className="relative w-full max-w-[420px] p-5 sm:p-7 rounded-3xl glass-card-elevated border border-white/95 shadow-2xl text-center overflow-hidden text-[#0A0A0A] mx-auto animate-in fade-in zoom-in-95 duration-200">
         
         {/* Subtle decorative glow */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#FF2D95]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#007BA7]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#EB1B23]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#EB1B23]/20 rounded-full blur-3xl pointer-events-none" />
 
         {/* Brand Logo in sleek badge container */}
         <div className="relative flex justify-center mb-4">
-          <div className="relative h-13 w-40 sm:h-16 sm:w-52 bg-[#0A0A0A] px-3 py-1.5 rounded-2xl shadow-md border border-[#007BA7]/30 flex items-center justify-center">
+          <div className="relative h-13 w-40 sm:h-16 sm:w-52 bg-[#0A0A0A] px-3 py-1.5 rounded-2xl shadow-md border border-[#EB1B23]/30 flex items-center justify-center">
             <Image
-              src="/logo.png"
+              src="/logo.svg"
               alt="Playtime"
               fill
               className="object-contain p-1"
@@ -65,7 +65,7 @@ export default function AgeVerificationModal() {
         </div>
 
         {/* 18+ Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 rounded-full bg-[#FF2D95] text-white text-[11px] font-black tracking-wider uppercase shadow-xs">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 rounded-full bg-[#EB1B23] text-white text-[11px] font-black tracking-wider uppercase shadow-xs">
           <AlertCircle className="w-3.5 h-3.5 text-white" />
           <span>Age Sensitive &bull; 18+ Store</span>
         </div>
@@ -81,14 +81,14 @@ export default function AgeVerificationModal() {
         {/* Key Discretion Highlights */}
         <div className="grid grid-cols-2 gap-2.5 mb-5 text-left">
           <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-2 shadow-2xs">
-            <EyeOff className="w-3.5 h-3.5 text-[#007BA7] mt-0.5 shrink-0" />
+            <EyeOff className="w-3.5 h-3.5 text-[#EB1B23] mt-0.5 shrink-0" />
             <div>
               <p className="text-xs font-black text-[#0A0A0A]">100% Plain Box</p>
               <p className="text-[10px] text-slate-500 font-medium">Zero outer branding</p>
             </div>
           </div>
           <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-2 shadow-2xs">
-            <Lock className="w-3.5 h-3.5 text-[#FF2D95] mt-0.5 shrink-0" />
+            <Lock className="w-3.5 h-3.5 text-[#EB1B23] mt-0.5 shrink-0" />
             <div>
               <p className="text-xs font-black text-[#0A0A0A]">Discreet Billing</p>
               <p className="text-[10px] text-slate-500 font-medium">Generic statement</p>

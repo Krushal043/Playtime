@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import AdminClient from './AdminClient';
 
 export const metadata: Metadata = {
-  title: 'Staff Portal & Store Management | Playtime Luxury Wellness',
-  description: 'Encrypted Administrative Portal for Playtime Operations.',
+  title: 'Staff Portal & Store Management | Raftaar Luxury Wellness',
+  description: 'Encrypted Administrative Portal for Raftaar Operations.',
   robots: {
     index: false,
     follow: false,

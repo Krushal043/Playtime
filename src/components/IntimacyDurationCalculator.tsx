@@ -28,8 +28,8 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007BA7]/10 border border-[#007BA7]/30 text-[#007BA7] text-xs font-black uppercase tracking-wider mb-3 shadow-2xs">
-            <Clock className="w-4 h-4 text-[#007BA7]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EB1B23]/10 border border-[#EB1B23]/30 text-[#EB1B23] text-xs font-black uppercase tracking-wider mb-3 shadow-2xs">
+            <Clock className="w-4 h-4 text-[#EB1B23]" />
             Interactive Clinical Estimation
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight mb-2">
@@ -49,10 +49,10 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
             {/* Slider 1: Current Intimacy Window */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <label className="text-sm font-black text-[#0a193d] flex items-center gap-2">
+                <label className="text-sm font-black text-[#0A0A0A] flex items-center gap-2">
                   <span>Current Average Climax Window:</span>
                 </label>
-                <span className="px-3.5 py-1 rounded-full bg-slate-100 text-[#0a193d] text-sm font-black border border-slate-200">
+                <span className="px-3.5 py-1 rounded-full bg-slate-100 text-[#0A0A0A] text-sm font-black border border-slate-200">
                   {currentMinutes} {currentMinutes === 1 ? 'Minute' : 'Minutes'}
                 </span>
               </div>
@@ -64,7 +64,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
                 step="1"
                 value={currentMinutes}
                 onChange={(e) => setCurrentMinutes(Number(e.target.value))}
-                className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#FF2D95]"
+                className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#EB1B23]"
               />
 
               <div className="flex justify-between text-[11px] text-slate-500 font-bold mt-2">
@@ -77,7 +77,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
 
             {/* Selector: Primary Couple Goal */}
             <div>
-              <label className="block text-sm font-black text-[#0a193d] mb-3">
+              <label className="block text-sm font-black text-[#0A0A0A] mb-3">
                 Select Your Main Intimacy Objective:
               </label>
 
@@ -101,7 +101,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
                       }`}
                     >
                       <Icon className={`w-5 h-5 mb-2 ${isSelected ? 'text-rose-600' : 'text-slate-400'}`} />
-                      <p className="text-xs font-black text-[#0a193d]">{item.title}</p>
+                      <p className="text-xs font-black text-[#0A0A0A]">{item.title}</p>
                       <p className="text-[11px] text-slate-500 font-medium mt-0.5">{item.desc}</p>
                     </button>
                   );
@@ -124,7 +124,7 @@ export default function IntimacyDurationCalculator({ onAddToCart }: IntimacyDura
           </div>
 
           {/* Right Column: Projected Results Box */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#07173e] via-[#0a193d] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#111111] via-[#0A0A0A] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
             
             {/* Ambient Lighting Glow */}
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-rose-500/20 rounded-full blur-2xl pointer-events-none" />

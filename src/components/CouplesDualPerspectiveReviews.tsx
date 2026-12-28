@@ -43,7 +43,7 @@ const COUPLE_STORIES: CoupleStory[] = [
 
 export default function CouplesDualPerspectiveReviews() {
   return (
-    <section className="py-16 sm:py-24 relative overflow-hidden text-[#0a193d]">
+    <section className="py-16 sm:py-24 relative overflow-hidden text-[#0A0A0A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         
         {/* Header */}
@@ -52,7 +52,7 @@ export default function CouplesDualPerspectiveReviews() {
             <Heart className="w-4 h-4 text-rose-500 fill-current" />
             Synchronized Intimacy Stories
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0a193d] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#0A0A0A] tracking-tight mb-4">
             His Perspective. Her Perspective.
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
@@ -84,7 +84,7 @@ export default function CouplesDualPerspectiveReviews() {
                       <Star key={i} className="w-4 h-4 fill-current" />
                     ))}
                   </div>
-                  <h4 className="text-base sm:text-lg font-black text-[#0a193d]">{story.coupleNames}</h4>
+                  <h4 className="text-base sm:text-lg font-black text-[#0A0A0A]">{story.coupleNames}</h4>
                   <p className="text-xs text-slate-500 font-bold">{story.city} &bull; {story.yearsTogether}</p>
                   
                   <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black">

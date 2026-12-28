@@ -138,11 +138,11 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
         <div>
           {/* Top pill badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-slate-200/80 shadow-xs mb-3">
-            <Flame className="w-3.5 h-3.5 text-[#FF2D95] fill-current animate-pulse" />
+            <Flame className="w-3.5 h-3.5 text-[#EB1B23] fill-current animate-pulse" />
             <span className="text-[11px] font-black uppercase tracking-wider text-[#0A0A0A]">
               Real Creators &bull; Verified Reviews
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF2D95]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EB1B23]" />
             <span className="text-[10px] font-bold text-slate-500">Trending On Instagram</span>
           </div>
 
@@ -170,7 +170,7 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 text-[#FF2D95] fill-current" />
+                <Play className="w-3.5 h-3.5 text-[#EB1B23] fill-current" />
                 <span className="hidden sm:inline text-[11px]">Auto-Scroll</span>
               </>
             )}
@@ -278,14 +278,14 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
                       {isMuted ? (
                         <VolumeX className="w-3.5 h-3.5 text-slate-300" />
                       ) : (
-                        <Volume2 className="w-3.5 h-3.5 text-[#FF2D95]" />
+                        <Volume2 className="w-3.5 h-3.5 text-[#EB1B23]" />
                       )}
                     </button>
                   </div>
 
                   {/* Center Play Button Overlay (Reveals on Hover) */}
                   <div className="relative z-10 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:bg-[#FF2D95] transition-all duration-300">
+                    <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:bg-[#EB1B23] transition-all duration-300">
                       <Play className="w-5 h-5 fill-current ml-0.5" />
                     </div>
                   </div>
@@ -296,11 +296,11 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
                     {/* View Metrics Badge */}
                     <div className="flex items-center justify-between text-[11px] text-white/90">
                       <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/20 font-bold">
-                        <Flame className="w-3 h-3 text-[#FF2D95] fill-current" />
+                        <Flame className="w-3 h-3 text-[#EB1B23] fill-current" />
                         {video.views} views
                       </span>
                       <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/20 font-bold">
-                        <Heart className="w-3 h-3 text-[#FF2D95] fill-current" />
+                        <Heart className="w-3 h-3 text-[#EB1B23] fill-current" />
                         {video.likes}
                       </span>
                     </div>
@@ -326,7 +326,7 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
                           {video.productName}
                         </p>
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-xs font-black text-[#FF2D95]">
+                          <span className="text-xs font-black text-[#EB1B23]">
                             ₹{video.productPrice}
                           </span>
                           <span className="text-[10px] text-slate-400 line-through">
@@ -414,7 +414,7 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
                 <div className="pr-2">
                   <div className="flex items-center gap-1">
                     <span className="text-xs font-black">{selectedVideo.creatorName}</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#007BA7] fill-current" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#EB1B23] fill-current" />
                   </div>
                   <span className="text-[10px] text-slate-300">{selectedVideo.creatorHandle}</span>
                 </div>
@@ -451,7 +451,7 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
                     {selectedVideo.productName}
                   </h4>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-sm font-black text-[#FF2D95]">
+                    <span className="text-sm font-black text-[#EB1B23]">
                       ₹{selectedVideo.productPrice}
                     </span>
                     <span className="text-xs text-slate-400 line-through">

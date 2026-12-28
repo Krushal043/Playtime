@@ -46,8 +46,8 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007BA7]/10 border border-[#007BA7]/30 text-[#007BA7] text-xs font-black uppercase tracking-wider mb-3 shadow-2xs">
-            <Gift className="w-4 h-4 text-[#007BA7]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EB1B23]/10 border border-[#EB1B23]/30 text-[#EB1B23] text-xs font-black uppercase tracking-wider mb-3 shadow-2xs">
+            <Gift className="w-4 h-4 text-[#EB1B23]" />
             1-Click Couple Kit Builder &bull; Save 35% Flat
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight mb-2">
@@ -83,8 +83,8 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
                       onClick={() => setSelectedSprayPack(idx)}
                       className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#0a193d] bg-slate-900 text-white shadow-lg'
-                          : 'border-slate-200 bg-white hover:bg-slate-50 text-[#0a193d]'
+                          ? 'border-[#0A0A0A] bg-slate-900 text-white shadow-lg'
+                          : 'border-slate-200 bg-white hover:bg-slate-50 text-[#0A0A0A]'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
@@ -131,7 +131,7 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
                     />
                   </div>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black text-[#0a193d]">{bulletProduct.name}</h4>
+                    <h4 className="text-xs sm:text-sm font-black text-[#0A0A0A]">{bulletProduct.name}</h4>
                     <p className="text-[11px] text-slate-500 font-medium mt-0.5">Dual-stim bullet for synchronized climax</p>
                     <p className="text-xs font-black text-rose-600 mt-1">₹{bulletProduct.basePrice} (Normally ₹2,499)</p>
                   </div>
@@ -174,7 +174,7 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-black text-[#0a193d]">{item.title}</span>
+                        <span className="text-xs font-black text-[#0A0A0A]">{item.title}</span>
                         {isSelected && <Check className="w-3.5 h-3.5 text-emerald-600" />}
                       </div>
                       <p className="text-[10px] text-slate-500 font-medium">{item.desc}</p>
@@ -188,7 +188,7 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
           </div>
 
           {/* Right Column: Custom Box Summary & 1-Click Order */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#07173e] via-[#0a193d] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#111111] via-[#0A0A0A] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
             
             {/* Ambient Lighting */}
             <div className="absolute top-0 right-0 w-44 h-44 bg-rose-500/20 rounded-full blur-2xl pointer-events-none" />
@@ -230,9 +230,9 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
 
               {/* Bundle Discount Callout */}
               {includeBullet && (
-                <div className="p-3 rounded-xl bg-[#FF2D95]/20 border border-[#FF2D95]/30 flex items-center justify-between text-xs text-rose-200 mb-6">
+                <div className="p-3 rounded-xl bg-[#EB1B23]/20 border border-[#EB1B23]/30 flex items-center justify-between text-xs text-rose-200 mb-6">
                   <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-[#FF2D95]" />
+                    <Tag className="w-4 h-4 text-[#EB1B23]" />
                     <span className="font-bold">35% Duo Synergy Discount Applied</span>
                   </div>
                   <span className="font-black">-₹{bundleDiscount}</span>

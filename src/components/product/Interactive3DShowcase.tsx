@@ -347,8 +347,8 @@ export default function Interactive3DShowcase() {
                   onClick={() => handleSwitchMode('bottle')}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
                     mode === 'bottle'
-                      ? 'bg-[#0a193d] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#0a193d]'
+                      ? 'bg-[#0A0A0A] text-white shadow-sm'
+                      : 'text-slate-600 hover:text-[#0A0A0A]'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -360,8 +360,8 @@ export default function Interactive3DShowcase() {
                   onClick={() => handleSwitchMode('box')}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
                     mode === 'box'
-                      ? 'bg-[#0a193d] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#0a193d]'
+                      ? 'bg-[#0A0A0A] text-white shadow-sm'
+                      : 'text-slate-600 hover:text-[#0A0A0A]'
                   }`}
                 >
                   <Package className="w-3.5 h-3.5 text-rose-500" />
@@ -374,7 +374,7 @@ export default function Interactive3DShowcase() {
                 type="button"
                 onClick={handleResetView}
                 title="Reset Angle"
-                className="p-2.5 rounded-xl bg-white/90 hover:bg-white text-slate-600 hover:text-[#0a193d] border border-slate-200/90 shadow-sm transition-all cursor-pointer"
+                className="p-2.5 rounded-xl bg-white/90 hover:bg-white text-slate-600 hover:text-[#0A0A0A] border border-slate-200/90 shadow-sm transition-all cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -409,7 +409,7 @@ export default function Interactive3DShowcase() {
             <span>Interactive 3D Engineering</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-black text-[#0a193d] tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight leading-tight">
             Sensory Science Meets Flawless Privacy.
           </h2>
 
@@ -424,7 +424,7 @@ export default function Interactive3DShowcase() {
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-black text-[#0a193d]">Micro-Encapsulated Lavang Satva</h4>
+                <h4 className="text-xs font-black text-[#0A0A0A]">Micro-Encapsulated Lavang Satva</h4>
                 <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">
                   Absorbs in 10 minutes without skin numbness or partner transfer.
                 </p>
@@ -436,7 +436,7 @@ export default function Interactive3DShowcase() {
                 <EyeOff className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-black text-[#0a193d]">100% Unmarked Kraft Box Delivery</h4>
+                <h4 className="text-xs font-black text-[#0A0A0A]">100% Unmarked Kraft Box Delivery</h4>
                 <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">
                   Sender reads strictly &ldquo;PT Logistics&rdquo;. Zero outer branding or adult terms.
                 </p>

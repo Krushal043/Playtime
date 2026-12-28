@@ -5,7 +5,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import ProductModel from '@/models/Product';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const rawBase = process.env.NEXT_PUBLIC_SITE_URL || 'https://playtime.in';
+  const rawBase = process.env.NEXT_PUBLIC_SITE_URL || 'https://raftaar.in';
   // Enforce HTTPS
   const baseUrl = rawBase.replace(/^http:\/\//, 'https://');
   const currentDate = new Date();

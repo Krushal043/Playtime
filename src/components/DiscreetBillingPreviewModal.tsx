@@ -13,17 +13,17 @@ export default function DiscreetBillingPreviewModal({ isOpen, onClose }: Discree
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-md p-6 rounded-3xl glass-card-elevated border border-white/95 shadow-2xl text-[#0a193d]">
+      <div className="relative w-full max-w-md p-6 rounded-3xl glass-card-elevated border border-white/95 shadow-2xl text-[#0A0A0A]">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-[#0a193d] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 text-slate-400 hover:text-[#0A0A0A] transition-colors cursor-pointer"
           aria-label="Close"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="flex items-center gap-3 mb-4">
-          <div className="p-2.5 rounded-2xl bg-[#007BA7]/10 border border-[#007BA7]/20 text-[#007BA7]">
+          <div className="p-2.5 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/20 text-[#EB1B23]">
             <CreditCard className="w-6 h-6" />
           </div>
           <div>
@@ -42,7 +42,7 @@ export default function DiscreetBillingPreviewModal({ isOpen, onClose }: Discree
             Debited: <span className="text-emerald-700 font-black">₹ 2,999.00</span>
           </p>
           <p className="text-slate-600 font-medium">
-            Merchant: <span className="text-[#0A0A0A] font-black underline decoration-[#FF2D95]">PT LOGISTICS SERVICES</span>
+            Merchant: <span className="text-[#0A0A0A] font-black underline decoration-[#EB1B23]">PT LOGISTICS SERVICES</span>
           </p>
           <p className="text-[11px] text-slate-500 font-medium">
             Ref: UPI/TXN/9028348912/SUCCESS

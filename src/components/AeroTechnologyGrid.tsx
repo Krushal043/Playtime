@@ -44,8 +44,8 @@ export default function AeroTechnologyGrid() {
               className="reveal reveal-zoom icon-orbit-hover trust-card-3d rounded-2xl bg-white/85 backdrop-blur-xl border border-white/90 p-4 sm:p-5 flex flex-col items-center text-center justify-between shadow-[0_8px_25px_-5px_rgba(10,10,10,0.05)] hover:bg-white transition-all duration-200 group cursor-default"
               style={{ transitionDelay: `${delay}s` }}
             >
-              <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mb-3 group-hover:scale-115 group-hover:bg-[#0A0A0A] group-hover:border-[#0A0A0A] transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(0,123,167,0.4)]">
-                <Icon className="orbit-icon w-5 h-5 text-[#007BA7] group-hover:text-[#FF2D95] transition-colors" />
+              <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mb-3 group-hover:scale-115 group-hover:bg-[#0A0A0A] group-hover:border-[#0A0A0A] transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(235,27,35,0.4)]">
+                <Icon className="orbit-icon w-5 h-5 text-[#EB1B23] group-hover:text-[#EB1B23] transition-colors" />
               </div>
               <h4 className="text-[11px] sm:text-xs font-black text-[#0A0A0A] uppercase tracking-wider mb-1 leading-tight">
                 {item.title}

@@ -53,7 +53,7 @@ export default function BlogHubPage() {
   const featuredPost = BLOG_POSTS[0];
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#0A0A0A] flex flex-col font-sans selection:bg-[#007BA7] selection:text-white">
+    <div className="min-h-screen bg-[#FDFBF7] text-[#0A0A0A] flex flex-col font-sans selection:bg-[#EB1B23] selection:text-white">
       
       {/* Age Verification Gate */}
       <AgeVerificationModal />
@@ -69,7 +69,7 @@ export default function BlogHubPage() {
         
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6">
-          <Link href="/" className="hover:text-[#007BA7] transition-colors">
+          <Link href="/" className="hover:text-[#EB1B23] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3 h-3 text-slate-400" />
@@ -81,7 +81,7 @@ export default function BlogHubPage() {
           <div className="space-y-3 max-w-2xl">
             {/* Top Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-slate-200/90 shadow-2xs">
-              <BookOpen className="w-3.5 h-3.5 text-[#007BA7]" />
+              <BookOpen className="w-3.5 h-3.5 text-[#EB1B23]" />
               <span className="text-[11px] font-black uppercase tracking-wider text-[#0A0A0A]">
                 Peer-Reviewed Clinical Journal &bull; Medical Insights
               </span>
@@ -101,9 +101,9 @@ export default function BlogHubPage() {
           <button
             type="button"
             onClick={() => setIsDoctorDrawerOpen(true)}
-            className="shrink-0 self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer"
+            className="shrink-0 self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer"
           >
-            <Stethoscope className="w-4 h-4 text-[#FF2D95]" />
+            <Stethoscope className="w-4 h-4 text-[#EB1B23]" />
             <span>Consult BAMS Doctor</span>
           </button>
         </div>
@@ -140,7 +140,7 @@ export default function BlogHubPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search clinical topics..."
-              className="w-full bg-white border border-slate-200/90 rounded-full pl-9 pr-4 py-2 text-xs font-medium text-[#0A0A0A] placeholder-slate-400 focus:outline-none focus:border-[#007BA7] focus:ring-2 focus:ring-[#007BA7]/20 shadow-2xs transition-all"
+              className="w-full bg-white border border-slate-200/90 rounded-full pl-9 pr-4 py-2 text-xs font-medium text-[#0A0A0A] placeholder-slate-400 focus:outline-none focus:border-[#EB1B23] focus:ring-2 focus:ring-[#EB1B23]/20 shadow-2xs transition-all"
             />
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function BlogHubPage() {
               {/* Left Content Area */}
               <div className="flex-1 space-y-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FF2D95]/10 text-[#FF2D95] border border-[#FF2D95]/20">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EB1B23]/10 text-[#EB1B23] border border-[#EB1B23]/20">
                     Editor&apos;s Featured Pick
                   </span>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${featuredPost.categoryColor}`}>
@@ -167,7 +167,7 @@ export default function BlogHubPage() {
                   <span className="text-xs font-bold text-slate-500">{featuredPost.readTime}</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A0A0A] tracking-tight group-hover:text-[#007BA7] transition-colors leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A0A0A] tracking-tight group-hover:text-[#EB1B23] transition-colors leading-tight">
                   {featuredPost.title}
                 </h2>
 
@@ -202,7 +202,7 @@ export default function BlogHubPage() {
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A0A0A] group-hover:bg-[#FF2D95] text-white text-xs font-black uppercase tracking-wider transition-all shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A0A0A] group-hover:bg-[#EB1B23] text-white text-xs font-black uppercase tracking-wider transition-all shadow-sm">
                     <span>Read Protocol</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -297,7 +297,7 @@ export default function BlogHubPage() {
                         {post.publishedDate}
                       </span>
 
-                      <h3 className="text-base sm:text-lg font-black text-[#0A0A0A] leading-snug line-clamp-2 group-hover:text-[#007BA7] transition-colors">
+                      <h3 className="text-base sm:text-lg font-black text-[#0A0A0A] leading-snug line-clamp-2 group-hover:text-[#EB1B23] transition-colors">
                         {post.title}
                       </h3>
 
@@ -330,7 +330,7 @@ export default function BlogHubPage() {
 
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="shrink-0 inline-flex items-center gap-1 text-xs font-black text-[#0A0A0A] group-hover:text-[#FF2D95] group-hover:translate-x-0.5 transition-all"
+                      className="shrink-0 inline-flex items-center gap-1 text-xs font-black text-[#0A0A0A] group-hover:text-[#EB1B23] group-hover:translate-x-0.5 transition-all"
                     >
                       <span>Read</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -347,7 +347,7 @@ export default function BlogHubPage() {
            ======================================================== */}
         <div className="rounded-[2.5rem] bg-gradient-to-r from-[#0A0A0A] via-[#10232c] to-[#005270] p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
           <div className="space-y-2 text-center md:text-left max-w-xl">
-            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FF2D95]/20 text-[#FF2D95] border border-[#FF2D95]/30">
+            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EB1B23]/20 text-[#EB1B23] border border-[#EB1B23]/30">
               Free &bull; 100% Confidential Consultation
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -361,7 +361,7 @@ export default function BlogHubPage() {
           <button
             type="button"
             onClick={() => setIsDoctorDrawerOpen(true)}
-            className="shrink-0 px-6 py-3 rounded-full bg-gradient-to-r from-[#FF2D95] to-[#e0167d] hover:from-[#ff4da6] hover:to-[#FF2D95] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer"
+            className="shrink-0 px-6 py-3 rounded-full bg-gradient-to-r from-[#EB1B23] to-[#C4121A] hover:from-[#FF333B] hover:to-[#EB1B23] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer"
           >
             <Stethoscope className="w-4 h-4" />
             <span>Consult Doctor Now</span>

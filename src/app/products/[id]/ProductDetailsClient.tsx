@@ -341,7 +341,7 @@ export default function ProductDetailsClient({
   const ingredientsList = BOTANICAL_INGREDIENTS[product.id] || BOTANICAL_INGREDIENTS['pt-extend-spray'];
 
   return (
-    <div className="w-full min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+    <div className="w-full min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
       
       {/* 1. Unified Header with Top Marquee Line */}
       <Navbar />
@@ -350,11 +350,11 @@ export default function ProductDetailsClient({
       <nav aria-label="Breadcrumb" className="w-full bg-white/75 backdrop-blur-xl border-b border-slate-200/80 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-slate-600">
           <div className="flex items-center gap-2 truncate">
-            <Link href="/" className="hover:text-[#007BA7] font-bold transition-colors flex items-center gap-1">
+            <Link href="/" className="hover:text-[#EB1B23] font-bold transition-colors flex items-center gap-1">
               <span>Home</span>
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <Link href="/" className="hover:text-[#007BA7] font-bold capitalize transition-colors">
+            <Link href="/" className="hover:text-[#EB1B23] font-bold capitalize transition-colors">
               {product.category}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -368,8 +368,8 @@ export default function ProductDetailsClient({
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               100% Plain Box Guaranteed
             </span>
-            <span className="flex items-center gap-1.5 text-[#007BA7] bg-[#007BA7]/10 px-3 py-0.5 rounded-full border border-[#007BA7]/20">
-              <Truck className="w-3.5 h-3.5 text-[#007BA7]" />
+            <span className="flex items-center gap-1.5 text-[#EB1B23] bg-[#EB1B23]/10 px-3 py-0.5 rounded-full border border-[#EB1B23]/20">
+              <Truck className="w-3.5 h-3.5 text-[#EB1B23]" />
               Express 24-48h Dispatch
             </span>
           </div>
@@ -443,8 +443,8 @@ export default function ProductDetailsClient({
                     onClick={() => setViewMode('video')}
                     className={`px-3 py-1 rounded-full transition-all cursor-pointer flex items-center gap-1.5 font-bold ${
                       viewMode === 'video'
-                        ? 'bg-[#FF2D95] text-white shadow-xs'
-                        : 'text-[#FF2D95] hover:bg-[#FF2D95]/10'
+                        ? 'bg-[#EB1B23] text-white shadow-xs'
+                        : 'text-[#EB1B23] hover:bg-[#EB1B23]/10'
                     }`}
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
@@ -477,7 +477,7 @@ export default function ProductDetailsClient({
                       }}
                       className={`relative aspect-square w-14 sm:w-20 rounded-2xl overflow-hidden border-2 transition-all cursor-pointer bg-white shrink-0 ${
                         isActive
-                          ? 'border-[#007BA7] ring-4 ring-[#007BA7]/25 scale-102 shadow-md'
+                          ? 'border-[#EB1B23] ring-4 ring-[#EB1B23]/25 scale-102 shadow-md'
                           : 'border-slate-200/90 hover:border-slate-400 opacity-80 hover:opacity-100'
                       }`}
                       title={item.label}
@@ -494,12 +494,12 @@ export default function ProductDetailsClient({
                     onClick={() => setViewMode('video')}
                     className={`relative aspect-square w-14 sm:w-20 rounded-2xl overflow-hidden border-2 transition-all cursor-pointer bg-[#0A0A0A] shrink-0 flex flex-col items-center justify-center group ${
                       viewMode === 'video'
-                        ? 'border-[#FF2D95] ring-4 ring-[#FF2D95]/25 scale-102 shadow-md'
-                        : 'border-slate-700 hover:border-[#FF2D95] opacity-85 hover:opacity-100'
+                        ? 'border-[#EB1B23] ring-4 ring-[#EB1B23]/25 scale-102 shadow-md'
+                        : 'border-slate-700 hover:border-[#EB1B23] opacity-85 hover:opacity-100'
                     }`}
                     title="Watch Product Video"
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#FF2D95] text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
+                    <div className="w-7 h-7 rounded-full bg-[#EB1B23] text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
                       <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                     </div>
                     <span className="text-[9px] font-black text-white mt-1 uppercase tracking-wider">Reel</span>
@@ -508,7 +508,7 @@ export default function ProductDetailsClient({
               </div>
 
               {/* MAIN VIEWPORT (Images + Video) */}
-              <div className="flex-1 relative aspect-[4/3] sm:aspect-[4/3] max-h-[460px] w-full rounded-3xl overflow-hidden border border-white/95 bg-white shadow-[0_16px_40px_rgba(0,123,167,0.08)] group">
+              <div className="flex-1 relative aspect-[4/3] sm:aspect-[4/3] max-h-[460px] w-full rounded-3xl overflow-hidden border border-white/95 bg-white shadow-[0_16px_40px_rgba(235,27,35,0.08)] group">
                 {viewMode === 'video' && product.videoUrl ? (
                   <div className="relative w-full h-full bg-slate-950 flex items-center justify-center">
                     <video
@@ -520,7 +520,7 @@ export default function ProductDetailsClient({
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-3 left-3 z-10 flex items-center gap-2 pointer-events-none">
-                      <span className="px-3 py-1 rounded-full bg-[#FF2D95] text-white text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1.5">
+                      <span className="px-3 py-1 rounded-full bg-[#EB1B23] text-white text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-white animate-ping" />
                         Product Reel
                       </span>
@@ -556,7 +556,7 @@ export default function ProductDetailsClient({
                     {/* Top-Right: Batch Scarcity Meter */}
                     <div className="absolute top-3 right-3 z-10">
                       <div className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 text-[#0A0A0A] text-[10px] font-black flex items-center gap-1.5 shadow-md">
-                        <Flame className="w-3 h-3 text-[#FF2D95] fill-[#FF2D95] animate-pulse" />
+                        <Flame className="w-3 h-3 text-[#EB1B23] fill-[#EB1B23] animate-pulse" />
                         <span>Fresh Batch PT-2026</span>
                       </div>
                     </div>
@@ -592,7 +592,7 @@ export default function ProductDetailsClient({
               </div>
 
               <div className="p-2.5 rounded-2xl bg-white/90 border border-slate-200/90 text-center shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-[#007BA7] mx-auto mb-1" />
+                <CheckCircle2 className="w-4 h-4 text-[#EB1B23] mx-auto mb-1" />
                 <p className="text-xs font-black text-[#0A0A0A]">Zero Transfer</p>
                 <p className="text-[10px] text-slate-500 font-semibold">No partner numbness</p>
               </div>
@@ -604,7 +604,7 @@ export default function ProductDetailsClient({
               </div>
 
               <div className="p-2.5 rounded-2xl bg-white/90 border border-slate-200/90 text-center shadow-2xs">
-                <Lock className="w-4 h-4 text-[#FF2D95] mx-auto mb-1" />
+                <Lock className="w-4 h-4 text-[#EB1B23] mx-auto mb-1" />
                 <p className="text-xs font-black text-[#0A0A0A]">PT Logistics</p>
                 <p className="text-[10px] text-slate-500 font-semibold">Neutral bank SMS</p>
               </div>
@@ -615,12 +615,12 @@ export default function ProductDetailsClient({
           {/* ---------------- RIGHT: COMPACT LUXURY PURCHASE COCKPIT (5 COLS) ---------------- */}
           {/* Engineered to fit Add To Bag and Buy Now directly on screen above the fold */}
           <div className="lg:col-span-5">
-            <div className="glass-card-elevated rounded-3xl p-5 sm:p-6 border border-white/95 shadow-[0_20px_60px_-15px_rgba(0,123,167,0.14)] space-y-4">
+            <div className="glass-card-elevated rounded-3xl p-5 sm:p-6 border border-white/95 shadow-[0_20px_60px_-15px_rgba(235,27,35,0.14)] space-y-4">
               
               {/* Category, Rating & Verified Badges */}
               <div className="flex items-center justify-between gap-3 flex-wrap pb-2 border-b border-slate-200/70">
-                <span className="text-[11px] uppercase tracking-wider font-black text-[#FF2D95] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#FF2D95] animate-ping" />
+                <span className="text-[11px] uppercase tracking-wider font-black text-[#EB1B23] flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#EB1B23] animate-ping" />
                   {product.category} Formulation
                 </span>
 
@@ -658,7 +658,7 @@ export default function ProductDetailsClient({
                     <span className="text-sm text-slate-400 line-through font-semibold">
                       ₹{selectedPack.originalPrice.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FF2D95]/15 text-[#FF2D95] border border-[#FF2D95]/30">
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#EB1B23]/15 text-[#EB1B23] border border-[#EB1B23]/30">
                       {selectedPack.discount}
                     </span>
                   </div>
@@ -675,7 +675,7 @@ export default function ProductDetailsClient({
                     ● In Stock
                   </span>
                   {totalSavings > 0 && (
-                    <p className="text-[10px] font-black text-[#FF2D95] mt-0.5">
+                    <p className="text-[10px] font-black text-[#EB1B23] mt-0.5">
                       Save ₹{totalSavings.toLocaleString('en-IN')}
                     </p>
                   )}
@@ -686,7 +686,7 @@ export default function ProductDetailsClient({
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center text-[11px] font-black">
                   <span className="text-slate-700 uppercase tracking-wide">1. Select Pack:</span>
-                  <span className="text-[#FF2D95] font-bold">Multi-packs save up to 40%</span>
+                  <span className="text-[#EB1B23] font-bold">Multi-packs save up to 40%</span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
@@ -700,7 +700,7 @@ export default function ProductDetailsClient({
                         onClick={() => setSelectedPackIndex(index)}
                         className={`p-2.5 rounded-xl border-2 text-left transition-all cursor-pointer relative ${
                           isSelected
-                            ? 'bg-[#007BA7]/10 border-[#007BA7] shadow-sm ring-2 ring-[#007BA7]/30 scale-[1.01]'
+                            ? 'bg-[#EB1B23]/10 border-[#EB1B23] shadow-sm ring-2 ring-[#EB1B23]/30 scale-[1.01]'
                             : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
                         }`}
                       >
@@ -769,16 +769,16 @@ export default function ProductDetailsClient({
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="w-full py-3.5 px-3 rounded-full bg-[#0A0A0A] hover:bg-[#181818] text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md hover:shadow-lg active:scale-95 flex items-center justify-center gap-1.5 border border-[#007BA7]/30"
+                  className="w-full py-3.5 px-3 rounded-full bg-[#0A0A0A] hover:bg-[#181818] text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md hover:shadow-lg active:scale-95 flex items-center justify-center gap-1.5 border border-[#EB1B23]/30"
                 >
-                  <ShoppingBag className="w-4 h-4 text-[#007BA7]" />
+                  <ShoppingBag className="w-4 h-4 text-[#EB1B23]" />
                   <span>Add To Bag</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleBuyNow}
-                  className="w-full py-3.5 px-3 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-[0_4px_16px_rgba(0,123,167,0.35)] active:scale-95"
+                  className="w-full py-3.5 px-3 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-[0_4px_16px_rgba(235,27,35,0.35)] active:scale-95"
                 >
                   <Zap className="w-4 h-4 fill-current text-white" />
                   <span>Buy Now &rarr;</span>
@@ -802,7 +802,7 @@ export default function ProductDetailsClient({
               <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] font-black text-[#0A0A0A]">
                   <span className="flex items-center gap-1.5">
-                    <Truck className="w-3.5 h-3.5 text-[#007BA7]" />
+                    <Truck className="w-3.5 h-3.5 text-[#EB1B23]" />
                     Check PIN Code Delivery:
                   </span>
                   <span className="text-emerald-700 font-bold">Free Express Delivery</span>
@@ -818,11 +818,11 @@ export default function ProductDetailsClient({
                       setPincodeStatus('idle');
                     }}
                     placeholder="Enter 6-digit PIN code"
-                    className="flex-1 px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#007BA7] bg-white"
+                    className="flex-1 px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EB1B23] bg-white"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-1.5 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white text-[11px] font-black uppercase tracking-wider cursor-pointer shadow-xs transition-colors"
+                    className="px-4 py-1.5 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white text-[11px] font-black uppercase tracking-wider cursor-pointer shadow-xs transition-colors"
                   >
                     Check
                   </button>
@@ -838,7 +838,7 @@ export default function ProductDetailsClient({
                 )}
 
                 {pincodeStatus === 'invalid' && (
-                  <p className="text-[11px] font-bold text-[#FF2D95] bg-[#FF2D95]/10 p-1.5 rounded-xl border border-[#FF2D95]/20">
+                  <p className="text-[11px] font-bold text-[#EB1B23] bg-[#EB1B23]/10 p-1.5 rounded-xl border border-[#EB1B23]/20">
                     Please enter a valid 6-digit Indian PIN code.
                   </p>
                 )}
@@ -848,13 +848,13 @@ export default function ProductDetailsClient({
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 font-black text-[#0A0A0A] text-[11px]">
-                    <Lock className="w-3.5 h-3.5 text-[#FF2D95]" />
+                    <Lock className="w-3.5 h-3.5 text-[#EB1B23]" />
                     100% Confidential Billing Guarantee
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsBillingModalOpen(true)}
-                    className="text-[#007BA7] hover:text-[#0A0A0A] font-black underline cursor-pointer text-[10px] flex items-center gap-0.5"
+                    className="text-[#EB1B23] hover:text-[#0A0A0A] font-black underline cursor-pointer text-[10px] flex items-center gap-0.5"
                   >
                     <span>Preview SMS</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -877,8 +877,8 @@ export default function ProductDetailsClient({
            ======================================================== */}
         <section className="w-full glass-card rounded-3xl p-6 sm:p-10 border border-white/95 shadow-xl text-[#0A0A0A]">
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007BA7]/10 border border-[#007BA7]/20 text-[#007BA7] text-xs font-black uppercase tracking-wider mb-2">
-              <Clock className="w-4 h-4 text-[#007BA7]" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EB1B23]/10 border border-[#EB1B23]/20 text-[#EB1B23] text-xs font-black uppercase tracking-wider mb-2">
+              <Clock className="w-4 h-4 text-[#EB1B23]" />
               Clinical Mode of Action Visualizer
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0A0A0A] tracking-tight">
@@ -891,11 +891,11 @@ export default function ProductDetailsClient({
 
           {/* 3-Step Interactive Timeline Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-2.5 relative overflow-hidden group hover:border-[#007BA7] hover:shadow-md transition-all">
-              <div className="w-9 h-9 rounded-2xl bg-[#007BA7]/10 text-[#007BA7] flex items-center justify-center font-black text-sm border border-[#007BA7]/30 shadow-xs">
+            <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-2.5 relative overflow-hidden group hover:border-[#EB1B23] hover:shadow-md transition-all">
+              <div className="w-9 h-9 rounded-2xl bg-[#EB1B23]/10 text-[#EB1B23] flex items-center justify-center font-black text-sm border border-[#EB1B23]/30 shadow-xs">
                 01
               </div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#007BA7] block">
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#EB1B23] block">
                 Minute 0 &ndash; 10: Micro-Absorption
               </span>
               <h3 className="text-sm font-black text-[#0A0A0A]">
@@ -929,11 +929,11 @@ export default function ProductDetailsClient({
               </div>
             </div>
 
-            <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-2.5 relative overflow-hidden group hover:border-[#FF2D95]/40 hover:shadow-md transition-all">
-              <div className="w-9 h-9 rounded-2xl bg-[#FF2D95]/10 text-[#FF2D95] flex items-center justify-center font-black text-sm border border-[#FF2D95]/30 shadow-xs">
+            <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-2xs space-y-2.5 relative overflow-hidden group hover:border-[#EB1B23]/40 hover:shadow-md transition-all">
+              <div className="w-9 h-9 rounded-2xl bg-[#EB1B23]/10 text-[#EB1B23] flex items-center justify-center font-black text-sm border border-[#EB1B23]/30 shadow-xs">
                 03
               </div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#FF2D95] block">
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#EB1B23] block">
                 Minute 20 &ndash; 45+: Sustained Climax
               </span>
               <h3 className="text-sm font-black text-[#0A0A0A]">
@@ -971,7 +971,7 @@ export default function ProductDetailsClient({
             </div>
 
             <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs flex items-center gap-3 shrink-0">
-              <FileCheck className="w-7 h-7 text-[#007BA7] shrink-0" />
+              <FileCheck className="w-7 h-7 text-[#EB1B23] shrink-0" />
               <div className="text-xs">
                 <p className="font-black text-[#0A0A0A]">NABL Lab Tested Batch</p>
                 <p className="text-[11px] text-slate-500 font-semibold">Zero heavy metals • AYUSH GMP Certified</p>
@@ -1026,7 +1026,7 @@ export default function ProductDetailsClient({
               onClick={() => setActiveTab('science')}
               className={`pb-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                 activeTab === 'science'
-                  ? 'border-[#FF2D95] text-[#FF2D95] font-black'
+                  ? 'border-[#EB1B23] text-[#EB1B23] font-black'
                   : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
               }`}
             >
@@ -1037,7 +1037,7 @@ export default function ProductDetailsClient({
               onClick={() => setActiveTab('howToUse')}
               className={`pb-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                 activeTab === 'howToUse'
-                  ? 'border-[#FF2D95] text-[#FF2D95] font-black'
+                  ? 'border-[#EB1B23] text-[#EB1B23] font-black'
                   : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
               }`}
             >
@@ -1048,7 +1048,7 @@ export default function ProductDetailsClient({
               onClick={() => setActiveTab('ingredients')}
               className={`pb-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                 activeTab === 'ingredients'
-                  ? 'border-[#FF2D95] text-[#FF2D95] font-black'
+                  ? 'border-[#EB1B23] text-[#EB1B23] font-black'
                   : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
               }`}
             >
@@ -1059,7 +1059,7 @@ export default function ProductDetailsClient({
               onClick={() => setActiveTab('specs')}
               className={`pb-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                 activeTab === 'specs'
-                  ? 'border-[#FF2D95] text-[#FF2D95] font-black'
+                  ? 'border-[#EB1B23] text-[#EB1B23] font-black'
                   : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
               }`}
             >
@@ -1070,7 +1070,7 @@ export default function ProductDetailsClient({
               onClick={() => setActiveTab('faq')}
               className={`pb-3.5 border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                 activeTab === 'faq'
-                  ? 'border-[#FF2D95] text-[#FF2D95] font-black'
+                  ? 'border-[#EB1B23] text-[#EB1B23] font-black'
                   : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
               }`}
             >
@@ -1127,7 +1127,7 @@ export default function ProductDetailsClient({
                     'Optionally wipe gently with a soft damp cloth before intimate contact if preferred.'
                   ]).map((step, idx) => (
                     <div key={idx} className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2">
-                      <div className="w-7 h-7 rounded-full bg-[#FF2D95]/10 text-[#FF2D95] font-black text-xs flex items-center justify-center border border-[#FF2D95]/30">
+                      <div className="w-7 h-7 rounded-full bg-[#EB1B23]/10 text-[#EB1B23] font-black text-xs flex items-center justify-center border border-[#EB1B23]/30">
                         {idx + 1}
                       </div>
                       <p className="text-xs font-semibold text-slate-700 leading-relaxed">
@@ -1155,8 +1155,8 @@ export default function ProductDetailsClient({
                     <p className="font-black text-sm text-emerald-950">100% Mucosal Safe</p>
                     <p className="font-medium text-[11px]">Formulated with skin-identical botanical lipids that do not disrupt vaginal pH or latex condoms.</p>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-[#007BA7]/10 border border-[#007BA7]/20 text-[#007BA7] text-xs space-y-1">
-                    <p className="font-black text-sm text-[#007BA7]">Safe for Oral Contact</p>
+                  <div className="p-3.5 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/20 text-[#EB1B23] text-xs space-y-1">
+                    <p className="font-black text-sm text-[#EB1B23]">Safe for Oral Contact</p>
                     <p className="font-medium text-[11px] text-slate-700">Once absorbed (10-15 minutes), the formula leaves no residue, safe for oral intimacy.</p>
                   </div>
                   <div className="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 text-xs space-y-1">
@@ -1185,7 +1185,7 @@ export default function ProductDetailsClient({
                   </div>
                   <div className="flex justify-between p-3 bg-slate-50">
                     <span className="font-bold text-slate-600">Regulatory Approval</span>
-                    <span className="font-black text-[#007BA7]">Ministry of AYUSH, Govt. of India</span>
+                    <span className="font-black text-[#EB1B23]">Ministry of AYUSH, Govt. of India</span>
                   </div>
                 </div>
               </div>
@@ -1203,7 +1203,7 @@ export default function ProductDetailsClient({
                 ]).map((item, idx) => (
                   <div key={idx} className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1">
                     <p className="text-xs font-black text-[#0A0A0A] flex items-center gap-2">
-                      <span className="text-[#FF2D95] font-bold">Q:</span>
+                      <span className="text-[#EB1B23] font-bold">Q:</span>
                       {item.q}
                     </p>
                     <p className="text-xs text-slate-600 leading-relaxed font-medium pl-4">
@@ -1255,7 +1255,7 @@ export default function ProductDetailsClient({
                   <span className="w-8 shrink-0">{item.star} Star</span>
                   <div className="flex-1 h-2 rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#007BA7] to-[#FF2D95]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#EB1B23] to-[#EB1B23]"
                       style={{ width: `${item.pct}%` }}
                     />
                   </div>
@@ -1327,7 +1327,7 @@ export default function ProductDetailsClient({
             <div className="shrink-0 flex items-center gap-3">
               <Link
                 href={`/products/${relatedProduct.id}`}
-                className="px-5 py-3 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer shadow-[0_4px_16px_rgba(0,123,167,0.35)] active:scale-95"
+                className="px-5 py-3 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer shadow-[0_4px_16px_rgba(235,27,35,0.35)] active:scale-95"
               >
                 View {relatedProduct.name.split(' ')[0]} &rarr;
               </Link>

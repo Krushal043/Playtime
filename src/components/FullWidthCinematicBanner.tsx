@@ -237,9 +237,9 @@ export default function FullWidthCinematicBanner() {
             </div>
 
             {/* Modal Bottom CTA */}
-            <div className="p-5 bg-white text-[#0a193d] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-5 bg-white text-[#0A0A0A] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <h4 className="text-sm font-black text-[#0a193d]">The Playtime Intimacy Standard</h4>
+                <h4 className="text-sm font-black text-[#0A0A0A]">The Playtime Intimacy Standard</h4>
                 <p className="text-xs text-slate-500 font-medium">100% Plain carton packaging with zero adult labeling.</p>
               </div>
 

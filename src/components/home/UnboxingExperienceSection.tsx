@@ -90,7 +90,7 @@ export default function UnboxingExperienceSection() {
   const current = UNBOXING_STEPS[activeStep];
 
   return (
-    <section className="py-16 sm:py-24 bg-gradient-to-b from-white via-slate-50 to-white text-[#0a193d] relative overflow-hidden border-y border-slate-200/70">
+    <section className="py-16 sm:py-24 bg-gradient-to-b from-white via-slate-50 to-white text-[#0A0A0A] relative overflow-hidden border-y border-slate-200/70">
       
       {/* Background Subtle Gradient Spheres */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
@@ -104,7 +104,7 @@ export default function UnboxingExperienceSection() {
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             100% Plain Packaging &bull; Blind Delivery
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#0a193d] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#0A0A0A] tracking-tight mb-4">
             The Blind Box Unboxing Experience
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
@@ -123,8 +123,8 @@ export default function UnboxingExperienceSection() {
                 onClick={() => setActiveStep(idx)}
                 className={`w-[68vw] sm:w-[220px] md:w-auto shrink-0 md:shrink snap-start p-3 sm:p-4 rounded-2xl text-left transition-all duration-300 border cursor-pointer active:scale-95 ${
                   isActive
-                    ? 'bg-[#0a193d] text-white border-[#0a193d] shadow-lg scale-[1.01]'
-                    : 'bg-white hover:bg-slate-50 hover:scale-[1.01] text-[#0a193d] border-slate-200/90 shadow-2xs'
+                    ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-lg scale-[1.01]'
+                    : 'bg-white hover:bg-slate-50 hover:scale-[1.01] text-[#0A0A0A] border-slate-200/90 shadow-2xs'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
@@ -206,7 +206,7 @@ export default function UnboxingExperienceSection() {
               <span className="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-black uppercase tracking-wider mb-2">
                 {current.badge}
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-[#0a193d] tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-black text-[#0A0A0A] tracking-tight">
                 {current.title}
               </h3>
               <p className="text-rose-600 text-xs sm:text-sm font-bold mt-1">

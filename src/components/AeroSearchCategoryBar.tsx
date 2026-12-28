@@ -43,9 +43,9 @@ export default function AeroSearchCategoryBar({
   ];
 
   return (
-    <section className={`w-full transition-all duration-300 ${isSticky ? 'sticky top-16 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-md py-2.5' : 'max-w-7xl mx-auto px-4 sm:px-6 py-2'}`}>
-      {/* Category Filter Pills */}
-      <div className="flex items-center justify-center gap-2 overflow-x-auto w-full py-1 scrollbar-none px-4">
+    <section className={`w-full transition-all duration-300 ${isSticky ? 'sticky top-[84px] sm:top-[100px] z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-md py-2' : 'max-w-7xl mx-auto px-3 sm:px-6 py-2'}`}>
+      {/* Category Filter Pills (single clean row on mobile, centered on desktop) */}
+      <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 overflow-x-auto scrollbar-none touch-pan-x w-full py-1 px-1 sm:px-4">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isSelected = selectedCategory === cat.id;
@@ -54,13 +54,13 @@ export default function AeroSearchCategoryBar({
             <button
               key={cat.id}
               onClick={() => onSelectCategory(cat.id)}
-              className={`px-4 py-2.5 rounded-full text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-2 shadow-xs ${
+              className={`shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs font-black whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 sm:gap-2 shadow-xs active:scale-95 ${
                 isSelected
-                  ? 'bg-gradient-to-r from-[#0A0A0A] via-[#005f82] to-[#007BA7] text-white shadow-md ring-2 ring-[#007BA7]/40'
-                  : 'bg-white/85 hover:bg-white border border-white/90 text-slate-700 hover:text-[#007BA7]'
+                  ? 'bg-gradient-to-r from-[#0A0A0A] via-[#C4121A] to-[#EB1B23] text-white shadow-md ring-2 ring-[#EB1B23]/40'
+                  : 'bg-white/85 hover:bg-white border border-white/90 text-slate-700 hover:text-[#EB1B23]'
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#38bdf8]' : 'text-slate-500'}`} />
+              <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-slate-500'}`} />
               <span>{cat.label}</span>
             </button>
           );

@@ -93,7 +93,7 @@ export default function LivePurchaseProofToast() {
       aria-label="Recent verified order notification"
       className="fixed bottom-20 left-4 sm:left-6 z-40 max-w-sm w-[calc(100%-2rem)] sm:w-auto animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto"
     >
-      <div className="glass-card-elevated p-3 sm:p-3.5 rounded-2xl border border-white/90 shadow-2xl bg-white/95 text-[#0a193d] flex items-center gap-3 relative overflow-hidden">
+      <div className="glass-card-elevated p-3 sm:p-3.5 rounded-2xl border border-white/90 shadow-2xl bg-white/95 text-[#0A0A0A] flex items-center gap-3 relative overflow-hidden">
         
         {/* Thumbnail Image */}
         <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-slate-200 bg-slate-100">
@@ -108,14 +108,14 @@ export default function LivePurchaseProofToast() {
         {/* Content details */}
         <div className="flex-1 min-w-0 pr-4">
           <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
-            <span className="text-[#0a193d] font-black">{current.customer}</span>
+            <span className="text-[#0A0A0A] font-black">{current.customer}</span>
             <span>&bull;</span>
             <span>{current.city}</span>
             <span>&bull;</span>
             <span className="text-rose-600 font-extrabold">{current.timeAgo}</span>
           </div>
 
-          <p className="text-xs font-black text-[#0a193d] truncate mt-0.5">
+          <p className="text-xs font-black text-[#0A0A0A] truncate mt-0.5">
             Purchased {current.product}
           </p>
 

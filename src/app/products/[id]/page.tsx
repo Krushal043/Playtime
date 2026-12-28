@@ -66,20 +66,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) {
     return {
-      title: 'Product Not Found | Playtime Luxury Wellness',
+      title: 'Product Not Found | Raftaar Luxury Wellness',
       description: 'The requested product could not be found.',
     };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://playtime.in';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://raftaar.in';
   const productUrl = `${siteUrl}/products/${product.id}`;
 
   return {
-    title: `${product.name} - 100% Discreet Shipping | Playtime`,
+    title: `${product.name} - 100% Discreet Shipping | Raftaar`,
     description: `${product.tagline}. ${(product.description || '').slice(0, 150)}... 100% Ayurvedic, NABL tested, zero chemical numbness.`,
     keywords: [
       product.name,
-      'Playtime wellness',
+      'Raftaar wellness',
       product.category === 'extend' ? 'herbal delay spray' : 'Himalayan Shilajit resin',
       'discreet packaging India',
       'Ayurvedic stamina',
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'website',
       url: productUrl,
-      title: `${product.name} | Playtime Luxury Wellness`,
+      title: `${product.name} | Raftaar Luxury Wellness`,
       description: `${product.tagline} — 100% plain unmarked packaging.`,
       images: [
         {
@@ -103,7 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${product.name} | Playtime`,
+      title: `${product.name} | Raftaar`,
       description: product.tagline,
       images: [product.image],
     },
@@ -118,7 +118,7 @@ export default async function ProductPage({ params }: Props) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://playtime.in';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://raftaar.in';
   const productUrl = `${siteUrl}/products/${product.id}`;
 
   const jsonLdProduct = {
@@ -131,7 +131,7 @@ export default async function ProductPage({ params }: Props) {
     mpn: product.id.toUpperCase(),
     brand: {
       '@type': 'Brand',
-      name: 'Playtime',
+      name: 'Raftaar',
     },
     offers: {
       '@type': 'Offer',
@@ -145,7 +145,7 @@ export default async function ProductPage({ params }: Props) {
         : 'https://schema.org/OutOfStock',
       seller: {
         '@type': 'Organization',
-        name: 'Playtime',
+        name: 'Raftaar',
       },
     },
     aggregateRating: {

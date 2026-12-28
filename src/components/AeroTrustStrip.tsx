@@ -12,9 +12,9 @@ export default function AeroTrustStrip() {
       icon: Truck,
       title: 'Free Discreet Shipping',
       description: 'Delivered in 2-4 business days',
-      color: 'text-[#007BA7]',
-      bg: 'bg-[#007BA7]/8',
-      border: 'border-[#007BA7]/15',
+      color: 'text-[#EB1B23]',
+      bg: 'bg-[#EB1B23]/8',
+      border: 'border-[#EB1B23]/15',
     },
     {
       icon: EyeOff,
@@ -36,9 +36,9 @@ export default function AeroTrustStrip() {
       icon: Headphones,
       title: '24/7 Medical Concierge',
       description: 'Confidential WhatsApp support',
-      color: 'text-[#FF2D95]',
-      bg: 'bg-[#FF2D95]/8',
-      border: 'border-[#FF2D95]/15',
+      color: 'text-[#EB1B23]',
+      bg: 'bg-[#EB1B23]/8',
+      border: 'border-[#EB1B23]/15',
     },
   ];
 

@@ -58,7 +58,7 @@ export default function HapticTimingSimulator() {
             <Zap className="w-3.5 h-3.5 text-emerald-600" />
             <span>Interactive Sensory Science</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#0a193d] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#0A0A0A] tracking-tight">
             How Botanical Timing Outperforms Chemical Numbing
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
@@ -75,7 +75,7 @@ export default function HapticTimingSimulator() {
               onClick={() => handleSelect(cp.minute)}
               className={`p-3.5 rounded-2xl text-center border transition-all cursor-pointer ${
                 selectedMinutes === cp.minute
-                  ? 'bg-[#0a193d] text-white border-[#0a193d] shadow-md shadow-blue-950/20 scale-[1.02]'
+                  ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-md shadow-blue-950/20 scale-[1.02]'
                   : 'bg-white/80 hover:bg-white text-slate-700 border-slate-200/90'
               }`}
             >

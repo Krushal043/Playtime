@@ -289,7 +289,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
           <div>
             {/* Top pill badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-slate-200/90 shadow-2xs mb-2.5 animate-badge-pop">
-              <BookOpen className="w-3.5 h-3.5 text-[#007BA7]" />
+              <BookOpen className="w-3.5 h-3.5 text-[#EB1B23]" />
               <span className="text-[11px] font-black uppercase tracking-wider text-[#0A0A0A]">
                 Clinical Journal &bull; Peer-Reviewed Research
               </span>
@@ -355,7 +355,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                   {activeFeaturedPost.title}
                 </h3>
                 <div className="flex items-center gap-2 pt-1 text-xs text-slate-500 font-semibold">
-                  <Clock className="w-3.5 h-3.5 text-[#007BA7]" />
+                  <Clock className="w-3.5 h-3.5 text-[#EB1B23]" />
                   <span>{activeFeaturedPost.readTime}</span>
                   <span>&bull;</span>
                   <span>{activeFeaturedPost.publishedDate}</span>
@@ -403,7 +403,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
 
                 {/* Interactive Action Row on Frosted Card */}
                 <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
-                  <span className="text-xs font-black text-[#007BA7] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="text-xs font-black text-[#EB1B23] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                     <span>Read Complete Protocol</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -417,7 +417,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                     >
                       <Heart 
                         className={`w-4 h-4 transition-colors ${
-                          favorites[activeFeaturedPost.id] ? 'fill-[#FF2D95] text-[#FF2D95]' : 'text-slate-500 hover:text-[#FF2D95]'
+                          favorites[activeFeaturedPost.id] ? 'fill-[#EB1B23] text-[#EB1B23]' : 'text-slate-500 hover:text-[#EB1B23]'
                         }`} 
                       />
                     </button>
@@ -426,7 +426,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                       <button
                         type="button"
                         onClick={(e) => handleQuickBuy(activeFeaturedPost.featuredProductId, e)}
-                        className="w-8 h-8 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                        className="w-8 h-8 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                         title="Add recommended product to cart"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
@@ -458,7 +458,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
               <button
                 type="button"
                 onClick={handleNextSlide}
-                className="w-10 h-10 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white shadow-md active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white shadow-md active:scale-95 flex items-center justify-center transition-all cursor-pointer"
                 title="Next article"
               >
                 <ArrowRight className="w-4 h-4 text-white" />
@@ -518,7 +518,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
 
                 <div className="flex items-center justify-between pt-3 border-t border-slate-100/90 text-xs font-bold text-slate-500 mt-2">
                   <span className="text-[#0A0A0A] font-black">By Dr. Aarav Mehta &bull; Men&apos;s Health</span>
-                  <span className="text-[#007BA7] font-black flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="text-[#EB1B23] font-black flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                     <span>Read Deep Dive</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -558,7 +558,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                   <span className="text-xs font-black text-[#0A0A0A]">
                     Read Couples Guide
                   </span>
-                  <div className="w-9 h-9 rounded-full bg-[#0A0A0A] group-hover:bg-[#FF2D95] text-white flex items-center justify-center transition-all shadow-md group-hover:rotate-45">
+                  <div className="w-9 h-9 rounded-full bg-[#0A0A0A] group-hover:bg-[#EB1B23] text-white flex items-center justify-center transition-all shadow-md group-hover:rotate-45">
                     <ArrowUpRight className="w-4 h-4 text-white" />
                   </div>
                 </div>
@@ -582,7 +582,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                 <button
                   type="button"
                   onClick={() => setSelectedCategory('All')}
-                  className="text-xs font-bold text-slate-600 hover:text-[#007BA7] flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-xs font-bold text-slate-600 hover:text-[#EB1B23] flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <span>View all articles</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -613,10 +613,10 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                       <button
                         type="button"
                         onClick={(e) => toggleFavorite('mini-blog-1', e)}
-                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#FF2D95] flex items-center justify-center transition-all cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#EB1B23] flex items-center justify-center transition-all cursor-pointer"
                         title="Bookmark"
                       >
-                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-blog-1'] ? 'fill-[#FF2D95] text-[#FF2D95]' : ''}`} />
+                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-blog-1'] ? 'fill-[#EB1B23] text-[#EB1B23]' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -671,10 +671,10 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                       <button
                         type="button"
                         onClick={(e) => toggleFavorite('mini-blog-2', e)}
-                        className="w-7 h-7 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#FF2D95] flex items-center justify-center transition-all cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#EB1B23] flex items-center justify-center transition-all cursor-pointer"
                         title="Bookmark"
                       >
-                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-blog-2'] ? 'fill-[#FF2D95] text-[#FF2D95]' : ''}`} />
+                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-blog-2'] ? 'fill-[#EB1B23] text-[#EB1B23]' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -729,10 +729,10 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                       <button
                         type="button"
                         onClick={(e) => toggleFavorite('mini-blog-3', e)}
-                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#FF2D95] flex items-center justify-center transition-all cursor-pointer"
+                        className="w-7 h-7 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#EB1B23] flex items-center justify-center transition-all cursor-pointer"
                         title="Bookmark"
                       >
-                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-blog-3'] ? 'fill-[#FF2D95] text-[#FF2D95]' : ''}`} />
+                        <Heart className={`w-3.5 h-3.5 ${favorites['mini-blog-3'] ? 'fill-[#EB1B23] text-[#EB1B23]' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -849,15 +849,15 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
               </div>
 
               {/* Key Clinical Takeaways Box */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#007BA7]/10 border border-[#007BA7]/30 space-y-2.5">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#007BA7]">
-                  <Sparkles className="w-4 h-4 text-[#007BA7]" />
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/30 space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#EB1B23]">
+                  <Sparkles className="w-4 h-4 text-[#EB1B23]" />
                   <span>Key Clinical Takeaways</span>
                 </div>
                 <ul className="space-y-2 text-xs text-[#0A0A0A] font-medium">
                   {activeArticle.content.keyTakeaways.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#007BA7] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#EB1B23] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -895,9 +895,9 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
 
               {/* Related Formulation Callout */}
               {activeArticle.featuredProductId && (
-                <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0A0A0A] to-[#005f82] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg border border-[#007BA7]/30">
+                <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0A0A0A] to-[#C4121A] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg border border-[#EB1B23]/30">
                   <div className="space-y-1 text-center sm:text-left">
-                    <span className="px-2 py-0.5 rounded-full bg-[#FF2D95]/20 text-[#FF2D95] border border-[#FF2D95]/30 text-[10px] font-black uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-full bg-[#EB1B23]/20 text-[#EB1B23] border border-[#EB1B23]/30 text-[10px] font-black uppercase tracking-wider">
                       Recommended Formulation
                     </span>
                     <h4 className="text-sm sm:text-base font-black text-white">
@@ -911,7 +911,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
                   <Link
                     href={`/products/${activeArticle.featuredProductId}`}
                     onClick={() => setActiveArticle(null)}
-                    className="shrink-0 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF2D95] to-[#e0167d] hover:from-[#ff4da6] hover:to-[#FF2D95] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center gap-1.5 cursor-pointer"
+                    className="shrink-0 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#EB1B23] to-[#C4121A] hover:from-[#FF333B] hover:to-[#EB1B23] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>View Product</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -929,7 +929,7 @@ export default function AeroBlogSection({ onAddToCart }: AeroBlogSectionProps) {
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
-                className="px-4 py-1.5 rounded-full bg-[#0A0A0A] hover:bg-[#007BA7] text-white text-xs font-black transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-full bg-[#0A0A0A] hover:bg-[#EB1B23] text-white text-xs font-black transition-colors cursor-pointer"
               >
                 Done Reading
               </button>

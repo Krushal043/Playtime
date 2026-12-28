@@ -97,11 +97,11 @@ function OrderSuccessContent() {
 
   if (accessDenied) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
         <Navbar />
         <div className="flex-1 max-w-md mx-auto px-4 py-20 text-center space-y-6">
           <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-5">
-            <div className="w-16 h-16 rounded-2xl bg-[#007BA7]/10 text-[#007BA7] flex items-center justify-center mx-auto border border-[#007BA7]/20 shadow-md">
+            <div className="w-16 h-16 rounded-2xl bg-[#EB1B23]/10 text-[#EB1B23] flex items-center justify-center mx-auto border border-[#EB1B23]/20 shadow-md">
               <Lock className="w-8 h-8" />
             </div>
             <h2 className="text-xl font-black text-[#0A0A0A]">Protected Order Access</h2>
@@ -110,7 +110,7 @@ function OrderSuccessContent() {
             </p>
             <Link
               href="/"
-              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(0,123,167,0.35)] transition-all"
+              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] transition-all"
             >
               Return Home &rarr;
             </Link>
@@ -123,7 +123,7 @@ function OrderSuccessContent() {
 
   if (!order) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
         <Navbar />
         <div className="flex-1 max-w-md mx-auto px-4 py-20 text-center space-y-6">
           <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-5">
@@ -131,7 +131,7 @@ function OrderSuccessContent() {
             <p className="text-xs text-slate-600 font-medium">We could not find the details for this order.</p>
             <Link
               href="/"
-              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#007BA7] to-[#FF2D95] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(0,123,167,0.35)] transition-all"
+              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] transition-all"
             >
               Return Home &rarr;
             </Link>
@@ -143,7 +143,7 @@ function OrderSuccessContent() {
   }
 
   return (
-    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#007BA7]/25 selection:text-[#0A0A0A]">
+    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
       <Navbar />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-8">
@@ -163,13 +163,13 @@ function OrderSuccessContent() {
               Thank You! Your Order is Secured.
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Order ID: <strong className="text-[#0A0A0A] font-mono">#{order.id}</strong> • Tracking Number: <span className="font-mono text-[#FF2D95] font-bold">{order.trackingNumber}</span>
+              Order ID: <strong className="text-[#0A0A0A] font-mono">#{order.id}</strong> • Tracking Number: <span className="font-mono text-[#EB1B23] font-bold">{order.trackingNumber}</span>
             </p>
           </div>
 
           {/* Discreet Box Reminder */}
           <div className="max-w-xl mx-auto p-4 rounded-2xl bg-white/70 border border-slate-200/80 text-xs text-slate-700 flex items-center gap-3 text-left shadow-sm">
-            <Lock className="w-5 h-5 text-[#007BA7] shrink-0" />
+            <Lock className="w-5 h-5 text-[#EB1B23] shrink-0" />
             <p className="leading-relaxed">
               Your parcel will arrive inside an unmarked brown carton with sender name &ldquo;<strong className="text-[#0A0A0A]">PT Logistics</strong>&rdquo;. No product details appear anywhere on the exterior.
             </p>
@@ -196,11 +196,11 @@ function OrderSuccessContent() {
 
               {/* Step 2: Discretely Packed */}
               <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 text-left">
-                <div className="w-8 h-8 rounded-full bg-[#FF2D95] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md animate-pulse">
+                <div className="w-8 h-8 rounded-full bg-[#EB1B23] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md animate-pulse">
                   2
                 </div>
                 <div>
-                  <p className="text-xs font-black text-[#FF2D95]">Discreetly Packed</p>
+                  <p className="text-xs font-black text-[#EB1B23]">Discreetly Packed</p>
                   <p className="text-[11px] text-slate-500 font-medium">Unmarked brown box</p>
                 </div>
               </div>
@@ -248,7 +248,7 @@ function OrderSuccessContent() {
                 </div>
                 <div className="flex-1 min-w-0 text-xs">
                   <h3 className="font-black text-[#0A0A0A] text-sm">{item.productName}</h3>
-                  <p className="text-[#FF2D95] font-bold mt-0.5">{item.packLabel}</p>
+                  <p className="text-[#EB1B23] font-bold mt-0.5">{item.packLabel}</p>
                   <p className="text-slate-500 mt-0.5">Quantity: {item.quantity}</p>
                 </div>
                 <div className="text-right">
@@ -284,7 +284,7 @@ function OrderSuccessContent() {
             </div>
             <div className="flex justify-between text-base font-black text-[#0A0A0A] pt-2 border-t border-slate-200/80">
               <span>Total Paid</span>
-              <span className="text-[#FF2D95]">₹{order.totalAmount.toLocaleString('en-IN')}</span>
+              <span className="text-[#EB1B23]">₹{order.totalAmount.toLocaleString('en-IN')}</span>
             </div>
           </div>
         </div>
@@ -295,7 +295,7 @@ function OrderSuccessContent() {
           {/* Shipping Address */}
           <div className="glass-card rounded-3xl p-6 border border-white/80 shadow-xl text-xs space-y-3">
             <h3 className="font-black text-[#0A0A0A] text-sm flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#FF2D95]" />
+              <MapPin className="w-4 h-4 text-[#EB1B23]" />
               Delivery Destination
             </h3>
             <div>
@@ -315,7 +315,7 @@ function OrderSuccessContent() {
           {/* Payment & Billing Details */}
           <div className="glass-card rounded-3xl p-6 border border-white/80 shadow-xl text-xs space-y-3">
             <h3 className="font-black text-[#0A0A0A] text-sm flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-[#007BA7]" />
+              <CreditCard className="w-4 h-4 text-[#EB1B23]" />
               Payment &amp; Billing
             </h3>
             <div className="space-y-1.5">
@@ -371,7 +371,7 @@ export default function OrderSuccessClient() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-[#007BA7] border-t-transparent animate-spin" />
+          <div className="w-8 h-8 rounded-full border-2 border-[#EB1B23] border-t-transparent animate-spin" />
         </div>
       }
     >

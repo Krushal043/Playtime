@@ -9,7 +9,7 @@ interface DiscreetPackagingSectionProps {
 
 export default function DiscreetPackagingSection({ onOpenBillingModal }: DiscreetPackagingSectionProps) {
   return (
-    <section id="discreet-packaging" className="py-16 md:py-20 relative overflow-hidden text-[#0a193d]">
+    <section id="discreet-packaging" className="py-16 md:py-20 relative overflow-hidden text-[#0A0A0A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
@@ -18,7 +18,7 @@ export default function DiscreetPackagingSection({ onOpenBillingModal }: Discree
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             Zero Compromise On Privacy
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#0a193d] mb-3 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0A0A0A] mb-3 tracking-tight">
             100% Discreet Packaging &amp; Billing
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
@@ -34,7 +34,7 @@ export default function DiscreetPackagingSection({ onOpenBillingModal }: Discree
             <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition-transform">
               <Package className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-black text-[#0a193d] mb-2">1. Plain Brown Outer Box</h3>
+            <h3 className="text-base font-black text-[#0A0A0A] mb-2">1. Plain Brown Outer Box</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Every item is sealed in an unmarked corrugated box or heavy-duty opaque poly-mailer. Zero photos, illustrations, or hints of the contents whatsoever.
             </p>
@@ -45,9 +45,9 @@ export default function DiscreetPackagingSection({ onOpenBillingModal }: Discree
             <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-4 group-hover:scale-110 transition-transform">
               <EyeOff className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-black text-[#0a193d] mb-2">2. Generic Shipping Label</h3>
+            <h3 className="text-base font-black text-[#0A0A0A] mb-2">2. Generic Shipping Label</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              The return address reads as <strong className="text-[#0a193d]">&quot;PT Logistics Pvt Ltd&quot;</strong> and contents are classified neutrally as <strong className="text-[#0a193d]">&quot;Personal Care / Lifestyle Goods&quot;</strong>.
+              The return address reads as <strong className="text-[#0A0A0A]">&quot;PT Logistics Pvt Ltd&quot;</strong> and contents are classified neutrally as <strong className="text-[#0A0A0A]">&quot;Personal Care / Lifestyle Goods&quot;</strong>.
             </p>
           </div>
 
@@ -56,7 +56,7 @@ export default function DiscreetPackagingSection({ onOpenBillingModal }: Discree
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-110 transition-transform">
               <CreditCard className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-black text-[#0a193d] mb-2">3. Discreet Bank Statement</h3>
+            <h3 className="text-base font-black text-[#0A0A0A] mb-2">3. Discreet Bank Statement</h3>
             <p className="text-xs text-slate-600 leading-relaxed mb-3 font-medium">
               Neither &quot;Playtime&quot; nor any sexual health term appears on your credit card, debit card, or UPI statement.
             </p>
@@ -73,7 +73,7 @@ export default function DiscreetPackagingSection({ onOpenBillingModal }: Discree
             <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 mb-4 group-hover:scale-110 transition-transform">
               <Lock className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-black text-[#0a193d] mb-2">4. Direct Courier OTP Handover</h3>
+            <h3 className="text-base font-black text-[#0A0A0A] mb-2">4. Direct Courier OTP Handover</h3>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Shipped via trusted tier-1 couriers (Bluedart, Delhivery). Delivery agents have no visibility into package contents and handover via confidential OTP.
             </p>
@@ -90,14 +90,14 @@ export default function DiscreetPackagingSection({ onOpenBillingModal }: Discree
               </span>
               <div className="h-28 flex flex-col items-center justify-center text-amber-700">
                 <Package className="w-12 h-12 mb-2 stroke-[1.5]" />
-                <p className="text-xs font-mono text-[#0a193d] font-black">Shipment Ref: PT-82914-IN</p>
+                <p className="text-xs font-mono text-[#0A0A0A] font-black">Shipment Ref: PT-82914-IN</p>
                 <p className="text-[10px] text-slate-500 mt-1 font-medium">To: Customer Name &amp; Address Only</p>
               </div>
             </div>
           </div>
 
           <div className="w-full md:w-1/2 space-y-3.5 text-xs text-slate-600 font-medium">
-            <h4 className="text-base font-black text-[#0a193d]">What Anyone Seeing The Box Notices:</h4>
+            <h4 className="text-base font-black text-[#0A0A0A]">What Anyone Seeing The Box Notices:</h4>
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <span>Standard brown carton identical to an Amazon or electronics package.</span>

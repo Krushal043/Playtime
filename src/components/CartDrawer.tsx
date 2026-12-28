@@ -95,7 +95,7 @@ export default function CartDrawer(props: CartDrawerProps) {
             {items.length === 0 ? (
               <div className="py-16 text-center space-y-4">
                 <div className="w-16 h-16 rounded-full bg-slate-100 border border-slate-200 text-slate-400 flex items-center justify-center mx-auto">
-                  <ShieldCheck className="w-8 h-8 text-[#FF2D95]" />
+                  <ShieldCheck className="w-8 h-8 text-[#EB1B23]" />
                 </div>
                 <div>
                   <h3 className="font-black text-[#0A0A0A] text-base">Your Bag is Empty</h3>
@@ -126,7 +126,7 @@ export default function CartDrawer(props: CartDrawerProps) {
                         </span>
                       ) : (
                         <span>
-                          Add <strong className="text-[#FF2D95]">₹{(999 - subtotal).toLocaleString('en-IN')}</strong> for <strong>FREE Discreet Shipping</strong>
+                          Add <strong className="text-[#EB1B23]">₹{(999 - subtotal).toLocaleString('en-IN')}</strong> for <strong>FREE Discreet Shipping</strong>
                         </span>
                       )}
                     </span>
@@ -174,11 +174,11 @@ export default function CartDrawer(props: CartDrawerProps) {
                           <Link
                             href={`/products/${item.product.id}`}
                             onClick={onClose}
-                            className="font-black text-xs text-[#0A0A0A] hover:text-[#FF2D95] line-clamp-1 block transition-colors"
+                            className="font-black text-xs text-[#0A0A0A] hover:text-[#EB1B23] line-clamp-1 block transition-colors"
                           >
                             {item.product.name}
                           </Link>
-                          <p className="text-[11px] font-bold text-[#FF2D95] mt-0.5">
+                          <p className="text-[11px] font-bold text-[#EB1B23] mt-0.5">
                             {item.selectedPack.label}
                           </p>
                           <div className="flex items-center gap-1.5 mt-1">
@@ -211,7 +211,7 @@ export default function CartDrawer(props: CartDrawerProps) {
 
                           <button
                             onClick={() => onRemoveItem(item.product.id, item.selectedPack.packSize)}
-                            className="text-slate-400 hover:text-[#FF2D95] transition-colors p-1 cursor-pointer"
+                            className="text-slate-400 hover:text-[#EB1B23] transition-colors p-1 cursor-pointer"
                             title="Remove item"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -248,7 +248,7 @@ export default function CartDrawer(props: CartDrawerProps) {
                         <div className="min-w-0 text-left">
                           <p className="text-xs font-black text-[#0A0A0A] truncate">Natural Aloe Glide (50ml)</p>
                           <div className="flex items-baseline gap-1.5">
-                            <span className="text-xs font-black text-[#FF2D95]">₹149</span>
+                            <span className="text-xs font-black text-[#EB1B23]">₹149</span>
                             <span className="text-[10px] text-slate-400 line-through">₹299</span>
                           </div>
                         </div>
@@ -298,7 +298,7 @@ export default function CartDrawer(props: CartDrawerProps) {
                         <div className="min-w-0 text-left">
                           <p className="text-xs font-black text-[#0A0A0A] truncate">Blackout Travel Pouch</p>
                           <div className="flex items-baseline gap-1.5">
-                            <span className="text-xs font-black text-[#FF2D95]">₹99</span>
+                            <span className="text-xs font-black text-[#EB1B23]">₹99</span>
                             <span className="text-[10px] text-slate-400 line-through">₹249</span>
                           </div>
                         </div>
@@ -346,7 +346,7 @@ export default function CartDrawer(props: CartDrawerProps) {
                         placeholder="Coupon code (Use PLAY10 or MATCH10)"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value)}
-                        className="w-full pl-8 pr-3 py-2 text-xs rounded-full bg-slate-50 border border-slate-200/90 text-[#0A0A0A] uppercase placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#007BA7] font-bold"
+                        className="w-full pl-8 pr-3 py-2 text-xs rounded-full bg-slate-50 border border-slate-200/90 text-[#0A0A0A] uppercase placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#EB1B23] font-bold"
                       />
                     </div>
                     <button
@@ -357,7 +357,7 @@ export default function CartDrawer(props: CartDrawerProps) {
                     </button>
                   </div>
                   {couponMsg && (
-                    <p className={`text-[11px] font-bold ${couponMsg.error ? 'text-[#FF2D95]' : 'text-emerald-700'}`}>
+                    <p className={`text-[11px] font-bold ${couponMsg.error ? 'text-[#EB1B23]' : 'text-emerald-700'}`}>
                       {couponMsg.text}
                     </p>
                   )}
@@ -386,7 +386,7 @@ export default function CartDrawer(props: CartDrawerProps) {
                   {/* 3-Tier Multi-Progress Bar */}
                   <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden relative">
                     <div
-                      className="h-full bg-gradient-to-r from-[#007BA7] via-[#005f82] to-[#FF2D95] transition-all duration-300"
+                      className="h-full bg-gradient-to-r from-[#EB1B23] via-[#C4121A] to-[#EB1B23] transition-all duration-300"
                       style={{ width: `${Math.min(100, (subtotal / 1999) * 100)}%` }}
                     />
                   </div>
@@ -401,7 +401,7 @@ export default function CartDrawer(props: CartDrawerProps) {
                       <span>₹1,499</span>
                       <p>Free Guide</p>
                     </div>
-                    <div className={subtotal >= 1999 ? 'text-[#FF2D95] font-black' : ''}>
+                    <div className={subtotal >= 1999 ? 'text-[#EB1B23] font-black' : ''}>
                       <span>₹1,999</span>
                       <p>10% Extra</p>
                     </div>

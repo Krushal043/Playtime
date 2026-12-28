@@ -93,11 +93,11 @@ export default function DuoBundleBanner({ onAddToCart }: DuoBundleBannerProps) {
           <div className="lg:col-span-7 space-y-6">
             
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill border border-slate-200/80 text-[#0a193d] text-xs font-black uppercase tracking-wider mb-2.5">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill border border-slate-200/80 text-[#0A0A0A] text-xs font-black uppercase tracking-wider mb-2.5">
                 <Sparkles className="w-3.5 h-3.5 text-rose-600" />
                 LIMITED EDITION COUPLES BUNDLE
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-[#0a193d] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight">
                 {DUO_BUNDLE.name}
               </h2>
               <p className="text-slate-600 text-xs sm:text-sm mt-1.5 font-medium leading-relaxed">
@@ -126,7 +126,7 @@ export default function DuoBundleBanner({ onAddToCart }: DuoBundleBannerProps) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
               <div>
                 <div className="flex items-baseline gap-3">
-                  <span className="text-3xl font-black text-[#0a193d]">
+                  <span className="text-3xl font-black text-[#0A0A0A]">
                     ₹{DUO_BUNDLE.price.toLocaleString('en-IN')}
                   </span>
                   <span className="text-base text-slate-400 line-through font-semibold">
