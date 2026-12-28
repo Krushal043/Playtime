@@ -28,6 +28,7 @@ export interface IProduct extends Document {
   image: string;
   images: IProductImage[];
   videoUrl?: string;
+  coverVideo?: boolean;
   description: string;
   features: string[];
   specs: {
@@ -43,6 +44,9 @@ export interface IProduct extends Document {
   discreetPackagingGuaranteed: boolean;
   howToUse: string[];
   isFeatured?: boolean;
+  isBestseller?: boolean;
+  isNewArrival?: boolean;
+  viewCount?: number;
   sortOrder?: number;
   createdAt: Date;
   updatedAt: Date;
@@ -88,6 +92,7 @@ const ProductSchema = new Schema<IProduct>(
     image: { type: String, required: true },
     images: [ProductImageSchema],
     videoUrl: { type: String },
+    coverVideo: { type: Boolean, default: false },
     description: { type: String, required: true },
     features: [{ type: String }],
     specs: {
@@ -103,6 +108,9 @@ const ProductSchema = new Schema<IProduct>(
     discreetPackagingGuaranteed: { type: Boolean, default: true },
     howToUse: [{ type: String }],
     isFeatured: { type: Boolean, default: false },
+    isBestseller: { type: Boolean, default: false },
+    isNewArrival: { type: Boolean, default: false },
+    viewCount: { type: Number, default: 0, index: true },
     sortOrder: { type: Number, default: 0 },
   },
   {

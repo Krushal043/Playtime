@@ -1,19 +1,17 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import PromoBanner from '@/components/PromoBanner';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import AeroNavbar from '@/components/AeroNavbar';
+import AeroFooter from '@/components/AeroFooter';
+import MobileAutoCarousel from '@/components/MobileAutoCarousel';
 import {
   ShieldCheck,
   EyeOff,
   Lock,
   Truck,
-  CheckCircle2,
   FileText,
   UserCheck,
   ArrowRight,
-  Sparkles
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -39,73 +37,81 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen silver-shade-bg text-slate-900 flex flex-col selection:bg-blue-600/20 selection:text-blue-950">
-      <Navbar />
+    <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+      <AeroNavbar />
 
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-12 w-full">
+      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-10 w-full">
         
         {/* Header Hero */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-            <EyeOff className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="text-center space-y-3.5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1F5E43]/10 border border-[#1F5E43]/25 text-[#1F5E43] text-[11px] font-semibold uppercase tracking-wider">
+            <EyeOff className="w-3.5 h-3.5" />
             100% Zero-Trace Confidentiality
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-[#0A0A0A] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#111111] tracking-tight">
             Discreet Shipping &amp; Privacy Policy
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Your intimacy is deeply personal. At Playtime, complete discretion is not an afterthought — it is the cornerstone of our company.
+          <p className="text-sm sm:text-base text-[#5C5954] max-w-2xl mx-auto leading-relaxed">
+            Your intimacy is personal. At Raftaar (Raftaar Group), complete discretion is built into every step of our fulfillment, billing, and data handling.
           </p>
-          <p className="text-xs text-slate-400 font-mono">
-            Last Updated: October 2026 • Verified Compliant with Indian Digital Data Protection Act
+          <p className="text-xs text-[#8E8980] font-mono">
+            Last Updated: October 2026 &bull; Compliant with Indian Digital Personal Data Protection Act
           </p>
         </div>
 
-        {/* 4 Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-6 rounded-3xl glass-card-elevated border border-white/95 space-y-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200">
+        {/* 4 Pillars Grid -> 1-Column Auto-Scroll with Arrows on Mobile */}
+        <MobileAutoCarousel
+          desktopGridClass="sm:grid sm:grid-cols-2"
+          intervalMs={3800}
+          headerLeft={
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5954]">
+              Privacy Pillars
+            </span>
+          }
+        >
+          <div className="p-6 rounded-2xl bg-white border border-[#E6E2DA] space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#F1EFEA] text-[#111111] flex items-center justify-center">
               <EyeOff className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0A0A0A]">100% Plain Packaging</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="text-base font-bold text-[#111111]">100% Plain Packaging</h3>
+            <p className="text-xs text-[#5C5954] leading-relaxed">
               Every parcel leaves our facility in a plain, unmarked brown cardboard box or heavy opaque polybag with tamper-proof black security tape. Zero outer logos, zero product descriptions, zero brand names.
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl glass-card-elevated border border-white/95 space-y-3">
-            <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200">
+          <div className="p-6 rounded-2xl bg-white border border-[#E6E2DA] space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#F1EFEA] text-[#C81E25] flex items-center justify-center">
               <Lock className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0A0A0A]">Anonymous Billing Descriptor</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="text-base font-bold text-[#111111]">Anonymous Billing Descriptor</h3>
+            <p className="text-xs text-[#5C5954] leading-relaxed">
               Your bank account, credit card, or UPI statement will display only a generic billing descriptor such as &ldquo;PT Logistics Services&rdquo;. No mention of adult products or wellness.
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl glass-card-elevated border border-white/95 space-y-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
+          <div className="p-6 rounded-2xl bg-white border border-[#E6E2DA] space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#F1EFEA] text-[#1F5E43] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0A0A0A]">Zero Third-Party Data Sharing</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="text-base font-bold text-[#111111]">Zero Third-Party Data Sharing</h3>
+            <p className="text-xs text-[#5C5954] leading-relaxed">
               We never sell, rent, or monetize your contact information, phone numbers, or order histories with data brokers, ad networks, or telemarketers.
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl glass-card-elevated border border-white/95 space-y-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+          <div className="p-6 rounded-2xl bg-white border border-[#E6E2DA] space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#F1EFEA] text-[#111111] flex items-center justify-center">
               <Truck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-[#0A0A0A]">Discreet Delivery Couriers</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              We partner exclusively with top tier logistics providers (BlueDart, Delhivery, Xpressbees). Delivery couriers have zero knowledge of parcel contents and require an OTP upon handover.
+            <h3 className="text-base font-bold text-[#111111]">Discreet Delivery Couriers</h3>
+            <p className="text-xs text-[#5C5954] leading-relaxed">
+              We partner exclusively with top-tier logistics providers (BlueDart, Delhivery, Xpressbees). Delivery couriers have zero knowledge of parcel contents and require an OTP upon handover.
             </p>
           </div>
-        </div>
+        </MobileAutoCarousel>
 
         {/* Detailed Policy Sections */}
-        <div className="glass-card rounded-3xl p-6 sm:p-10 border border-white/90 space-y-8 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div className="bg-white rounded-2xl p-6 sm:p-10 border border-[#E6E2DA] space-y-8 text-xs sm:text-sm text-[#5C5954] leading-relaxed">
           
           <section className="space-y-3">
             <h2 className="text-lg sm:text-xl font-bold text-[#0A0A0A] flex items-center gap-2">
@@ -128,7 +134,7 @@ export default function PrivacyPolicyPage() {
               2. Strict 18+ Age Verification
             </h2>
             <p>
-              Playtime products and services are exclusively intended for adult individuals aged 18 and older. We do not knowingly collect personal information from minors. By using our website and placing an order, you verify that you are at least 18 years of age.
+              Raftaar products and services are exclusively intended for adult individuals aged 18 and older. We do not knowingly collect personal information from minors. By using our website and placing an order, you verify that you are at least 18 years of age.
             </p>
           </section>
 
@@ -187,7 +193,7 @@ export default function PrivacyPolicyPage() {
 
       </main>
 
-      <Footer />
+      <AeroFooter />
     </div>
   );
 }

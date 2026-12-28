@@ -44,76 +44,72 @@ export default function AgeVerificationModal() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md overflow-hidden">
-      <div className="relative w-full max-w-[420px] p-5 sm:p-7 rounded-3xl glass-card-elevated border border-white/95 shadow-2xl text-center overflow-hidden text-[#0A0A0A] mx-auto animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm overflow-hidden">
+      <div className="relative w-full max-w-[420px] p-6 sm:p-8 rounded-2xl bg-white border border-[#E6E2DA] shadow-2xl text-center text-[#111111] mx-auto animate-in fade-in zoom-in-95 duration-200">
         
-        {/* Subtle decorative glow */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#EB1B23]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#EB1B23]/20 rounded-full blur-3xl pointer-events-none" />
-
-        {/* Brand Logo in sleek badge container */}
-        <div className="relative flex justify-center mb-4">
-          <div className="relative h-13 w-40 sm:h-16 sm:w-52 bg-[#0A0A0A] px-3 py-1.5 rounded-2xl shadow-md border border-[#EB1B23]/30 flex items-center justify-center">
+        {/* Brand Logo */}
+        <div className="relative flex justify-center mb-5">
+          <div className="relative h-12 w-40 bg-[#111111] px-3 py-1.5 rounded-xl flex items-center justify-center">
             <Image
               src="/logo.svg"
-              alt="Playtime"
+              alt="Raftaar"
               fill
-              className="object-contain p-1"
+              className="object-contain p-1.5"
               priority
             />
           </div>
         </div>
 
         {/* 18+ Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 rounded-full bg-[#EB1B23] text-white text-[11px] font-black tracking-wider uppercase shadow-xs">
-          <AlertCircle className="w-3.5 h-3.5 text-white" />
-          <span>Age Sensitive &bull; 18+ Store</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 rounded-full bg-[#F1EFEA] border border-[#E6E2DA] text-[#C81E25] text-[11px] font-semibold tracking-wider uppercase">
+          <AlertCircle className="w-3.5 h-3.5" />
+          <span>18+ Adult Wellness Store</span>
         </div>
 
-        <h2 className="text-xl sm:text-2xl font-black text-[#0A0A0A] mb-2 tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-2 tracking-tight">
           Are you 18 or older?
         </h2>
 
-        <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 font-medium">
-          <strong className="text-[#0A0A0A] font-bold">Playtime</strong> is an exclusive platform dedicated to adult wellness, intimacy devices, and herbal vitality.
+        <p className="text-[#5C5954] text-xs sm:text-sm leading-relaxed mb-5">
+          <strong className="text-[#111111] font-semibold">Raftaar</strong> offers Ayurvedic intimate wellness formulations and couples essentials.
         </p>
 
         {/* Key Discretion Highlights */}
         <div className="grid grid-cols-2 gap-2.5 mb-5 text-left">
-          <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-2 shadow-2xs">
-            <EyeOff className="w-3.5 h-3.5 text-[#EB1B23] mt-0.5 shrink-0" />
+          <div className="p-3 rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] flex items-start gap-2">
+            <EyeOff className="w-3.5 h-3.5 text-[#1F5E43] mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-black text-[#0A0A0A]">100% Plain Box</p>
-              <p className="text-[10px] text-slate-500 font-medium">Zero outer branding</p>
+              <p className="text-xs font-semibold text-[#111111]">100% Plain Box</p>
+              <p className="text-[10px] text-[#5C5954]">Zero outer branding</p>
             </div>
           </div>
-          <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-2 shadow-2xs">
-            <Lock className="w-3.5 h-3.5 text-[#EB1B23] mt-0.5 shrink-0" />
+          <div className="p-3 rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] flex items-start gap-2">
+            <Lock className="w-3.5 h-3.5 text-[#C81E25] mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-black text-[#0A0A0A]">Discreet Billing</p>
-              <p className="text-[10px] text-slate-500 font-medium">Generic statement</p>
+              <p className="text-xs font-semibold text-[#111111]">Discreet Billing</p>
+              <p className="text-[10px] text-[#5C5954]">Generic statement</p>
             </div>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col gap-2 sm:gap-2.5">
+        <div className="flex flex-col gap-2.5">
           <button
             onClick={handleVerify}
-            className="w-full py-3 px-5 rounded-full btn-gradient text-white text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer font-black shadow-lg hover:shadow-xl transition-all"
+            className="w-full py-3.5 px-5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>Yes, I am 18+ &mdash; Enter</span>
           </button>
           <button
             onClick={handleExit}
-            className="w-full py-2 px-4 rounded-full btn-silver text-[#0A0A0A] text-xs font-bold transition-colors cursor-pointer shadow-xs"
+            className="w-full py-2.5 px-4 rounded-full bg-white hover:bg-[#F1EFEA] border border-[#D5CFC4] text-[#5C5954] hover:text-[#111111] text-xs font-semibold transition-colors cursor-pointer"
           >
             Under 18 / Exit
           </button>
         </div>
 
-        <p className="text-[10px] text-slate-400 mt-3 font-medium">
+        <p className="text-[10px] text-[#8E8980] mt-3">
           By entering, you confirm you are at least 18 years of age.
         </p>
       </div>

@@ -6,9 +6,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { Order } from '@/types';
-import PromoBanner from '@/components/PromoBanner';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import AeroNavbar from '@/components/AeroNavbar';
+import AeroFooter from '@/components/AeroFooter';
+import { OrderSuccessSkeleton } from '@/components/Skeleton';
 import {
   CheckCircle2,
   Package,
@@ -97,54 +97,54 @@ function OrderSuccessContent() {
 
   if (accessDenied) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
-        <Navbar />
+      <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+        <AeroNavbar />
         <div className="flex-1 max-w-md mx-auto px-4 py-20 text-center space-y-6">
-          <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-5">
-            <div className="w-16 h-16 rounded-2xl bg-[#EB1B23]/10 text-[#EB1B23] flex items-center justify-center mx-auto border border-[#EB1B23]/20 shadow-md">
-              <Lock className="w-8 h-8" />
+          <div className="rounded-2xl p-8 sm:p-10 bg-white border border-[#E6E2DA] shadow-sm space-y-5">
+            <div className="w-14 h-14 rounded-2xl bg-[#F1EFEA] text-[#C81E25] flex items-center justify-center mx-auto">
+              <Lock className="w-7 h-7" />
             </div>
-            <h2 className="text-xl font-black text-[#0A0A0A]">Protected Order Access</h2>
-            <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              This order contains confidential delivery details and is protected with end-to-end token validation. Please use the exact confirmation link sent to your device.
+            <h2 className="text-xl font-bold text-[#111111]">Protected Order Access</h2>
+            <p className="text-xs text-[#5C5954] leading-relaxed">
+              This order contains confidential delivery details and is protected with token validation. Please use the exact confirmation link sent to your device.
             </p>
             <Link
               href="/"
-              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] transition-all"
+              className="inline-block px-7 py-3.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold tracking-wide transition-colors"
             >
               Return Home &rarr;
             </Link>
           </div>
         </div>
-        <Footer />
+        <AeroFooter />
       </div>
     );
   }
 
   if (!order) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
-        <Navbar />
+      <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+        <AeroNavbar />
         <div className="flex-1 max-w-md mx-auto px-4 py-20 text-center space-y-6">
-          <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-5">
-            <h2 className="text-xl font-black text-[#0A0A0A]">Order Not Found</h2>
-            <p className="text-xs text-slate-600 font-medium">We could not find the details for this order.</p>
+          <div className="rounded-2xl p-8 sm:p-10 bg-white border border-[#E6E2DA] shadow-sm space-y-5">
+            <h2 className="text-xl font-bold text-[#111111]">Order Not Found</h2>
+            <p className="text-xs text-[#5C5954]">We could not find the details for this order.</p>
             <Link
               href="/"
-              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] transition-all"
+              className="inline-block px-7 py-3.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold tracking-wide transition-colors"
             >
               Return Home &rarr;
             </Link>
           </div>
         </div>
-        <Footer />
+        <AeroFooter />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
-      <Navbar />
+    <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+      <AeroNavbar />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-8">
         
@@ -361,20 +361,14 @@ function OrderSuccessContent() {
 
       </main>
 
-      <Footer />
+      <AeroFooter />
     </div>
   );
 }
 
 export default function OrderSuccessClient() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-[#EB1B23] border-t-transparent animate-spin" />
-        </div>
-      }
-    >
+    <Suspense fallback={<OrderSuccessSkeleton />}>
       <OrderSuccessContent />
     </Suspense>
   );

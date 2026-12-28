@@ -41,25 +41,24 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
   };
 
   return (
-    <section id="custom-bundle-builder" className="py-12 sm:py-16 relative overflow-hidden text-[#0A0A0A] max-w-7xl mx-auto px-4 sm:px-6">
+    <section id="custom-bundle-builder" className="py-8 sm:py-14 relative overflow-hidden text-[#111111] max-w-7xl mx-auto px-4 sm:px-6">
       <div>
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EB1B23]/10 border border-[#EB1B23]/30 text-[#EB1B23] text-xs font-black uppercase tracking-wider mb-3 shadow-2xs">
-            <Gift className="w-4 h-4 text-[#EB1B23]" />
-            1-Click Couple Kit Builder &bull; Save 35% Flat
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#0A0A0A] tracking-tight mb-2">
-            Build Your Custom Couple Bedroom Box
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C81E25] mb-1.5">
+            Couple Kit Builder &bull; Save 35%
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight mb-2">
+            Build your custom bedroom box
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
-            Mix and match your preferred metered endurance spray and pure Himalayan Shilajit Gold into a single plain-box delivery.
+          <p className="text-[#5C5954] text-xs sm:text-sm leading-relaxed">
+            Pair your preferred metered endurance spray with our dual-stim pulse device in one plain-box delivery.
           </p>
         </div>
 
         {/* Builder Box Container */}
-        <div className="glass-card-elevated rounded-3xl p-6 sm:p-10 border border-white/95 shadow-2xl bg-white/95 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-2xl p-5 sm:p-8 border border-[#E6E2DA] bg-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* Left Column: 3 Customizer Steps */}
           <div className="lg:col-span-7 space-y-6">
@@ -156,7 +155,7 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                 {[
                   { id: 'pouch', title: 'Blackout Velvet Pouch', desc: 'Discreet nightstand storage' },
                   { id: 'aloe', title: 'Organic Aloe Glide (50ml)', desc: '100% natural water-based' }
@@ -188,18 +187,14 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
           </div>
 
           {/* Right Column: Custom Box Summary & 1-Click Order */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#111111] via-[#0A0A0A] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between relative overflow-hidden">
-            
-            {/* Ambient Lighting */}
-            <div className="absolute top-0 right-0 w-44 h-44 bg-rose-500/20 rounded-full blur-2xl pointer-events-none" />
-
+          <div className="lg:col-span-5 bg-[#111111] text-white p-6 sm:p-8 rounded-2xl flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-rose-300 text-[10px] font-black uppercase tracking-wider mb-4">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Custom Intimacy Box Preview</span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-neutral-300 text-[10px] font-semibold uppercase tracking-wider mb-4">
+                <Sparkles className="w-3 h-3 text-[#C81E25]" />
+                <span>Custom Box Summary</span>
               </div>
 
-              <h3 className="text-xl font-black text-white mb-4">Your Custom Bundle</h3>
+              <h3 className="text-lg font-bold text-white mb-4">Your Custom Bundle</h3>
 
               {/* Items included in box */}
               <div className="space-y-3 mb-6 divide-y divide-white/10 text-xs">
@@ -230,12 +225,12 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
 
               {/* Bundle Discount Callout */}
               {includeBullet && (
-                <div className="p-3 rounded-xl bg-[#EB1B23]/20 border border-[#EB1B23]/30 flex items-center justify-between text-xs text-rose-200 mb-6">
+                <div className="p-3 rounded-xl bg-[#C81E25]/15 border border-[#C81E25]/30 flex items-center justify-between text-xs text-neutral-200 mb-6">
                   <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-[#EB1B23]" />
-                    <span className="font-bold">35% Duo Synergy Discount Applied</span>
+                    <Tag className="w-4 h-4 text-[#C81E25]" />
+                    <span className="font-medium">35% Duo Discount Applied</span>
                   </div>
-                  <span className="font-black">-₹{bundleDiscount}</span>
+                  <span className="font-bold">-₹{bundleDiscount}</span>
                 </div>
               )}
 
@@ -262,9 +257,10 @@ export default function CustomBundleBuilder({ onSuccess }: CustomBundleBuilderPr
               <button
                 type="button"
                 onClick={handleAddBundleToCart}
-                className="w-full py-4 rounded-full btn-gradient text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-xl transition-all"
+                className="w-full py-3.5 rounded-full bg-[#C81E25] hover:bg-[#A6161C] text-white text-xs font-semibold tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <span>Add Custom Box To Bag (Save 35%) &rarr;</span>
+                <span>Add Custom Box to Bag (Save 35%)</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
               <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400 mt-2 font-medium">

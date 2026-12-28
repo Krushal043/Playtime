@@ -36,6 +36,7 @@ import {
 import CloudinaryMediaUpload from '@/components/admin/CloudinaryMediaUpload';
 import CloudinaryMultiImageUpload from '@/components/admin/CloudinaryMultiImageUpload';
 import CloudinaryMediaManager from '@/components/admin/CloudinaryMediaManager';
+import { DEFAULT_NAV_MENUS } from '@/types/cms';
 
 interface ProductItem {
   id: string;
@@ -144,6 +145,7 @@ export default function AdminClient() {
       headingGradient: 'Zero Numbness.',
       subtitle: 'Formulated with pure botanical clove, jaiphal and pure Himalayan Shilajit.',
     },
+    nav_menus: DEFAULT_NAV_MENUS,
     marquee_items: [],
     faqs: [],
     testimonials: [],
@@ -158,7 +160,7 @@ export default function AdminClient() {
       discreetNotice: 'All orders are packed in unmarked plain cartons with no product descriptions or brand identifiers.',
     },
   });
-  const [cmsSubTab, setCmsSubTab] = useState<'marquee' | 'reviews' | 'faqs' | 'timeline' | 'standards' | 'footer' | 'banner'>('marquee');
+  const [cmsSubTab, setCmsSubTab] = useState<'menus' | 'marquee' | 'reviews' | 'faqs' | 'timeline' | 'standards' | 'footer' | 'banner'>('menus');
 
   // Filter states
   const [orderStatusFilter, setOrderStatusFilter] = useState('all');
@@ -175,8 +177,8 @@ export default function AdminClient() {
     basePrice: 499,
     originalPrice: 699,
     badge: 'New Release',
-    image: 'https://images.unsplash.com/photo-1608248597358-1e4e69d7634f?w=800&auto=format&fit=crop&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-holding-a-glass-of-water-and-taking-a-pill-42588-large.mp4',
+    image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451357/raftaar/images/aye5knuj7kz8jbs7lprc.jpg',
+    videoUrl: 'https://res.cloudinary.com/xufcfdvu/video/upload/v1798451358/raftaar/videos/ad3v3eelx7kyx7jrxtqo.mp4',
     galleryImagesText: '',
     description: 'Ayurvedic intimacy formula crafted for natural endurance and pure satisfaction.',
     inStock: true,
@@ -187,9 +189,9 @@ export default function AdminClient() {
   const [newVideoData, setNewVideoData] = useState<Partial<VideoItem>>({
     creatorName: '',
     creatorHandle: '@',
-    avatar: 'https://images.unsplash.com/photo-1594824813627-8a6e4d5885c5?w=200&auto=format&fit=crop&q=80',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-holding-a-glass-of-water-and-taking-a-pill-42588-large.mp4',
-    poster: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&auto=format&fit=crop&q=80',
+    avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451372/raftaar/images/cilmslqz52bfzkbqfubb.jpg',
+    videoUrl: 'https://res.cloudinary.com/xufcfdvu/video/upload/v1798451358/raftaar/videos/ad3v3eelx7kyx7jrxtqo.mp4',
+    poster: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451392/raftaar/images/mk4xycju7mvfyewge0ic.jpg',
     rating: 5,
     views: '150K',
     likes: '12.4K',
@@ -198,7 +200,7 @@ export default function AdminClient() {
     productId: 'pt-extend-spray',
     productPrice: 799,
     productOriginalPrice: 1299,
-    productImage: 'https://images.unsplash.com/photo-1608248597358-1e4e69d7634f?w=600&auto=format&fit=crop&q=80',
+    productImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451379/raftaar/images/lhsilu3itl77yo2g8i73.jpg',
     isPublished: true,
     sortOrder: 0,
   });
@@ -1375,6 +1377,7 @@ export default function AdminClient() {
               {/* CMS Sub-Navigation Pills */}
               <div className="flex flex-wrap gap-2">
                 {[
+                  { id: 'menus', label: '🧭 Navigation Menus' },
                   { id: 'marquee', label: '📌 Top Marquee Bar' },
                   { id: 'reviews', label: '🌟 Customer Reviews' },
                   { id: 'faqs', label: '❓ FAQ Manager' },
@@ -1420,6 +1423,150 @@ export default function AdminClient() {
                 <span>Synchronize Demo Data to Store</span>
               </button>
             </div>
+
+            {/* 0. NAVIGATION MENUS CMS */}
+            {cmsSubTab === 'menus' && (
+              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div>
+                    <h4 className="text-base font-black text-[#050505]">Navbar Navigation Menus</h4>
+                    <p className="text-xs text-slate-500">
+                      Add, rename, reorder, hide, or point menu links to page sections (#id) or routes (/blog)
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const current = Array.isArray(cmsSettings.nav_menus) && cmsSettings.nav_menus.length > 0
+                          ? [...cmsSettings.nav_menus]
+                          : [...DEFAULT_NAV_MENUS];
+                        current.push({
+                          id: `nav-${Date.now()}`,
+                          label: 'New Link',
+                          target: '#flagship-section',
+                          isVisible: true,
+                        });
+                        setCmsSettings({ ...cmsSettings, nav_menus: current });
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add Menu</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const listToSave = Array.isArray(cmsSettings.nav_menus) && cmsSettings.nav_menus.length > 0
+                          ? cmsSettings.nav_menus
+                          : DEFAULT_NAV_MENUS;
+                        handleSaveCms('nav_menus', listToSave);
+                      }}
+                      className="px-4 py-1.5 rounded-xl bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors"
+                    >
+                      <Save className="w-3.5 h-3.5" />
+                      <span>Save Menus</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {(Array.isArray(cmsSettings.nav_menus) && cmsSettings.nav_menus.length > 0
+                    ? cmsSettings.nav_menus
+                    : DEFAULT_NAV_MENUS
+                  ).map((menu: any, idx: number, arr: any[]) => (
+                    <div key={menu.id || idx} className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                      <div className="flex-1 w-full">
+                        <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Menu Label</label>
+                        <input
+                          type="text"
+                          value={menu.label || ''}
+                          onChange={(e) => {
+                            const updated = [...arr];
+                            updated[idx] = { ...updated[idx], label: e.target.value };
+                            setCmsSettings({ ...cmsSettings, nav_menus: updated });
+                          }}
+                          className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white"
+                          placeholder="e.g. Catalog"
+                        />
+                      </div>
+
+                      <div className="flex-1 w-full">
+                        <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Target (#section or /route)</label>
+                        <input
+                          type="text"
+                          value={menu.target || ''}
+                          onChange={(e) => {
+                            const updated = [...arr];
+                            updated[idx] = { ...updated[idx], target: e.target.value };
+                            setCmsSettings({ ...cmsSettings, nav_menus: updated });
+                          }}
+                          className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono bg-white"
+                          placeholder="e.g. #flagship-section or /blog"
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-3 sm:pt-4">
+                        <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer px-2">
+                          <input
+                            type="checkbox"
+                            checked={menu.isVisible !== false}
+                            onChange={(e) => {
+                              const updated = [...arr];
+                              updated[idx] = { ...updated[idx], isVisible: e.target.checked };
+                              setCmsSettings({ ...cmsSettings, nav_menus: updated });
+                            }}
+                            className="rounded text-[#C81E25] w-4 h-4"
+                          />
+                          <span>Visible</span>
+                        </label>
+
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => {
+                            if (idx === 0) return;
+                            const updated = [...arr];
+                            [updated[idx - 1], updated[idx]] = [updated[idx], updated[idx - 1]];
+                            setCmsSettings({ ...cmsSettings, nav_menus: updated });
+                          }}
+                          className="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold disabled:opacity-30 cursor-pointer"
+                          title="Move Up"
+                        >
+                          &uarr;
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === arr.length - 1}
+                          onClick={() => {
+                            if (idx === arr.length - 1) return;
+                            const updated = [...arr];
+                            [updated[idx + 1], updated[idx]] = [updated[idx], updated[idx + 1]];
+                            setCmsSettings({ ...cmsSettings, nav_menus: updated });
+                          }}
+                          className="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold disabled:opacity-30 cursor-pointer"
+                          title="Move Down"
+                        >
+                          &darr;
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const updated = arr.filter((_: any, i: number) => i !== idx);
+                            setCmsSettings({ ...cmsSettings, nav_menus: updated });
+                          }}
+                          className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 cursor-pointer"
+                          title="Delete Menu"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* 1. TOP MARQUEE CMS */}
             {cmsSubTab === 'marquee' && (
@@ -1565,7 +1712,7 @@ export default function AdminClient() {
                           rating: 5,
                           date: 'Verified Buyer • Just now',
                           comment: 'Authentic Ayurvedic product with complete delivery privacy. Box arrived in plain packaging with no marks.',
-                          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+                          avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451365/raftaar/images/ibyz3fyxtw0k3g3ctfez.jpg',
                         });
                         setCmsSettings({ ...cmsSettings, testimonials: current });
                       }}
@@ -2378,6 +2525,27 @@ export default function AdminClient() {
                 </select>
               </div>
 
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean((editingProduct as any).isBestseller)}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, isBestseller: e.target.checked } as any)}
+                    className="rounded border-slate-300"
+                  />
+                  <span>Bestseller Badge</span>
+                </label>
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean((editingProduct as any).isNewArrival)}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, isNewArrival: e.target.checked } as any)}
+                    className="rounded border-slate-300"
+                  />
+                  <span>New Arrival Badge</span>
+                </label>
+              </div>
+
               <CloudinaryMediaUpload
                 label="Main Cover Image"
                 value={editingProduct.image}
@@ -2509,6 +2677,27 @@ export default function AdminClient() {
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold"
                   />
                 </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean((newProductData as any).isBestseller)}
+                    onChange={(e) => setNewProductData({ ...newProductData, isBestseller: e.target.checked })}
+                    className="rounded border-slate-300"
+                  />
+                  <span>Bestseller Badge</span>
+                </label>
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean((newProductData as any).isNewArrival)}
+                    onChange={(e) => setNewProductData({ ...newProductData, isNewArrival: e.target.checked })}
+                    className="rounded border-slate-300"
+                  />
+                  <span>New Arrival Badge</span>
+                </label>
               </div>
 
               <CloudinaryMediaUpload

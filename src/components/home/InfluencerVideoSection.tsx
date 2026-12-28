@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { INFLUENCER_VIDEOS, InfluencerVideo } from '@/data/influencerVideos';
 import { Product, ProductPack } from '@/types';
 import { LAUNCH_PRODUCTS } from '@/data/products';
+import { VideoReelsSkeleton } from '@/components/Skeleton';
 import {
   Play,
   Pause,
@@ -29,6 +30,7 @@ interface InfluencerVideoSectionProps {
 
 export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoSectionProps) {
   const [videos, setVideos] = useState<InfluencerVideo[]>(INFLUENCER_VIDEOS);
+  const [loadingVideos, setLoadingVideos] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
@@ -46,7 +48,8 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
           setVideos(data.videos);
         }
       })
-      .catch((err) => console.error('Error fetching videos from API:', err));
+      .catch((err) => console.error('Error fetching videos from API:', err))
+      .finally(() => setLoadingVideos(false));
   }, []);
 
   // References to video elements
@@ -130,27 +133,25 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
   // Build doubled array for seamless infinite carousel wrap
   const displayVideos = videos.length > 0 ? [...videos, ...videos] : [];
 
+  if (loadingVideos) {
+    return <VideoReelsSkeleton />;
+  }
+
   return (
     <section className="py-12 sm:py-16 px-4 sm:px-8 max-w-7xl mx-auto w-full relative">
       
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7">
         <div>
-          {/* Top pill badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-slate-200/80 shadow-xs mb-3">
-            <Flame className="w-3.5 h-3.5 text-[#EB1B23] fill-current animate-pulse" />
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#0A0A0A]">
-              Real Creators &bull; Verified Reviews
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EB1B23]" />
-            <span className="text-[10px] font-bold text-slate-500">Trending On Instagram</span>
-          </div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C81E25] mb-1.5">
+            Real Creators &bull; Verified Reviews
+          </p>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A0A0A] tracking-tight">
-            Loved by Doctors, Creators &amp; Couples
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight">
+            Loved by doctors, creators &amp; couples
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
-            Watch candid unboxings, medical breakdowns, and honest reviews from certified educators and real users.
+          <p className="text-xs sm:text-sm text-[#5C5954] mt-1 max-w-xl">
+            Candid unboxings, medical breakdowns, and honest reviews from certified educators and real users.
           </p>
         </div>
 

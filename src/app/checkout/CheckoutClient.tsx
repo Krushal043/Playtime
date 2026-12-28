@@ -7,9 +7,8 @@ import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { Address, Order, OrderItem } from '@/types';
-import PromoBanner from '@/components/PromoBanner';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import AeroNavbar from '@/components/AeroNavbar';
+import AeroFooter from '@/components/AeroFooter';
 import {
   ShieldCheck,
   EyeOff,
@@ -250,80 +249,80 @@ export default function CheckoutClient() {
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
-        <Navbar />
+      <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+        <AeroNavbar />
         <div className="flex-1 max-w-md mx-auto px-4 py-20 text-center space-y-6">
-          <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-5">
-            <div className="w-16 h-16 rounded-2xl bg-[#EB1B23]/10 text-[#EB1B23] flex items-center justify-center mx-auto border border-[#EB1B23]/30 shadow-md">
-              <ShieldCheck className="w-8 h-8" />
+          <div className="rounded-2xl p-8 sm:p-10 bg-white border border-[#E6E2DA] shadow-sm space-y-5">
+            <div className="w-14 h-14 rounded-2xl bg-[#F1EFEA] text-[#C81E25] flex items-center justify-center mx-auto">
+              <ShieldCheck className="w-7 h-7" />
             </div>
-            <h2 className="text-2xl font-black text-[#0A0A0A]">Your Bag is Empty</h2>
-            <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Please add an intimate wellness formulation or couples bundle to your bag to proceed with 100% discreet delivery.
+            <h2 className="text-2xl font-bold text-[#111111]">Your Bag is Empty</h2>
+            <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+              Add an Ayurvedic formulation or couples kit to your bag to proceed with 100% discreet delivery.
             </p>
             <Link
               href="/"
-              className="inline-block px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] transition-all"
+              className="inline-block px-7 py-3.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold tracking-wide transition-colors"
             >
               Explore Formulations &rarr;
             </Link>
           </div>
         </div>
-        <Footer />
+        <AeroFooter />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
-      <Navbar />
+    <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+      <AeroNavbar />
 
-      {/* Checkout Progress Stepper in Frosted Pearl */}
-      <div className="bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
+      {/* Checkout Progress Stepper */}
+      <div className="bg-white border-b border-[#E6E2DA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4">
-          <div className="flex items-center justify-center gap-2 sm:gap-6 text-xs font-black">
+          <div className="flex items-center justify-center gap-2 sm:gap-6 text-xs font-semibold">
             
             <button
               onClick={() => setActiveStep(1)}
               className={`flex items-center gap-2 cursor-pointer ${
-                activeStep === 1 ? 'text-[#0A0A0A] font-black' : 'text-slate-500'
+                activeStep === 1 ? 'text-[#111111] font-bold' : 'text-[#5C5954]'
               }`}
             >
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
-                activeStep >= 1 ? 'bg-[#0A0A0A] text-white shadow-xs' : 'bg-slate-200 text-slate-500'
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                activeStep >= 1 ? 'bg-[#111111] text-white' : 'bg-[#F1EFEA] text-[#5C5954]'
               }`}>
                 1
               </span>
-              <span>1. Delivery Address</span>
+              <span>Delivery Address</span>
             </button>
 
-            <ChevronRight className="w-4 h-4 text-slate-300" />
+            <ChevronRight className="w-4 h-4 text-[#D5CFC4]" />
 
             <button
               onClick={() => (activeStep > 2 ? setActiveStep(2) : null)}
               className={`flex items-center gap-2 ${
-                activeStep === 2 ? 'text-[#0A0A0A] font-black' : activeStep > 2 ? 'text-slate-600 cursor-pointer' : 'text-slate-400'
+                activeStep === 2 ? 'text-[#111111] font-bold' : activeStep > 2 ? 'text-[#5C5954] cursor-pointer' : 'text-[#8E8980]'
               }`}
             >
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
-                activeStep >= 2 ? 'bg-[#EB1B23] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                activeStep >= 2 ? 'bg-[#C81E25] text-white' : 'bg-[#F1EFEA] text-[#8E8980]'
               }`}>
                 2
               </span>
-              <span>2. Discreet Preferences</span>
+              <span>Discreet Preferences</span>
             </button>
 
-            <ChevronRight className="w-4 h-4 text-slate-300" />
+            <ChevronRight className="w-4 h-4 text-[#D5CFC4]" />
 
             <div className={`flex items-center gap-2 ${
-              activeStep === 3 ? 'text-[#EB1B23] font-black' : 'text-slate-400'
+              activeStep === 3 ? 'text-[#C81E25] font-bold' : 'text-[#8E8980]'
             }`}>
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
-                activeStep === 3 ? 'bg-[#EB1B23] text-white shadow-xs' : 'bg-slate-200 text-slate-400'
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                activeStep === 3 ? 'bg-[#C81E25] text-white' : 'bg-[#F1EFEA] text-[#8E8980]'
               }`}>
                 3
               </span>
-              <span>3. Payment &amp; Confirmation</span>
+              <span>Payment &amp; Confirm</span>
             </div>
 
           </div>
@@ -1042,9 +1041,9 @@ export default function CheckoutClient() {
 
             {/* Trust Assurance Card */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-[11px] text-slate-600">
-              <div className="flex items-center gap-2 font-black text-[#0A0A0A]">
-                <ShieldCheck className="w-4 h-4 text-[#EB1B23]" />
-                <span>The Playtime Discretion Guarantee</span>
+              <div className="flex items-center gap-2 font-bold text-[#111111]">
+                <ShieldCheck className="w-4 h-4 text-[#C81E25]" />
+                <span>The Raftaar Discretion Guarantee</span>
               </div>
               <ul className="space-y-1 text-slate-600 list-disc list-inside text-[10px] font-medium">
                 <li>Zero logos, photos or product descriptions on package.</li>
@@ -1057,7 +1056,7 @@ export default function CheckoutClient() {
         </div>
       </main>
 
-      <Footer />
+      <AeroFooter />
     </div>
   );
 }

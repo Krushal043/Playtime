@@ -22,7 +22,11 @@ export interface Product {
   image: string;
   images?: { url: string; label?: string; caption?: string }[];
   videoUrl?: string;
+  coverVideo?: boolean;
   isFeatured?: boolean;
+  isBestseller?: boolean;
+  isNewArrival?: boolean;
+  viewCount?: number;
   sortOrder?: number;
   description: string;
   features: string[];

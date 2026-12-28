@@ -10,6 +10,7 @@ import AeroSearchCategoryBar from '@/components/AeroSearchCategoryBar';
 import AeroBestsellersRow from '@/components/AeroBestsellersRow';
 import AeroBentoCategories from '@/components/AeroBentoCategories';
 import AeroTechnologyGrid from '@/components/AeroTechnologyGrid';
+import CustomerReviews from '@/components/CustomerReviews';
 import AeroTrustStrip from '@/components/AeroTrustStrip';
 import AeroFooter from '@/components/AeroFooter';
 import CustomBundleBuilder from '@/components/CustomBundleBuilder';
@@ -19,6 +20,7 @@ import AgeVerificationModal from '@/components/AgeVerificationModal';
 import IntimacyQuizModal from '@/components/IntimacyQuizModal';
 import DoctorConsultationDrawer from '@/components/DoctorConsultationDrawer';
 import ProductQuickView from '@/components/ProductQuickView';
+import ProductRecommendationCarousel from '@/components/ProductRecommendationCarousel';
 
 export default function Home() {
   const { addToCart, setIsCartOpen } = useCart();
@@ -151,6 +153,13 @@ export default function Home() {
 
       {/* SECTION 6: 6-Column Ayurvedic Science & Clinical Standards Grid */}
       <AeroTechnologyGrid />
+
+      {/* SECTION 7: Verified Customer Testimonials */}
+      <CustomerReviews />
+
+      {/* Most Viewed & Recently Viewed Carousels */}
+      <ProductRecommendationCarousel mode="most-viewed" products={products} />
+      <ProductRecommendationCarousel mode="recently-viewed" products={products} />
 
       {/* SECTION 8: 4 Horizontal Trust Badges Strip */}
       <AeroTrustStrip />

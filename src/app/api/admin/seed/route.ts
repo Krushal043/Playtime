@@ -7,6 +7,7 @@ import Setting from '@/models/Setting';
 import VideoReel from '@/models/VideoReel';
 import { ALL_PRODUCTS } from '@/data/products';
 import { INFLUENCER_VIDEOS } from '@/data/influencerVideos';
+import { DEFAULT_NAV_MENUS, DEFAULT_FOOTER_CONFIG } from '@/types/cms';
 import { verifyAdminRequest } from '@/lib/auth';
 
 export async function POST(request: Request) {
@@ -34,6 +35,8 @@ export async function POST(request: Request) {
           badge: prod.badge,
           badgeType: prod.badgeType,
           image: prod.image,
+          videoUrl: prod.videoUrl,
+          coverVideo: prod.coverVideo ?? false,
           description: prod.description,
           features: prod.features,
           specs: prod.specs,
@@ -110,6 +113,10 @@ export async function POST(request: Request) {
     // 3. Seed Default Storefront Settings
     const defaultSettings = [
       {
+        key: 'nav_menus',
+        value: DEFAULT_NAV_MENUS,
+      },
+      {
         key: 'promo_banner',
         value: {
           tickerText: '100% Plain Box: Discreet Box • Zero outer logos',
@@ -122,12 +129,12 @@ export async function POST(request: Request) {
       {
         key: 'hero_section',
         value: {
-          tagText: 'Ayurvedic Science • Modern Intimacy',
-          heading1: 'Peak Intimate Endurance.',
-          headingGreen: '100% Herbal.',
-          headingGradient: 'Zero Numbness.',
+          tagText: 'Ayurvedic Intimate Wellness',
+          heading1: 'Botanical science for',
+          headingGreen: 'endurance',
+          headingGradient: 'intimacy & calm confidence.',
           subtitle:
-            'Formulated with pure botanical clove, jaiphal and pure Himalayan Shilajit. Clinically tested to prolong endurance without dulling sensations or transferring to your partner.',
+            'Transfer-free Ayurvedic formulations and lab-tested Himalayan Shilajit—crafted for real performance without synthetic numbness. Delivered in 100% plain, unmarked packaging.',
         },
       },
       {
@@ -148,7 +155,7 @@ export async function POST(request: Request) {
           {
             id: 'faq-1',
             q: 'Will anyone at my house or office know what is inside the package?',
-            a: 'Absolutely not. All Playtime orders are shipped in 100% plain, unmarked brown cardboard boxes with tamper-proof security tape. Zero mention of Playtime or adult wellness on the exterior label.',
+            a: 'Absolutely not. All Raftaar orders are shipped in 100% plain, unmarked brown cardboard boxes with tamper-proof security tape. Zero mention of Raftaar or adult wellness on the exterior label.',
           },
           {
             id: 'faq-2',
@@ -158,7 +165,7 @@ export async function POST(request: Request) {
           {
             id: 'faq-3',
             q: 'Will Extend Herbal Delay Spray cause numbness to my partner?',
-            a: 'No. Playtime Extend absorbs completely in 10 minutes into sub-dermal nerve endings without chemical numbness or partner transfer.',
+            a: 'No. Raftaar Extend absorbs completely in 10 minutes into sub-dermal nerve endings without chemical numbness or partner transfer.',
           },
           {
             id: 'faq-4',
@@ -178,7 +185,7 @@ export async function POST(request: Request) {
             rating: 5,
             date: 'Verified Buyer • 2 days ago',
             comment: 'Buying the Duo Kit was the best decision. The box arrived in a completely plain brown carton without any logos or labels. Both the Extend herbal spray and the Shilajit Gold resin are genuine top-tier Ayurvedic quality!',
-            avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+            avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451365/raftaar/images/ibyz3fyxtw0k3g3ctfez.jpg',
           },
           {
             id: 'rev-2',
@@ -188,7 +195,7 @@ export async function POST(request: Request) {
             rating: 5,
             date: 'Verified Buyer • 5 days ago',
             comment: 'The Extend spray gave me an extra 18-20 minutes with zero numbness or burning feeling! Absorbs quickly and doesn’t transfer. Bank SMS showed PT Logistics.',
-            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+            avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451366/raftaar/images/hsuuw8vhpabs55xnenja.jpg',
           },
         ],
       },
@@ -250,15 +257,7 @@ export async function POST(request: Request) {
       },
       {
         key: 'footer_config',
-        value: {
-          email: 'care@playtime.in',
-          phone: '+91 800-PLAYTIME',
-          workingHours: 'Daily 9:00 AM - 9:00 PM',
-          companyName: 'Playtime Botanical Labs',
-          companyAddress: 'Mumbai, MH, India',
-          discreetNotice: 'All orders are packed in unmarked plain cartons with no product descriptions or brand identifiers.',
-          whatsappNumber: '+919876543210',
-        },
+        value: DEFAULT_FOOTER_CONFIG,
       },
     ];
 
@@ -289,7 +288,7 @@ export async function POST(request: Request) {
               packSize: 1,
               quantity: 1,
               price: 499,
-              image: 'https://images.unsplash.com/photo-1608248597358-1e4e69d7634f?w=800&auto=format&fit=crop&q=80',
+              image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451357/raftaar/images/aye5knuj7kz8jbs7lprc.jpg',
             },
           ],
           pricing: {
@@ -327,7 +326,7 @@ export async function POST(request: Request) {
               packSize: 1,
               quantity: 1,
               price: 1399,
-              image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&auto=format&fit=crop&q=80',
+              image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451360/raftaar/images/s4xagn2aeupk3gidv0rd.jpg',
             },
           ],
           pricing: {
@@ -348,7 +347,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'MongoDB database initialized with Playtime products, coupons, settings, and sample orders!',
+      message: 'MongoDB database initialized with Raftaar Group products, coupons, settings, and sample orders!',
     });
   } catch (error: any) {
     console.error('Seeding error:', error);

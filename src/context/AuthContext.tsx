@@ -52,7 +52,7 @@ const SAMPLE_ORDERS: Order[] = [
       {
         productId: 'pt-extend-spray',
         productName: 'Extend Long Last Delay Spray (50g)',
-        productImage: 'https://images.unsplash.com/photo-1608248597358-1e4e69d7634f?w=800&auto=format&fit=crop&q=80',
+        productImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451357/raftaar/images/aye5knuj7kz8jbs7lprc.jpg',
         packLabel: 'Single Canister (50g)',
         packSize: 1,
         price: 499,

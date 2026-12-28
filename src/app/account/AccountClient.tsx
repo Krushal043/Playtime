@@ -74,18 +74,18 @@ export default function AccountClient() {
 
   if (!user) {
     return (
-      <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
+      <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
         <AeroNavbar />
 
         <main className="flex-1 max-w-lg mx-auto px-4 py-16 text-center space-y-6">
-          <div className="glass-card-elevated rounded-3xl p-8 sm:p-10 border border-white/95 shadow-2xl space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/30 text-[#EB1B23] flex items-center justify-center mx-auto shadow-sm">
-              <UserIcon className="w-8 h-8" />
+          <div className="rounded-2xl p-8 sm:p-10 bg-white border border-[#E6E2DA] shadow-sm space-y-6">
+            <div className="w-14 h-14 rounded-2xl bg-[#F1EFEA] text-[#C81E25] flex items-center justify-center mx-auto">
+              <UserIcon className="w-7 h-7" />
             </div>
 
             <div className="space-y-2">
-              <h1 className="text-2xl font-black text-[#0A0A0A]">Sign In to Your Account</h1>
-              <p className="text-xs text-slate-600 leading-relaxed max-w-sm mx-auto font-medium">
+              <h1 className="text-2xl font-bold text-[#111111]">Sign In to Your Account</h1>
+              <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed max-w-sm mx-auto">
                 Access your discreet order tracking, confidential invoices, and manage saved delivery addresses.
               </p>
             </div>
@@ -94,7 +94,7 @@ export default function AccountClient() {
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(true)}
-                className="w-full py-4 rounded-full bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] hover:opacity-95 text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_16px_rgba(235,27,35,0.35)] cursor-pointer transition-all active:scale-95"
+                className="w-full py-3.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold tracking-wide cursor-pointer transition-colors"
               >
                 Sign In with Mobile OTP / Email &rarr;
               </button>
@@ -102,10 +102,10 @@ export default function AccountClient() {
               <button
                 type="button"
                 onClick={demoLogin}
-                className="w-full py-3.5 rounded-full bg-[#0A0A0A] hover:bg-[#181818] text-slate-100 border border-[#EB1B23]/30 text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all active:scale-95"
+                className="w-full py-3 rounded-full bg-[#F1EFEA] hover:bg-[#E6E2DA] text-[#111111] border border-[#D5CFC4] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Zap className="w-4 h-4 fill-current text-[#EB1B23]" />
-                <span>⚡ 1-Click Instant Demo Login (Rahul Sharma)</span>
+                <Zap className="w-4 h-4 text-[#C81E25]" />
+                <span>Instant Demo Login (Rahul Sharma)</span>
               </button>
             </div>
           </div>
@@ -117,26 +117,26 @@ export default function AccountClient() {
   }
 
   return (
-    <div className="min-h-screen silver-shade-bg text-[#0A0A0A] flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
+    <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
       <AeroNavbar />
 
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full space-y-8">
         
         {/* User Profile Header Card */}
-        <div className="glass-card-elevated rounded-3xl p-6 sm:p-8 border border-white/90 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="rounded-2xl p-6 sm:p-8 bg-white border border-[#E6E2DA] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#0A0A0A] to-[#EB1B23] text-white font-black text-2xl flex items-center justify-center shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-[#111111] text-white font-bold text-xl flex items-center justify-center">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black text-[#0A0A0A]">{user.name}</h1>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EB1B23]/15 text-[#EB1B23] border border-[#EB1B23]/30 text-[10px] font-black uppercase tracking-wider">
+                <h1 className="text-xl sm:text-2xl font-bold text-[#111111]">{user.name}</h1>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F1EFEA] text-[#111111] border border-[#E6E2DA] text-[10px] font-semibold uppercase tracking-wider">
                   Member
                 </span>
               </div>
-              <p className="text-xs text-slate-600 mt-0.5">
-                +91 {user.phone} • {user.email}
+              <p className="text-xs text-[#5C5954] mt-0.5">
+                +91 {user.phone} &bull; {user.email}
               </p>
             </div>
           </div>
@@ -455,9 +455,9 @@ export default function AccountClient() {
         {activeTab === 'privacy' && (
           <div className="glass-card-elevated rounded-3xl p-6 sm:p-10 border border-white/90 shadow-2xl space-y-6 text-xs">
             <div>
-              <h2 className="text-xl font-black text-[#0A0A0A] flex items-center gap-2">
-                <EyeOff className="w-5 h-5 text-emerald-600" />
-                The Playtime Discretion Standard
+              <h2 className="text-xl font-bold text-[#111111] flex items-center gap-2">
+                <EyeOff className="w-5 h-5 text-[#1F5E43]" />
+                The Raftaar Discretion Standard
               </h2>
               <p className="text-slate-600 mt-1">
                 How we protect your intimate choices with uncompromising confidentiality.

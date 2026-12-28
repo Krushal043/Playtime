@@ -38,13 +38,13 @@ export default function ProductQuickView({ product, onClose, onAddToCart }: Prod
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-3xl my-8 rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs overflow-y-auto">
+      <div className="relative w-full max-w-3xl my-8 rounded-2xl bg-white border border-[#E6E2DA] shadow-2xl overflow-hidden">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[#F1EFEA] text-[#5C5954] hover:text-[#111111] hover:bg-[#E6E2DA] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -52,15 +52,15 @@ export default function ProductQuickView({ product, onClose, onAddToCart }: Prod
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 sm:p-8">
           
           {/* Left: Product Image */}
-          <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+          <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-[#F1EFEA] border border-[#E6E2DA]">
             <Image
               src={product.image}
               alt={product.name}
               fill
               className="object-cover"
             />
-            <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 p-2.5 rounded-xl bg-white/95 border border-slate-200 backdrop-blur-md text-[11px] font-bold text-slate-700 shadow-sm">
-              <EyeOff className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 p-2.5 rounded-xl bg-white/95 border border-[#E6E2DA] text-[11px] font-semibold text-[#111111]">
+              <EyeOff className="w-4 h-4 text-[#1F5E43] shrink-0" />
               <span>Ships in 100% unmarked discreet parcel</span>
             </div>
           </div>
@@ -73,19 +73,19 @@ export default function ProductQuickView({ product, onClose, onAddToCart }: Prod
                 <div className="flex items-center text-amber-500">
                   <Star className="w-4 h-4 fill-amber-500" />
                 </div>
-                <span className="text-xs font-black text-slate-800">{product.rating}</span>
-                <span className="text-xs text-slate-400 font-medium">({product.reviewsCount} verified reviews)</span>
+                <span className="text-xs font-bold text-[#111111]">{product.rating}</span>
+                <span className="text-xs text-[#8E8980]">({product.reviewsCount} verified reviews)</span>
               </div>
 
               {/* Title & Tagline */}
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-1.5">{product.name}</h2>
-              <p className="text-xs font-bold brand-gradient-text mb-4">{product.tagline}</p>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111111] mb-1.5">{product.name}</h2>
+              <p className="text-xs font-semibold text-[#C81E25] mb-4">{product.tagline}</p>
 
-              {/* BOLD CARE PACK SELECTOR */}
-              <div className="mb-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              {/* Pack Selector */}
+              <div className="mb-4 p-3.5 rounded-xl bg-[#F8F7F4] border border-[#E6E2DA]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-black text-slate-700 uppercase">Select Pack Size:</span>
-                  <span className="text-xs font-black brand-gradient-text">{currentPack.label}</span>
+                  <span className="text-[11px] font-semibold text-[#5C5954] uppercase tracking-wider">Select Pack</span>
+                  <span className="text-xs font-semibold text-[#111111]">{currentPack.label}</span>
                 </div>
                 <div className={`grid gap-2 ${safePacks.length === 2 ? 'grid-cols-2' : safePacks.length === 1 ? 'grid-cols-1' : 'grid-cols-3'}`}>
                   {safePacks.map((pack, idx) => (
@@ -93,14 +93,14 @@ export default function ProductQuickView({ product, onClose, onAddToCart }: Prod
                       key={idx}
                       type="button"
                       onClick={() => setSelectedPackIndex(idx)}
-                      className={`py-2 px-2 rounded-xl text-xs font-black transition-all border cursor-pointer flex flex-col items-center ${
+                      className={`py-2 px-2 rounded-lg text-xs font-semibold transition-colors border cursor-pointer flex flex-col items-center ${
                         selectedPackIndex === idx
-                          ? 'brand-gradient text-white border-transparent shadow-md shadow-[#EB1B23]/20'
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
+                          ? 'bg-[#111111] text-white border-[#111111]'
+                          : 'bg-white border-[#E6E2DA] text-[#5C5954] hover:border-[#111111] hover:text-[#111111]'
                       }`}
                     >
                       <span>Pack {pack.packSize}</span>
-                      <span className={`text-[10px] ${selectedPackIndex === idx ? 'text-amber-200 font-bold' : 'text-slate-400 font-medium'}`}>
+                      <span className={`text-[10px] ${selectedPackIndex === idx ? 'text-neutral-300' : 'text-[#8E8980]'}`}>
                         {pack.discount}
                       </span>
                     </button>

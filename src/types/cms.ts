@@ -1,3 +1,10 @@
+export interface NavMenuConfig {
+  id: string;
+  label: string;
+  target: string; // e.g. '#flagship-section' or '/blog'
+  isVisible?: boolean;
+}
+
 export interface MarqueeItemConfig {
   id?: string;
   iconName?: 'Leaf' | 'EyeOff' | 'Lock' | 'Zap' | 'ShieldCheck' | 'Star' | 'Tag';
@@ -70,6 +77,7 @@ export interface StoreSettingsMap {
     countdownHours?: number;
     countdownMinutes?: number;
   };
+  nav_menus?: NavMenuConfig[];
   marquee_items?: MarqueeItemConfig[];
   hero_section?: {
     tagText?: string;
@@ -85,6 +93,14 @@ export interface StoreSettingsMap {
   bento_categories?: BentoItemConfig[];
   footer_config?: FooterConfig;
 }
+
+export const DEFAULT_NAV_MENUS: NavMenuConfig[] = [
+  { id: 'nav-1', label: 'Catalog', target: '/catalog', isVisible: true },
+  { id: 'nav-2', label: 'Formulations', target: '/formulations', isVisible: true },
+  { id: 'nav-3', label: 'Science', target: '/science', isVisible: true },
+  { id: 'nav-4', label: 'Journal', target: '/blog', isVisible: true },
+  { id: 'nav-5', label: 'Discretion', target: '/discretion', isVisible: true },
+];
 
 export const DEFAULT_MARQUEE_ITEMS: MarqueeItemConfig[] = [
   {
@@ -130,7 +146,7 @@ export const DEFAULT_FAQS: FaqItemConfig[] = [
   {
     id: 'faq-1',
     q: 'Will anyone at my house or office know what is inside the package?',
-    a: 'Absolutely not. All Playtime orders are shipped in 100% plain, unmarked brown cardboard boxes or thick opaque courier bags with tamper-proof security tape. There is zero mention of the word "Playtime", "adult", or any intimate product names anywhere on the exterior.',
+    a: 'Absolutely not. All Raftaar orders are shipped in 100% plain, unmarked brown cardboard boxes or thick opaque courier bags with tamper-proof security tape. There is zero mention of the word "Raftaar", "adult", or any intimate product names anywhere on the exterior.',
   },
   {
     id: 'faq-2',
@@ -140,7 +156,7 @@ export const DEFAULT_FAQS: FaqItemConfig[] = [
   {
     id: 'faq-3',
     q: 'Will the Extend Herbal Delay Spray cause numbness or irritation to either partner?',
-    a: 'No. Unlike synthetic chemical sprays containing high-dose lidocaine, Playtime Extend is formulated with micro-encapsulated Ayurvedic clove extract (Lavang) and Pudina Satva. It absorbs fully in 10 minutes into sub-dermal nerve endings without deadening touch sensation or transferring to your partner during intimacy.',
+    a: 'No. Unlike synthetic chemical sprays containing high-dose lidocaine, Raftaar Extend is formulated with micro-encapsulated Ayurvedic clove extract (Lavang) and Pudina Satva. It absorbs fully in 10 minutes into sub-dermal nerve endings without deadening touch sensation or transferring to your partner during intimacy.',
   },
   {
     id: 'faq-4',
@@ -168,7 +184,7 @@ export const DEFAULT_TESTIMONIALS: ReviewItemConfig[] = [
     rating: 5,
     date: 'Verified Buyer • 2 days ago',
     comment: 'Buying the Duo Kit was the best decision. The box arrived in a completely plain brown carton without any logos or labels. Both the Extend herbal spray and the Shilajit Gold resin are genuine top-tier Ayurvedic quality!',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451365/raftaar/images/ibyz3fyxtw0k3g3ctfez.jpg',
     isVerified: true,
   },
   {
@@ -179,7 +195,7 @@ export const DEFAULT_TESTIMONIALS: ReviewItemConfig[] = [
     rating: 5,
     date: 'Verified Buyer • 5 days ago',
     comment: 'The Extend spray gave me an extra 18-20 minutes with zero numbness or burning feeling! Absorbs quickly and doesn’t transfer. Bank SMS showed PT Logistics.',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451366/raftaar/images/hsuuw8vhpabs55xnenja.jpg',
     isVerified: true,
   },
   {
@@ -190,7 +206,7 @@ export const DEFAULT_TESTIMONIALS: ReviewItemConfig[] = [
     rating: 5,
     date: 'Verified Buyer • 1 week ago',
     comment: 'The pure resin with 24K gold dust dissolved smoothly in warm milk. Within 10 days my energy, stamina, and physical vitality feel completely rejuvenated. Worth every single rupee.',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80',
+    avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451366/raftaar/images/bytaxp9aergeusaf1kyw.jpg',
     isVerified: true,
   },
 ];
@@ -278,10 +294,10 @@ export const DEFAULT_STANDARDS_GRID: StandardCardConfig[] = [
 ];
 
 export const DEFAULT_FOOTER_CONFIG: FooterConfig = {
-  email: 'support@playtimeintimates.in',
+  email: 'support@raftaar.in',
   phone: '+91 98765 43210',
   workingHours: 'Mon – Sat: 9:00 AM – 8:00 PM IST',
-  companyName: 'PT Logistics & Wellness Enterprises Pvt. Ltd.',
+  companyName: 'Raftaar Group Wellness Enterprises Pvt. Ltd.',
   companyAddress: 'Bandra-Kurla Complex (BKC), Mumbai, Maharashtra 400051',
   discreetNotice: 'All orders are packed in unmarked plain cartons with no product descriptions or brand identifiers on the external courier label.',
   whatsappNumber: '+919876543210',

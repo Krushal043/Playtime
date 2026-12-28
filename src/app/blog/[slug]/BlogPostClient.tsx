@@ -30,6 +30,7 @@ import AgeVerificationModal from '@/components/AgeVerificationModal';
 import DoctorConsultationDrawer from '@/components/DoctorConsultationDrawer';
 import CartDrawer from '@/components/CartDrawer';
 import WhatsAppChatButton from '@/components/WhatsAppChatButton';
+import MobileAutoCarousel from '@/components/MobileAutoCarousel';
 
 interface BlogPostClientProps {
   post: BlogPost;
@@ -65,7 +66,7 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#0A0A0A] flex flex-col font-sans selection:bg-[#EB1B23] selection:text-white">
+    <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col font-sans selection:bg-[#C81E25] selection:text-white">
       
       {/* 18+ Discretion Gate */}
       <AgeVerificationModal />
@@ -384,7 +385,16 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <MobileAutoCarousel
+            desktopGridClass="md:grid md:grid-cols-3"
+            breakpoint="md"
+            intervalMs={4000}
+            headerLeft={
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5954]">
+                More Guides
+              </span>
+            }
+          >
             {relatedPosts.map((rel) => (
               <Link
                 key={rel.id}
@@ -420,7 +430,7 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
                 </div>
               </Link>
             ))}
-          </div>
+          </MobileAutoCarousel>
         </div>
 
       </main>

@@ -39,10 +39,10 @@ export default function TopMarqueeBar() {
   const displayList = [...marqueeItems, ...marqueeItems, ...marqueeItems];
 
   return (
-    <div className="w-full bg-[#0A0A0A] border-b border-[#EB1B23]/25 text-slate-200 py-1.5 sm:py-2 overflow-hidden select-none relative z-50 text-[11px] sm:text-xs">
+    <div className="w-full bg-[#111111] border-b border-neutral-800 text-neutral-300 py-1.5 overflow-hidden select-none relative z-50 text-[11px]">
       <div className="flex items-center">
         {/* Infinite Running Marquee Track */}
-        <div className="flex gap-8 sm:gap-12 whitespace-nowrap animate-marquee items-center will-change-transform">
+        <div className="flex gap-10 whitespace-nowrap animate-marquee items-center will-change-transform">
           {displayList.map((item, idx) => {
             const couponCode = item.couponCode || 'PLAY10';
             const isCopied = copiedCode === couponCode;
@@ -50,16 +50,16 @@ export default function TopMarqueeBar() {
             return (
               <div
                 key={idx}
-                className="inline-flex items-center gap-2 font-bold tracking-wide text-slate-200 transition-opacity hover:opacity-100"
+                className="inline-flex items-center gap-2 font-medium tracking-wide text-neutral-300"
               >
                 {renderIcon(item.iconName)}
                 {item.isCoupon ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="text-slate-100">{item.text.replace(/Use Code.*$/, 'Flash Sale: Use Code')}</span>
+                    <span className="text-neutral-200">{item.text.replace(/Use Code.*$/, 'Use Code')}</span>
                     <button
                       type="button"
                       onClick={(e) => copyCode(e, couponCode)}
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EB1B23]/20 hover:bg-[#EB1B23]/30 border border-[#EB1B23]/60 text-white font-mono font-black text-[10px] sm:text-[11px] cursor-pointer transition-all active:scale-95 shadow-xs"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-white font-mono font-semibold text-[10px] cursor-pointer transition-colors"
                       title="Click to copy coupon code"
                     >
                       {isCopied ? (
@@ -70,16 +70,16 @@ export default function TopMarqueeBar() {
                       ) : (
                         <>
                           <span className="text-white tracking-wider">{couponCode}</span>
-                          <Copy className="w-2.5 h-2.5 text-slate-300" />
+                          <Copy className="w-2.5 h-2.5 text-neutral-400" />
                         </>
                       )}
                     </button>
-                    <span className="text-slate-100 font-semibold">for 10% Extra OFF</span>
+                    <span className="text-neutral-300">for 10% off</span>
                   </span>
                 ) : (
-                  <span className="text-slate-200">{item.text}</span>
+                  <span className="text-neutral-300">{item.text}</span>
                 )}
-                <span className="text-[#EB1B23]/60 ml-4 font-black text-[10px]">&bull;</span>
+                <span className="text-neutral-600 ml-4 text-[10px]">&bull;</span>
               </div>
             );
           })}

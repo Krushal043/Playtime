@@ -1,13 +1,44 @@
 'use client';
 
-import React from 'react';
-import { ShieldCheck, EyeOff, Sparkles, Zap, Leaf, Stethoscope } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { ShieldCheck, EyeOff, Sparkles, Zap, Leaf, Stethoscope, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSettings } from '@/context/SettingsContext';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { TechnologyGridSkeleton } from '@/components/Skeleton';
 
 export default function AeroTechnologyGrid() {
-  const { standardsGrid } = useSettings();
-  const sectionRef = useScrollReveal<HTMLElement>();
+  const { standardsGrid, loading } = useSettings();
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (!scrollContainerRef.current) return;
+    const container = scrollContainerRef.current;
+    const step = Math.max(240, Math.round(container.clientWidth * 0.85));
+    const maxScrollLeft = container.scrollWidth - container.clientWidth;
+    if (maxScrollLeft <= 10) return;
+
+    if (direction === 'right') {
+      if (container.scrollLeft >= maxScrollLeft - 10) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (container.scrollLeft <= 10) {
+        container.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      scroll('right');
+    }, 3400);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -21,38 +52,78 @@ export default function AeroTechnologyGrid() {
     }
   };
 
+  if (loading) {
+    return <TechnologyGridSkeleton />;
+  }
+
   return (
-    <section ref={sectionRef} id="tech-grid" className="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full">
+    <section id="tech-grid" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 w-full">
       {/* Section Header */}
-      <div className="mb-6 reveal">
-        <h2 className="text-xl sm:text-2xl font-black text-[#0A0A0A] uppercase tracking-tight">
-          AYURVEDIC SCIENCE &amp; CLINICAL STANDARDS
-        </h2>
-        <p className="text-xs text-slate-500 font-medium mt-0.5">
-          Pure botanical formulations backed by rigorous clinical testing
-        </p>
+      <div className="flex items-end justify-between gap-4 mb-6 sm:mb-7">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C81E25] mb-1.5">
+            Clinical Standards
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight">
+            Ayurvedic science, verified
+          </h2>
+          <p className="text-xs sm:text-sm text-[#5C5954] mt-1">
+            Every batch is NABL lab-tested for purity, potency, and zero heavy metals.
+          </p>
+        </div>
+
+        {/* Mobile Arrow Scroll Controls */}
+        <div className="flex sm:hidden items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => scroll('left')}
+            className="w-8 h-8 rounded-full bg-white border border-[#E6E2DA] text-[#111111] hover:border-[#111111] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+            aria-label="Previous standard"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scroll('right')}
+            className="w-8 h-8 rounded-full bg-[#111111] border border-[#111111] text-white hover:bg-[#C81E25] hover:border-[#C81E25] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+            aria-label="Next standard"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
-      {/* Dynamic Minimalist Technology Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-        {standardsGrid.map((item, idx) => {
+      {/* 1-Column Arrow-Scroll on Mobile -> 3/6-Column Grid on Tablet/Desktop */}
+      <div
+        ref={scrollContainerRef}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+        className="flex sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-x-visible snap-x snap-mandatory scrollbar-none touch-pan-x pb-1 sm:pb-0"
+      >
+        {standardsGrid.map((item) => {
           const Icon = getIcon(item.iconName);
-          const delay = (idx % 6) * 0.08;
-          return (
+          if (loading) {
+    return <TechnologyGridSkeleton />;
+  }
+
+  return (
             <div
               key={item.id || item.title}
-              className="reveal reveal-zoom icon-orbit-hover trust-card-3d rounded-2xl bg-white/85 backdrop-blur-xl border border-white/90 p-4 sm:p-5 flex flex-col items-center text-center justify-between shadow-[0_8px_25px_-5px_rgba(10,10,10,0.05)] hover:bg-white transition-all duration-200 group cursor-default"
-              style={{ transitionDelay: `${delay}s` }}
+              className="w-full sm:w-auto shrink-0 sm:shrink snap-center rounded-2xl bg-white border border-[#E6E2DA] p-4 sm:p-5 flex flex-col items-start text-left justify-between hover:border-[#D5CFC4] transition-colors"
             >
-              <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mb-3 group-hover:scale-115 group-hover:bg-[#0A0A0A] group-hover:border-[#0A0A0A] transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(235,27,35,0.4)]">
-                <Icon className="orbit-icon w-5 h-5 text-[#EB1B23] group-hover:text-[#EB1B23] transition-colors" />
+              <div className="w-10 h-10 rounded-xl bg-[#F1EFEA] flex items-center justify-center mb-3.5">
+                <Icon className="w-4 h-4 text-[#111111]" />
               </div>
-              <h4 className="text-[11px] sm:text-xs font-black text-[#0A0A0A] uppercase tracking-wider mb-1 leading-tight">
-                {item.title}
-              </h4>
-              <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight">
-                {item.description}
-              </p>
+              <div>
+                <h4 className="text-xs font-semibold text-[#111111] mb-1 leading-snug">
+                  {item.title}
+                </h4>
+                <p className="text-[11px] text-[#5C5954] leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
             </div>
           );
         })}

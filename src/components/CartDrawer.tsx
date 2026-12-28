@@ -64,20 +64,20 @@ export default function CartDrawer(props: CartDrawerProps) {
 
       {/* Drawer Container */}
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
-        <div className="w-screen max-w-md bg-white/95 backdrop-blur-2xl border-l border-slate-200/90 shadow-2xl flex flex-col justify-between text-[#0A0A0A]">
+        <div className="w-screen max-w-md bg-white border-l border-[#E6E2DA] shadow-2xl flex flex-col justify-between text-[#111111]">
           
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-slate-200/80 flex items-center justify-between bg-white/80 backdrop-blur-md">
+          <div className="p-4 sm:p-5 border-b border-[#E6E2DA] flex items-center justify-between bg-white">
             <div className="flex items-center gap-2">
-              <span className="font-black text-[#0A0A0A] text-lg">Your Bag</span>
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200/80">
+              <span className="font-bold text-[#111111] text-lg">Your Bag</span>
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F1EFEA] text-[#5C5954] border border-[#E6E2DA]">
                 {items.reduce((s, i) => s + i.quantity, 0)} {items.length === 1 ? 'item' : 'items'}
               </span>
             </div>
 
             <button
               onClick={onClose}
-              className="p-2 rounded-full text-slate-400 hover:text-[#0A0A0A] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-2 rounded-full text-[#8E8980] hover:text-[#111111] hover:bg-[#F1EFEA] transition-colors cursor-pointer"
               aria-label="Close cart"
             >
               <X className="w-5 h-5" />
@@ -85,9 +85,9 @@ export default function CartDrawer(props: CartDrawerProps) {
           </div>
 
           {/* Discreet Notification Bar */}
-          <div className="bg-emerald-50 border-b border-emerald-100 px-4 py-2 flex items-center gap-2 text-xs font-bold text-emerald-800">
-            <EyeOff className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>100% Plain unmarked packaging guaranteed on this order</span>
+          <div className="bg-[#1F5E43]/10 border-b border-[#1F5E43]/15 px-4 py-2 flex items-center gap-2 text-xs font-semibold text-[#1F5E43]">
+            <EyeOff className="w-3.5 h-3.5 shrink-0" />
+            <span>100% plain unmarked packaging guaranteed</span>
           </div>
 
           {/* Cart Body */}

@@ -21,11 +21,67 @@ function normalizeProduct(prod: any) {
   return p;
 }
 
+function filterAndSortProducts(list: any[], searchParams: URLSearchParams) {
+  const categoriesParam = searchParams.get('categories') || '';
+  const selectedCategories = categoriesParam
+    .split(',')
+    .map((c) => c.trim())
+    .filter(Boolean);
+  const q = (searchParams.get('search') || '').toLowerCase().trim();
+  const priceRange = searchParams.get('priceRange') || 'all';
+  const minRating = Number(searchParams.get('minRating') || 0);
+  const inStockOnly = searchParams.get('inStock') === 'true';
+  const sortBy = searchParams.get('sort') || 'featured';
+
+  let filtered = list.filter((prod) => {
+    const matchesCat =
+      selectedCategories.length === 0 || selectedCategories.includes(prod.category);
+    const matchesSearch =
+      !q ||
+      (prod.name || '').toLowerCase().includes(q) ||
+      (prod.tagline || '').toLowerCase().includes(q) ||
+      (prod.description || '').toLowerCase().includes(q);
+    const price = prod.packs?.[0]?.price || prod.basePrice || 0;
+    const matchesPrice =
+      priceRange === 'all' ||
+      (priceRange === 'under500' && price <= 500) ||
+      (priceRange === '500to1000' && price > 500 && price <= 1000) ||
+      (priceRange === 'above1000' && price > 1000);
+    const matchesRating = (prod.rating || 5) >= minRating;
+    const matchesStock = !inStockOnly || prod.inStock !== false;
+
+    return matchesCat && matchesSearch && matchesPrice && matchesRating && matchesStock;
+  });
+
+  if (sortBy === 'price-asc') {
+    filtered = [...filtered].sort(
+      (a, b) => (a.packs?.[0]?.price || a.basePrice) - (b.packs?.[0]?.price || b.basePrice)
+    );
+  } else if (sortBy === 'price-desc') {
+    filtered = [...filtered].sort(
+      (a, b) => (b.packs?.[0]?.price || b.basePrice) - (a.packs?.[0]?.price || a.basePrice)
+    );
+  } else if (sortBy === 'rating') {
+    filtered = [...filtered].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  } else if (sortBy === 'most-viewed') {
+    filtered = [...filtered].sort((a, b) => {
+      const diff = (b.viewCount || 0) - (a.viewCount || 0);
+      if (diff !== 0) return diff;
+      return (b.reviewsCount || 0) - (a.reviewsCount || 0);
+    });
+  }
+
+  return filtered;
+}
+
 export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const id = searchParams.get('id');
+  const pageParam = searchParams.get('page');
+  const limitParam = searchParams.get('limit');
+
   try {
     await connectToDatabase();
-    const { searchParams } = new URL(request.url);
-    const id = searchParams.get('id');
 
     if (id) {
       const product = await Product.findOne({ id });
@@ -33,19 +89,59 @@ export async function GET(request: Request) {
         return NextResponse.json({ success: true, product: normalizeProduct(product) });
       }
       const staticProd = ALL_PRODUCTS.find((p) => p.id === id);
-      return NextResponse.json({ success: true, product: staticProd ? normalizeProduct(staticProd) : null });
+      return NextResponse.json({
+        success: true,
+        product: staticProd ? normalizeProduct(staticProd) : null,
+      });
     }
 
     const dbProducts = await Product.find({}).sort({ sortOrder: 1, createdAt: -1 });
+    const baseList =
+      dbProducts && dbProducts.length > 0
+        ? dbProducts.map(normalizeProduct)
+        : ALL_PRODUCTS.map(normalizeProduct);
 
-    // Fallback if collection was empty
-    if (!dbProducts || dbProducts.length === 0) {
-      return NextResponse.json({ success: true, products: ALL_PRODUCTS.map(normalizeProduct) });
+    if (pageParam || limitParam) {
+      const page = Math.max(1, Number(pageParam) || 1);
+      const limit = Math.max(1, Math.min(50, Number(limitParam) || 6));
+      const filtered = filterAndSortProducts(baseList, searchParams);
+      const total = filtered.length;
+      const start = (page - 1) * limit;
+      const paged = filtered.slice(start, start + limit);
+
+      return NextResponse.json({
+        success: true,
+        products: paged,
+        total,
+        page,
+        limit,
+        hasMore: start + paged.length < total,
+      });
     }
 
-    return NextResponse.json({ success: true, products: dbProducts.map(normalizeProduct) });
+    return NextResponse.json({ success: true, products: baseList });
   } catch (error: any) {
     console.error('Products fetch error, falling back to static data:', error);
-    return NextResponse.json({ success: true, products: ALL_PRODUCTS.map(normalizeProduct) });
+    const baseList = ALL_PRODUCTS.map(normalizeProduct);
+
+    if (pageParam || limitParam) {
+      const page = Math.max(1, Number(pageParam) || 1);
+      const limit = Math.max(1, Math.min(50, Number(limitParam) || 6));
+      const filtered = filterAndSortProducts(baseList, searchParams);
+      const total = filtered.length;
+      const start = (page - 1) * limit;
+      const paged = filtered.slice(start, start + limit);
+
+      return NextResponse.json({
+        success: true,
+        products: paged,
+        total,
+        page,
+        limit,
+        hasMore: start + paged.length < total,
+      });
+    }
+
+    return NextResponse.json({ success: true, products: baseList });
   }
 }

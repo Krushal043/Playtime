@@ -46,7 +46,7 @@ export default function FloatingStickyBuyBar({
           : 'translate-y-16 opacity-0 pointer-events-none'
       }`}
     >
-      <div className="bg-white/95 backdrop-blur-2xl rounded-full border border-slate-200/90 shadow-[0_16px_50px_rgba(235,27,35,0.18)] px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between sm:justify-start gap-2.5 sm:gap-4 text-[#0A0A0A]">
+      <div className="bg-white rounded-full border border-[#E6E2DA] shadow-lg px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between sm:justify-start gap-2.5 sm:gap-4 text-[#111111]">
         
         {/* Product Thumbnail + Name & Variant */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">

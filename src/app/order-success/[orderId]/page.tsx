@@ -4,9 +4,9 @@ import OrderSuccessClient from './OrderSuccessClient';
 export const metadata: Metadata = {
   title: 'Order Secured & Confirmed | 100% Discreet Packaging Guarantee',
   description:
-    'Your Playtime intimate wellness order is secured and confirmed. Track your 100% plain box parcel in real-time.',
+    'Your Raftaar intimate wellness order is secured and confirmed. Track your 100% plain box parcel in real-time.',
   openGraph: {
-    title: 'Order Secured & Confirmed | Playtime Luxury Wellness',
+    title: 'Order Secured & Confirmed | Raftaar Group Wellness',
     description: '100% Plain unmarked box parcel confirmed. Zero exterior branding.',
     type: 'website',
   },

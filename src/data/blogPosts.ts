@@ -49,18 +49,18 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'Traditional delay sprays rely on harsh chemical anesthetics like lidocaine and benzocaine that numb both partners. Explore how Ayurvedic clove extract (Lavang) and Pudina Satva desensitize hyper-responsive nerves naturally.',
     readTime: '4 min read',
     publishedDate: 'Oct 10, 2026',
-    image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451378/raftaar/images/ynnew6pyopvrp72t9o9m.jpg',
     author: {
       name: 'Dr. Vikramaditya Rao',
       role: 'BAMS, Ayurvedic Sexologist & Urologist',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
+      avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451367/raftaar/images/wbgmkzztofvlkgtu2gv0.jpg',
       bio: 'Over 14 years of clinical practice in integrative men’s sexual wellness, focusing on classical botanical desensitization protocols.'
     },
     featuredProductId: 'pt-extend-spray',
     featuredProductName: 'Extend Long Last Delay Spray (50g)',
     featuredProductPrice: 499,
     featuredProductOriginalPrice: 699,
-    featuredProductImage: 'https://images.unsplash.com/photo-1608248597358-1e4e69d7634f?w=600&auto=format&fit=crop&q=80',
+    featuredProductImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451379/raftaar/images/lhsilu3itl77yo2g8i73.jpg',
     tags: ['Premature Ejaculation', 'Micro-Absorption', 'Ayurvedic Clove', 'Climax Control'],
     content: {
       intro: 'For decades, men seeking to extend their intimate endurance have relied on synthetic topical anesthetics like lidocaine and benzocaine. While effective at dampening sensation, they often introduce an unwelcome consequence: complete numbness, loss of erection firmness, and unintentional partner transfer during intimacy.',
@@ -77,7 +77,7 @@ export const BLOG_POSTS: BlogPost[] = [
         },
         {
           heading: 'The Ayurvedic Alternative: Standardized Eugenol Micro-Absorption',
-          body: 'Playtime’s Extend formulation utilizes cold-pressed Syzygium aromaticum (Clove Extract) standardized to >85% pure eugenol, combined with natural mentha leaf extracts. When applied in a fine metered micro-spray, the droplets penetrate the stratum corneum in 10 to 12 minutes, soothing overactive nerve endings without numbing underlying blood vessels or the corpora cavernosa.',
+          body: 'Raftaar’s Extend formulation utilizes cold-pressed Syzygium aromaticum (Clove Extract) standardized to >85% pure eugenol, combined with natural mentha leaf extracts. When applied in a fine metered micro-spray, the droplets penetrate the stratum corneum in 10 to 12 minutes, soothing overactive nerve endings without numbing underlying blood vessels or the corpora cavernosa.',
           subPoints: [
             'Eugenol targets TRPV1 receptors to gently dampen hypersensitivity.',
             'Mentha arvensis provides an immediate soothing cool-down without vasoconstriction.',
@@ -112,18 +112,18 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'Harvested from high-altitude Himalayan rock faces at 18,000+ feet, fulvic acid resin combined with Swarna Bhasma accelerates ATP production and counteracts chronic intimate fatigue.',
     readTime: '5 min read',
     publishedDate: 'Oct 08, 2026',
-    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451379/raftaar/images/lmt1lxxus5rknxhopcah.jpg',
     author: {
       name: 'Dr. Aarav Mehta',
       role: 'Men’s Health & Integrative Medicine Specialist',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
+      avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451372/raftaar/images/cilmslqz52bfzkbqfubb.jpg',
       bio: 'Research scientist with 12+ years evaluating Himalayan adaptogens and bio-mineral bioavailability in endocrinology.'
     },
     featuredProductId: 'pt-shilajit-gold',
     featuredProductName: 'Pure Himalayan Shilajit Gold Resin (20g)',
     featuredProductPrice: 999,
     featuredProductOriginalPrice: 1399,
-    featuredProductImage: 'https://images.unsplash.com/photo-1617897903246-719242758050?w=600&auto=format&fit=crop&q=80',
+    featuredProductImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451380/raftaar/images/ukb7m3mg8chahjurfafp.jpg',
     tags: ['Shilajit', '24K Gold Swarna', 'Fulvic Acid', 'Testosterone', 'ATP Energy'],
     content: {
       intro: 'Modern stress, poor sleep, and nutritional depletion take a quiet toll on testosterone, bedroom stamina, and daytime vitality. In classical Ayurvedic texts like the Charaka Samhita, Shilajit is hailed as "Sthairya Karaka" — the premier bio-mineral resin for sustained physical endurance.',
@@ -169,18 +169,18 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'Performance pressure is the #1 psychological trigger for premature climax. Certified relationship educators share 4 science-backed exercises to synchronize intimacy and deepen connection.',
     readTime: '6 min read',
     publishedDate: 'Oct 04, 2026',
-    image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451381/raftaar/images/xzqowla1n0f1v6aik7ln.jpg',
     author: {
       name: 'Priya & Rohan S.',
       role: 'Relationship & Intimate Wellness Educators',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80',
+      avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451369/raftaar/images/uozb46ze4tn7d1ypa95z.jpg',
       bio: 'Couple intimacy coaches and hosts of the Mindful Intimacy Masterclass, working with over 4,000 modern couples.'
     },
     featuredProductId: 'pt-power-duo-bundle',
     featuredProductName: 'The Power Duo Kit (Extend + Shilajit)',
     featuredProductPrice: 1299,
     featuredProductOriginalPrice: 1999,
-    featuredProductImage: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&auto=format&fit=crop&q=80',
+    featuredProductImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451382/raftaar/images/xx5ofqmy2grkc0r9asvh.jpg',
     tags: ['Performance Anxiety', 'Couples Wellness', 'Sensate Focus', 'Bedroom Harmony'],
     content: {
       intro: 'Up to 40% of men report experiencing bedroom performance anxiety at some point in their lives. The cycle is well understood: the fear of finishing too quickly triggers sympathetic nervous system arousal, speeding up heart rate and inadvertently causing the exact premature climax the man feared.',
@@ -222,18 +222,18 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'From unprinted plain cardboard boxes to neutral billing statements reading "PT Logistics", explore how we engineered complete confidentiality across 27,000+ PIN codes.',
     readTime: '3 min read',
     publishedDate: 'Sep 28, 2026',
-    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451382/raftaar/images/fjuois8fe8erbch7zkj4.jpg',
     author: {
-      name: 'Playtime Clinical Panel',
+      name: 'Raftaar Clinical Panel',
       role: 'Confidential Patient Care & Fulfillment Team',
-      avatar: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=200&auto=format&fit=crop&q=80',
+      avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451383/raftaar/images/wbr865c2l9mhowvxshnc.jpg',
       bio: 'Healthcare logistics specialists committed to 100% blind packaging standards and end-to-end patient confidentiality.'
     },
     featuredProductId: 'pt-extend-spray',
     featuredProductName: 'Extend Long Last Delay Spray (50g)',
     featuredProductPrice: 499,
     featuredProductOriginalPrice: 699,
-    featuredProductImage: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&auto=format&fit=crop&q=80',
+    featuredProductImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451379/raftaar/images/lhsilu3itl77yo2g8i73.jpg',
     tags: ['Discreet Delivery', 'Packaging Privacy', 'Confidential Billing', 'Logistics'],
     content: {
       intro: 'The biggest friction in personal wellness is discretion. When ordering intimate care, customers deserve total peace of mind that roommates, family members, office colleagues, or delivery personnel will never know what is inside the parcel.',
@@ -269,18 +269,18 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'Many drugstore lubricants cause burning, yeast infections, and condom degradation due to high hyper-osmolality. Learn why bio-compatible botanical aloe glides safeguard intimate comfort.',
     readTime: '4 min read',
     publishedDate: 'Sep 20, 2026',
-    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451382/raftaar/images/fjuois8fe8erbch7zkj4.jpg',
     author: {
       name: 'Dr. Vikramaditya Rao',
       role: 'BAMS, Ayurvedic Sexologist & Urologist',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
+      avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451367/raftaar/images/wbgmkzztofvlkgtu2gv0.jpg',
       bio: 'Integrative sexual health specialist advocating for bio-compatible botanical formulations.'
     },
     featuredProductId: 'pt-power-duo-bundle',
     featuredProductName: 'The Power Duo Kit (Extend + Shilajit)',
     featuredProductPrice: 1299,
     featuredProductOriginalPrice: 1999,
-    featuredProductImage: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&auto=format&fit=crop&q=80',
+    featuredProductImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451382/raftaar/images/xx5ofqmy2grkc0r9asvh.jpg',
     tags: ['Botanical Lubrication', 'pH Balance', 'Organic Aloe', 'Sensual Care'],
     content: {
       intro: 'Friction is the single most common deterrent to sustained intimate pleasure. However, standard commercial lubricants often use petro-chemical bases, synthetic parabens, and hyper-osmolar glycerin that disrupt natural vaginal micro-flora.',
@@ -296,7 +296,7 @@ export const BLOG_POSTS: BlogPost[] = [
         },
         {
           heading: 'The Botanical Solution: Aloe Vera & Plant Carrageenan',
-          body: 'Playtime’s botanical glides are formulated with isotonic pure Aloe Barbadensis leaf juice and Irish moss carrageenan. They replicate the body’s natural physiological lubrication without artificial warming chemicals or sticky residues.'
+          body: 'Raftaar’s botanical glides are formulated with isotonic pure Aloe Barbadensis leaf juice and Irish moss carrageenan. They replicate the body’s natural physiological lubrication without artificial warming chemicals or sticky residues.'
         }
       ],
       conclusion: 'Optimal intimacy begins with skin safety. Choosing organic, pH-balanced botanical glides protects both partners for deeper comfort and friction-free passion.'
@@ -312,18 +312,18 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'In Ayurvedic pharmacology, Vajikarana is the specialized clinical branch dedicated to male virility, stamina, and progeny. Discover the ancient herbs validated by contemporary endocrinology.',
     readTime: '5 min read',
     publishedDate: 'Sep 15, 2026',
-    image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451384/raftaar/images/hqntuvvoneqza2njtu9w.jpg',
     author: {
       name: 'Dr. Aarav Mehta',
       role: 'Men’s Health & Integrative Medicine Specialist',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
+      avatar: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451372/raftaar/images/cilmslqz52bfzkbqfubb.jpg',
       bio: 'Investigating classical Ayurvedic botanical synergy using randomized clinical trials and biomarker assays.'
     },
     featuredProductId: 'pt-shilajit-gold',
     featuredProductName: 'Pure Himalayan Shilajit Gold Resin (20g)',
     featuredProductPrice: 999,
     featuredProductOriginalPrice: 1399,
-    featuredProductImage: 'https://images.unsplash.com/photo-1617897903246-719242758050?w=600&auto=format&fit=crop&q=80',
+    featuredProductImage: 'https://res.cloudinary.com/xufcfdvu/image/upload/v1798451380/raftaar/images/ukb7m3mg8chahjurfafp.jpg',
     tags: ['Vajikarana', 'Ashwagandha', 'Gokshura', 'Ayurvedic Medicine', 'Male Stamina'],
     content: {
       intro: 'More than 3,000 years ago, Ayurvedic sage Charaka categorized medicine into eight specialized branches (Ashtanga Ayurveda). Vajikarana was created specifically to nurture reproductive tissue (Shukra Dhatu) and promote sustained vitality across all decades of a man’s life.',

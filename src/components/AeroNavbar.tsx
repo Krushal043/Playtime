@@ -7,6 +7,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { ShoppingBag, User as UserIcon, Menu, X, Search, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
+import { useSettings } from '@/context/SettingsContext';
 import TopMarqueeBar from '@/components/TopMarqueeBar';
 import SearchAutoSuggestionModal from '@/components/SearchAutoSuggestionModal';
 import { CategoryType } from '@/types';
@@ -38,6 +39,8 @@ export default function AeroNavbar({
   const pathname = usePathname();
   const { user, setIsAuthModalOpen } = useAuth();
   const { cartCount: contextCartCount, setIsCartOpen } = useCart();
+  const { navMenus } = useSettings();
+  const visibleMenus = navMenus.filter((m) => m.isVisible !== false);
   
   const cartCount = propCartCount !== undefined ? propCartCount : contextCartCount;
   const onOpenCart = propOnOpenCart || (() => setIsCartOpen(true));
@@ -75,23 +78,21 @@ export default function AeroNavbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all shadow-[0_10px_35px_-5px_rgba(10,10,10,0.5)]">
-      {/* 1. MARQUEE LINE ON TOP BEFORE HEADER */}
+    <>
+      {/* 1. ANNOUNCEMENT BAR (Scrolls away when scrolling down) */}
       <TopMarqueeBar />
 
-      {/* 2. TOP MICRO-ACCENT COLOR STRIP (Cerulean Blue & Neon Rose) */}
-      <div className="h-0.5 w-full bg-gradient-to-r from-[#EB1B23] via-[#EB1B23] to-[#EB1B23]" />
-
-      {/* 3. MAIN LUXURY NAVBAR */}
-      <div className="w-full bg-[#0A0A0A]/95 backdrop-blur-2xl border-b border-[#EB1B23]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 w-full transition-all shadow-sm">
+        {/* 2. MAIN EDITORIAL NAVBAR */}
+        <div className="w-full bg-[#111111]/95 backdrop-blur-md border-b border-neutral-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           
           {/* Left: Brand Logo */}
           <Link href="/" className="flex items-center cursor-pointer group shrink-0">
-            <div className="relative h-10 w-36 sm:h-11 sm:w-44 md:h-12 md:w-48 transition-all duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_12px_rgba(235,27,35,0.4)]">
+            <div className="relative h-9 w-32 sm:h-10 sm:w-40 transition-opacity duration-200 group-hover:opacity-90">
               <Image
                 src="/logo.svg"
-                alt="Playtime"
+                alt="Raftaar"
                 fill
                 priority
                 className="object-contain object-left"
@@ -100,63 +101,44 @@ export default function AeroNavbar({
           </Link>
 
           {/* Center: Search Bar + Nav Links */}
-          <div className="hidden lg:flex items-center gap-6">
-            {/* Search Input Form / Modal Trigger */}
+          <div className="hidden lg:flex items-center gap-7">
+            {/* Search Input Trigger */}
             <div
               onClick={() => setIsSearchModalOpen(true)}
-              className="relative w-72 xl:w-80 cursor-pointer group"
+              className="relative w-64 xl:w-72 cursor-pointer group"
             >
-              <div className="w-full bg-white text-slate-800 text-xs font-medium pl-4 pr-10 py-2.5 rounded-full border border-slate-200/90 shadow-sm flex items-center justify-between group-hover:border-[#EB1B23] group-hover:ring-2 group-hover:ring-[#EB1B23]/30 transition-all">
-                <span className={localSearch ? 'text-[#0A0A0A] font-bold truncate max-w-[200px]' : 'text-slate-400'}>
-                  {localSearch || 'Search formulations, concerns...'}
+              <div className="w-full bg-white/10 hover:bg-white/15 text-neutral-200 text-xs font-medium pl-4 pr-2 py-1.5 rounded-full border border-white/15 flex items-center justify-between transition-colors">
+                <span className={localSearch ? 'text-white font-medium truncate max-w-[180px]' : 'text-neutral-400'}>
+                  {localSearch || 'Search formulations...'}
                 </span>
-                <div className="w-8 h-8 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center shrink-0 group-hover:bg-[#EB1B23] transition-colors shadow-xs">
+                <div className="w-7 h-7 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 group-hover:bg-[#C81E25] transition-colors">
                   <Search className="w-3.5 h-3.5" />
                 </div>
               </div>
             </div>
 
             {/* Navigation Links */}
-            <nav className="flex items-center gap-5 xl:gap-6 text-xs font-bold text-slate-200">
-              <button
-                type="button"
-                onClick={() => scrollTo('flagship-section')}
-                className="hover:text-[#EB1B23] hover:scale-105 transition-all cursor-pointer relative py-1 group"
-              >
-                <span>Catalog</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#EB1B23] transition-all duration-200 group-hover:w-full rounded-full" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTo('bento-categories')}
-                className="hover:text-[#EB1B23] hover:scale-105 transition-all cursor-pointer relative py-1 group"
-              >
-                <span>Formulations</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#EB1B23] transition-all duration-200 group-hover:w-full rounded-full" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTo('tech-grid')}
-                className="hover:text-[#EB1B23] hover:scale-105 transition-all cursor-pointer relative py-1 group"
-              >
-                <span>Ayurvedic Science</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#EB1B23] transition-all duration-200 group-hover:w-full rounded-full" />
-              </button>
-              <Link
-                href="/blog"
-                className="hover:text-[#EB1B23] hover:scale-105 transition-all cursor-pointer relative py-1 group"
-              >
-                <span>Journal</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#EB1B23] transition-all duration-200 group-hover:w-full rounded-full" />
-              </Link>
-              <button
-                type="button"
-                onClick={() => scrollTo('trust-strip')}
-                className="hover:text-[#EB1B23] hover:scale-105 transition-all cursor-pointer relative py-1 group"
-              >
-                <span>Discreet Delivery</span>
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#EB1B23] transition-all duration-200 group-hover:w-full rounded-full" />
-              </button>
+            <nav className="flex items-center gap-5 xl:gap-6 text-xs font-semibold text-neutral-300">
+              {visibleMenus.map((menu) =>
+                menu.target.startsWith('#') ? (
+                  <button
+                    key={menu.id}
+                    type="button"
+                    onClick={() => scrollTo(menu.target.slice(1))}
+                    className="hover:text-white transition-colors cursor-pointer py-1"
+                  >
+                    {menu.label}
+                  </button>
+                ) : (
+                  <Link
+                    key={menu.id}
+                    href={menu.target}
+                    className="hover:text-white transition-colors cursor-pointer py-1"
+                  >
+                    {menu.label}
+                  </Link>
+                )
+              )}
             </nav>
           </div>
 
@@ -166,7 +148,7 @@ export default function AeroNavbar({
             <button
               type="button"
               onClick={() => setIsSearchModalOpen(true)}
-              className="lg:hidden w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white cursor-pointer active:scale-95 transition-all"
+              className="lg:hidden w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white cursor-pointer transition-colors"
               aria-label="Search Products"
             >
               <Search className="w-4 h-4" />
@@ -182,9 +164,9 @@ export default function AeroNavbar({
                   setIsAuthModalOpen(true);
                 }
               }}
-              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white hover:text-[#EB1B23] text-xs font-bold cursor-pointer transition-all shadow-xs"
+              className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-neutral-200 hover:text-white text-xs font-semibold cursor-pointer transition-colors"
             >
-              <UserIcon className="w-3.5 h-3.5 text-[#EB1B23]" />
+              <UserIcon className="w-3.5 h-3.5 text-neutral-300" />
               <span>{user ? user.name.split(' ')[0] : 'Sign In'}</span>
             </button>
 
@@ -192,12 +174,12 @@ export default function AeroNavbar({
             <button
               type="button"
               onClick={onOpenCart}
-              className="bg-gradient-to-r from-[#EB1B23] via-[#FF333B] to-[#C4121A] hover:from-[#FF333B] hover:to-[#EB1B23] text-white px-3 sm:px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-all duration-300 shadow-[0_4px_16px_rgba(235,27,35,0.45)] hover:shadow-[0_6px_22px_rgba(235,27,35,0.6)] active:scale-95 group"
+              className="bg-[#C81E25] hover:bg-[#A6161C] text-white px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors active:scale-[0.98]"
               aria-label="View Shopping Cart"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-white" />
               <span className="hidden sm:inline">Bag</span>
-              <span className="w-4 h-4 rounded-full bg-white text-[#EB1B23] text-[10px] font-black flex items-center justify-center shadow-xs">
+              <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-white text-[#111111] text-[10px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             </button>
@@ -237,41 +219,27 @@ export default function AeroNavbar({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => scrollTo('flagship-section')}
-            className="block w-full text-left py-2.5 text-sm font-bold text-slate-100 hover:text-[#EB1B23] transition-colors"
-          >
-            Catalog
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollTo('bento-categories')}
-            className="block w-full text-left py-2.5 text-sm font-bold text-slate-100 hover:text-[#EB1B23] transition-colors"
-          >
-            Formulations
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollTo('tech-grid')}
-            className="block w-full text-left py-2.5 text-sm font-bold text-slate-100 hover:text-[#EB1B23] transition-colors"
-          >
-            Ayurvedic Science
-          </button>
-          <Link
-            href="/blog"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block w-full text-left py-2.5 text-sm font-bold text-slate-100 hover:text-[#EB1B23] transition-colors"
-          >
-            Clinical Journal
-          </Link>
-          <button
-            type="button"
-            onClick={() => scrollTo('trust-strip')}
-            className="block w-full text-left py-2 text-sm font-bold text-[#EB1B23] hover:text-white transition-colors"
-          >
-            Discreet Delivery
-          </button>
+          {visibleMenus.map((menu) =>
+            menu.target.startsWith('#') ? (
+              <button
+                key={menu.id}
+                type="button"
+                onClick={() => scrollTo(menu.target.slice(1))}
+                className="block w-full text-left py-2.5 text-sm font-semibold text-neutral-100 hover:text-[#C81E25] transition-colors"
+              >
+                {menu.label}
+              </button>
+            ) : (
+              <Link
+                key={menu.id}
+                href={menu.target}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left py-2.5 text-sm font-semibold text-neutral-100 hover:text-[#C81E25] transition-colors"
+              >
+                {menu.label}
+              </Link>
+            )
+          )}
 
           <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
             <button
@@ -316,6 +284,7 @@ export default function AeroNavbar({
           }
         }}
       />
-    </header>
+      </header>
+    </>
   );
 }

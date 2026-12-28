@@ -51,59 +51,7 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
 
   return (
     <>
-      <footer ref={footerRef} className="reveal w-full bg-white/80 backdrop-blur-xl border-t border-slate-200/90 text-slate-600 text-xs mt-auto">
-        
-        {/* Subtle Trust Strip at top of footer */}
-        <div className="border-b border-slate-200/80 bg-slate-100/60 py-4 px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 text-center sm:text-left">
-            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-              <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <EyeOff className="w-4 h-4" />
-              </div>
-              <div className="text-left">
-                <p className="font-extrabold text-[#0A0A0A] text-[11px] leading-tight">100% Plain Box</p>
-                <p className="text-[10px] text-slate-500">Zero outer intimate branding</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-              <div className="w-8 h-8 rounded-full bg-[#EB1B23]/15 text-[#EB1B23] flex items-center justify-center shrink-0">
-                <Lock className="w-4 h-4" />
-              </div>
-              <div className="text-left">
-                <button
-                  type="button"
-                  onClick={handleBillingModal}
-                  className="font-extrabold text-[#0A0A0A] hover:text-[#EB1B23] text-[11px] leading-tight text-left cursor-pointer"
-                >
-                  Discreet Billing &rarr;
-                </button>
-                <p className="text-[10px] text-slate-500">Billed as &ldquo;PT Logistics&rdquo;</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-              <div className="w-8 h-8 rounded-full bg-[#EB1B23]/15 text-[#EB1B23] flex items-center justify-center shrink-0">
-                <Truck className="w-4 h-4" />
-              </div>
-              <div className="text-left">
-                <p className="font-extrabold text-[#0A0A0A] text-[11px] leading-tight">Express Dispatch</p>
-                <p className="text-[10px] text-slate-500">27,000+ PIN codes across India</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-              <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div className="text-left">
-                <p className="font-extrabold text-[#0A0A0A] text-[11px] leading-tight">AYUSH Approved</p>
-                <p className="text-[10px] text-slate-500">100% Ayurvedic &amp; chemical-free</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+      <footer ref={footerRef} className="w-full bg-white border-t border-[#E6E2DA] text-[#5C5954] text-xs mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           
           {/* 5-Column Clean Modern Grid */}
@@ -111,19 +59,19 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
             
             {/* Column 1: Brand Info & Socials */}
             <div className="space-y-4 lg:col-span-1">
-              <Link href="/" className="flex items-center cursor-pointer group">
-                <div className="relative h-11 w-40 transition-all duration-200 group-hover:scale-105">
+              <Link href="/" className="inline-flex items-center cursor-pointer group">
+                <div className="relative h-10 w-36 bg-[#111111] rounded-xl px-3 py-1.5 transition-opacity duration-200 group-hover:opacity-90">
                   <Image
                     src="/logo.svg"
-                    alt="Playtime"
+                    alt="Raftaar"
                     fill
-                    className="object-contain object-left"
+                    className="object-contain p-1"
                   />
                 </div>
               </Link>
 
-              <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                Certified Ayurvedic intimate wellness formulations engineered for endurance, vitality, and connection.
+              <p className="text-xs text-[#5C5954] leading-relaxed">
+                Certified Ayurvedic intimate wellness formulations by Raftaar Group, engineered for endurance, vitality, and connection.
               </p>
 
               {/* Social Icons */}
@@ -302,20 +250,20 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
               </h4>
               <ul className="space-y-2.5 font-medium text-slate-500">
                 <li className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>{footerConfig.phone || '+91 800-PLAYTIME'}</span>
+                  <Phone className="w-3.5 h-3.5 text-[#8E8980] shrink-0" />
+                  <span>{footerConfig.phone || '+91 98765 43210'}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>{footerConfig.email || 'care@playtime.in'}</span>
+                  <Mail className="w-3.5 h-3.5 text-[#8E8980] shrink-0" />
+                  <span>{footerConfig.email || 'support@raftaar.in'}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#8E8980] shrink-0" />
                   <span>{footerConfig.companyAddress || 'Mumbai, MH, India'}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>{footerConfig.workingHours || 'Daily 9:00 AM - 9:00 PM'}</span>
+                  <Clock className="w-3.5 h-3.5 text-[#8E8980] shrink-0" />
+                  <span>{footerConfig.workingHours || 'Mon – Sat: 9:00 AM – 8:00 PM IST'}</span>
                 </li>
               </ul>
             </div>
@@ -323,8 +271,8 @@ export default function AeroFooter({ onSelectCategory, onOpenBillingModal }: Aer
           </div>
 
           {/* Bottom Bar: Copyright & Legal */}
-          <div className="mt-12 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400 font-medium">
-            <p>&copy; 2026 {footerConfig.companyName || 'Playtime Botanical Labs'}. All rights reserved.</p>
+          <div className="mt-12 pt-6 border-t border-[#E6E2DA] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#8E8980]">
+            <p>&copy; 2026 {footerConfig.companyName || 'Raftaar Group Wellness Enterprises Pvt. Ltd.'}. All rights reserved.</p>
             <div className="flex items-center gap-6">
               <Link href="/privacy-policy" className="hover:text-slate-600 transition-colors">
                 Privacy Policy

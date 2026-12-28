@@ -3,12 +3,14 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import {
   StoreSettingsMap,
+  NavMenuConfig,
   MarqueeItemConfig,
   ReviewItemConfig,
   FaqItemConfig,
   TimelineStepConfig,
   StandardCardConfig,
   FooterConfig,
+  DEFAULT_NAV_MENUS,
   DEFAULT_MARQUEE_ITEMS,
   DEFAULT_FAQS,
   DEFAULT_TESTIMONIALS,
@@ -19,6 +21,7 @@ import {
 
 interface SettingsContextType {
   settings: StoreSettingsMap;
+  navMenus: NavMenuConfig[];
   marqueeItems: MarqueeItemConfig[];
   faqs: FaqItemConfig[];
   testimonials: ReviewItemConfig[];
@@ -31,6 +34,7 @@ interface SettingsContextType {
 
 const SettingsContext = createContext<SettingsContextType>({
   settings: {},
+  navMenus: DEFAULT_NAV_MENUS,
   marqueeItems: DEFAULT_MARQUEE_ITEMS,
   faqs: DEFAULT_FAQS,
   testimonials: DEFAULT_TESTIMONIALS,
@@ -63,6 +67,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     fetchSettings();
   }, []);
 
+  const navMenus = settings.nav_menus !== undefined
+    ? settings.nav_menus
+    : DEFAULT_NAV_MENUS;
+
   const marqueeItems = settings.marquee_items !== undefined
     ? settings.marquee_items
     : DEFAULT_MARQUEE_ITEMS;
@@ -89,6 +97,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     <SettingsContext.Provider
       value={{
         settings,
+        navMenus,
         marqueeItems,
         faqs,
         testimonials,
