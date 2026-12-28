@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import Order from '@/models/Order';
 import { verifyAdminRequest, escapeRegex } from '@/lib/auth';
+import { hasNoSqlInjection, isPayloadTooLarge } from '@/lib/security';
 
 export async function GET(request: Request) {
   try {
@@ -16,7 +17,9 @@ export async function GET(request: Request) {
     const search = searchParams.get('search');
 
     const query: any = {};
-    if (status && status !== 'all') {
+    if (status === 'returns') {
+      query.fulfillmentStatus = { $in: ['return_requested', 'returned', 'rto'] };
+    } else if (status && status !== 'all') {
       query.fulfillmentStatus = status;
     }
     if (search && search.trim()) {
@@ -42,21 +45,31 @@ export async function PUT(request: Request) {
       return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
     }
 
+    if (isPayloadTooLarge(request, 32768)) {
+      return NextResponse.json({ success: false, message: 'Payload too large' }, { status: 413 });
+    }
+
     await connectToDatabase();
     const body = await request.json();
+
+    if (hasNoSqlInjection(body)) {
+      return NextResponse.json({ success: false, message: 'Invalid input keys' }, { status: 400 });
+    }
 
     if (!body.orderId) {
       return NextResponse.json({ success: false, message: 'Order ID is required' }, { status: 400 });
     }
 
+    const updatePayload: Record<string, any> = {};
+    if (body.fulfillmentStatus !== undefined) updatePayload.fulfillmentStatus = body.fulfillmentStatus;
+    if (body.paymentStatus !== undefined) updatePayload.paymentStatus = body.paymentStatus;
+    if (body.tracking !== undefined) updatePayload.tracking = body.tracking;
+    if (body.notes !== undefined) updatePayload.notes = body.notes;
+    if (body.returnInfo !== undefined) updatePayload.returnInfo = body.returnInfo;
+
     const updated = await Order.findOneAndUpdate(
       { orderId: body.orderId },
-      {
-        fulfillmentStatus: body.fulfillmentStatus,
-        paymentStatus: body.paymentStatus,
-        tracking: body.tracking,
-        notes: body.notes,
-      },
+      updatePayload,
       { new: true }
     );
 

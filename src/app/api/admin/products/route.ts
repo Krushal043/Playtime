@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import Product from '@/models/Product';
 import { verifyAdminRequest } from '@/lib/auth';
+import { hasNoSqlInjection, isPayloadTooLarge } from '@/lib/security';
 
 function normalizeProduct(prod: any) {
   const p = typeof prod.toObject === 'function' ? prod.toObject() : { ...prod };
@@ -49,7 +50,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
     }
 
+    if (isPayloadTooLarge(request, 262144)) {
+      return NextResponse.json({ success: false, message: 'Payload too large' }, { status: 413 });
+    }
+
     const body = await request.json();
+    if (hasNoSqlInjection(body)) {
+      return NextResponse.json({ success: false, message: 'Invalid input keys' }, { status: 400 });
+    }
 
     if (!body.name || !body.basePrice) {
       return NextResponse.json({ success: false, message: 'Product name and base price are required' }, { status: 400 });
@@ -152,7 +160,14 @@ export async function PUT(request: Request) {
     }
 
     await connectToDatabase();
+    if (isPayloadTooLarge(request, 262144)) {
+      return NextResponse.json({ success: false, message: 'Payload too large' }, { status: 413 });
+    }
+
     const body = await request.json();
+    if (hasNoSqlInjection(body)) {
+      return NextResponse.json({ success: false, message: 'Invalid input keys' }, { status: 400 });
+    }
 
     if (!body.id) {
       return NextResponse.json({ success: false, message: 'Product ID required' }, { status: 400 });

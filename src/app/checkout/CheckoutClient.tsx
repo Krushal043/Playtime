@@ -15,6 +15,8 @@ import {
   EyeOff,
   Lock,
   ChevronRight,
+  ChevronDown,
+  ShoppingBag,
   ArrowLeft,
   CreditCard,
   QrCode,
@@ -38,7 +40,7 @@ export default function CheckoutClient() {
     removePromo,
     clearCart
   } = useCart();
-  const { user, addOrder, addAddress, demoLogin } = useAuth();
+  const { user, addOrder, addAddress } = useAuth();
 
   const [activeStep, setActiveStep] = useState<1 | 2 | 3>(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -78,15 +80,42 @@ export default function CheckoutClient() {
   const [otpStatus, setOtpStatus] = useState<{ text: string; error?: boolean } | null>(null);
   const [otpSending, setOtpSending] = useState(false);
   const [otpVerifying, setOtpVerifying] = useState(false);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
+  const [upiApp, setUpiApp] = useState<'GPay' | 'PhonePe' | 'Paytm' | 'BHIM'>('GPay');
+  const [pinLookupMsg, setPinLookupMsg] = useState<string | null>(null);
+
+  const handlePincodeChange = async (rawPin: string) => {
+    const clean = rawPin.replace(/\D/g, '').slice(0, 6);
+    setAddressForm((prev) => ({ ...prev, pincode: clean }));
+    setPinLookupMsg(null);
+
+    if (clean.length === 6) {
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${clean}`);
+        const data = await res.json();
+        const postOffice = data?.[0]?.PostOffice?.[0];
+        if (postOffice?.District && postOffice?.State) {
+          setAddressForm((prev) => ({
+            ...prev,
+            city: postOffice.District,
+            state: postOffice.State,
+          }));
+          setPinLookupMsg(`${postOffice.District}, ${postOffice.State} detected`);
+        }
+      } catch {
+        // silent fallback to manual city/state input
+      }
+    }
+  };
 
   // Payment method
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'NetBanking' | 'COD'>('UPI');
-  const [upiId, setUpiId] = useState('user@okhdfcbank');
+  const [upiId, setUpiId] = useState('');
   const [cardData, setCardData] = useState({
-    number: '4532 •••• •••• 8921',
-    name: user?.name || 'Rahul Sharma',
-    expiry: '09/28',
-    cvv: '•••'
+    number: '',
+    name: user?.name || '',
+    expiry: '',
+    cvv: ''
   });
   const [selectedBank, setSelectedBank] = useState('HDFC Bank');
 
@@ -100,23 +129,6 @@ export default function CheckoutClient() {
       setIsAddingNewAddress(true);
     }
   }, [user]);
-
-  // Fill quick demo address
-  const handleFillDemoAddress = () => {
-    setAddressForm({
-      fullName: 'Rahul Sharma',
-      phone: '9876543210',
-      alternatePhone: '9820012345',
-      pincode: '400050',
-      addressLine1: 'Flat 402, Sea Breeze Apts, Hill Road',
-      addressLine2: 'Near Mehboob Studio, Bandra West',
-      landmark: 'Opposite Costa Coffee',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      addressType: 'Home',
-      isDefault: true
-    });
-  };
 
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
@@ -366,58 +378,112 @@ export default function CheckoutClient() {
 
       {/* Checkout Progress Stepper */}
       <div className="bg-white border-b border-[#E6E2DA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4">
-          <div className="flex items-center justify-center gap-2 sm:gap-6 text-xs font-semibold">
-            
+        <div className="max-w-7xl mx-auto px-3 sm:px-8 py-3 sm:py-4">
+          <div className="flex items-center justify-center gap-1.5 sm:gap-6 text-[11px] sm:text-xs font-semibold">
             <button
               onClick={() => setActiveStep(1)}
-              className={`flex items-center gap-2 cursor-pointer ${
+              className={`flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
                 activeStep === 1 ? 'text-[#111111] font-bold' : 'text-[#5C5954]'
               }`}
             >
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+              <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-bold ${
                 activeStep >= 1 ? 'bg-[#111111] text-white' : 'bg-[#F1EFEA] text-[#5C5954]'
               }`}>
                 1
               </span>
-              <span>Delivery Address</span>
+              <span className="sm:hidden">Address</span>
+              <span className="hidden sm:inline">Delivery Address</span>
             </button>
 
-            <ChevronRight className="w-4 h-4 text-[#D5CFC4]" />
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D5CFC4] shrink-0" />
 
             <button
               onClick={() => (activeStep > 2 ? setActiveStep(2) : null)}
-              className={`flex items-center gap-2 ${
+              className={`flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${
                 activeStep === 2 ? 'text-[#111111] font-bold' : activeStep > 2 ? 'text-[#5C5954] cursor-pointer' : 'text-[#8E8980]'
               }`}
             >
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+              <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-bold ${
                 activeStep >= 2 ? 'bg-[#C81E25] text-white' : 'bg-[#F1EFEA] text-[#8E8980]'
               }`}>
                 2
               </span>
-              <span>Discreet Preferences</span>
+              <span className="sm:hidden">Privacy</span>
+              <span className="hidden sm:inline">Discreet Preferences</span>
             </button>
 
-            <ChevronRight className="w-4 h-4 text-[#D5CFC4]" />
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D5CFC4] shrink-0" />
 
-            <div className={`flex items-center gap-2 ${
+            <div className={`flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${
               activeStep === 3 ? 'text-[#C81E25] font-bold' : 'text-[#8E8980]'
             }`}>
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+              <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-bold ${
                 activeStep === 3 ? 'bg-[#C81E25] text-white' : 'bg-[#F1EFEA] text-[#8E8980]'
               }`}>
                 3
               </span>
-              <span>Payment &amp; Confirm</span>
+              <span className="sm:hidden">Pay</span>
+              <span className="hidden sm:inline">Payment &amp; Confirm</span>
             </div>
-
           </div>
         </div>
       </div>
 
+      {/* Collapsible Mobile Order Summary Bar */}
+      <div className="lg:hidden bg-[#F1EFEA]/70 border-b border-[#E6E2DA]">
+        <div className="max-w-7xl mx-auto px-4">
+          <button
+            type="button"
+            onClick={() => setMobileSummaryOpen((prev) => !prev)}
+            className="w-full py-3 flex items-center justify-between gap-2 text-xs cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-2 font-semibold text-[#111111]">
+              <ShoppingBag className="w-4 h-4 text-[#C81E25]" />
+              <span>
+                {mobileSummaryOpen ? 'Hide' : 'Show'} Order Summary ({cart.reduce((s, i) => s + i.quantity, 0)})
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#5C5954] transition-transform duration-200 ${
+                  mobileSummaryOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </span>
+            <span className="font-bold text-sm text-[#111111]">
+              ₹{payableTotal.toLocaleString('en-IN')}
+            </span>
+          </button>
+
+          {mobileSummaryOpen && (
+            <div className="pb-4 space-y-2.5 border-t border-[#E6E2DA] pt-3">
+              {cart.map((item) => (
+                <div
+                  key={`${item.product.id}-${item.selectedPack.packSize}`}
+                  className="flex items-center justify-between gap-2 text-xs bg-white p-2.5 rounded-xl border border-[#E6E2DA]"
+                >
+                  <div className="min-w-0">
+                    <p className="font-bold text-[#111111] truncate">{item.product.name}</p>
+                    <p className="text-[10px] text-[#5C5954]">
+                      {item.selectedPack.label} &bull; Qty {item.quantity}
+                    </p>
+                  </div>
+                  <span className="font-bold text-[#111111] shrink-0">
+                    ₹{(item.selectedPack.price * item.quantity).toLocaleString('en-IN')}
+                  </span>
+                </div>
+              ))}
+              {prepaidDiscount > 0 && (
+                <div className="flex justify-between text-[11px] font-semibold text-[#1F5E43] px-1">
+                  <span>Prepaid Instant Savings (5% OFF)</span>
+                  <span>-₹{prepaidDiscount.toLocaleString('en-IN')}</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Main Checkout Area */}
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full">
+      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-24 sm:py-12 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Multi-Step Flow */}
@@ -434,17 +500,6 @@ export default function CheckoutClient() {
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5 font-medium">Where should we deliver your unmarked parcel?</p>
                   </div>
-
-                  {!user && (
-                    <button
-                      type="button"
-                      onClick={demoLogin}
-                      className="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0A0A0A] border border-slate-200/80 text-[11px] font-black flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
-                    >
-                      <Zap className="w-3 h-3 fill-current text-[#EB1B23]" />
-                      Sign In Demo Account
-                    </button>
-                  )}
                 </div>
 
                 {/* If user has saved addresses, display them */}
@@ -527,15 +582,8 @@ export default function CheckoutClient() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between">
+                    <div>
                       <span className="text-xs font-bold text-slate-600">Enter delivery details:</span>
-                      <button
-                        type="button"
-                        onClick={handleFillDemoAddress}
-                        className="text-xs font-black text-[#0A0A0A] bg-slate-100 px-3 py-1 rounded-full border border-slate-200/90 hover:bg-slate-200 cursor-pointer shadow-2xs"
-                      >
-                        ⚡ Auto-fill Sample Address
-                      </button>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -559,6 +607,7 @@ export default function CheckoutClient() {
                           </span>
                           <input
                             type="tel"
+                            inputMode="numeric"
                             required
                             pattern="[0-9]{10}"
                             maxLength={10}
@@ -659,13 +708,17 @@ export default function CheckoutClient() {
                         <label className="block text-xs font-bold text-slate-700 mb-1">PIN Code *</label>
                         <input
                           type="text"
+                          inputMode="numeric"
                           required
                           maxLength={6}
                           placeholder="400050"
                           value={addressForm.pincode}
-                          onChange={(e) => setAddressForm({ ...addressForm, pincode: e.target.value.replace(/\D/g, '') })}
+                          onChange={(e) => handlePincodeChange(e.target.value)}
                           className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-bold shadow-2xs"
                         />
+                        {pinLookupMsg && (
+                          <p className="text-[10px] font-semibold text-[#1F5E43] mt-1">{pinLookupMsg}</p>
+                        )}
                       </div>
 
                       <div>
@@ -1003,10 +1056,40 @@ export default function CheckoutClient() {
                   {paymentMethod === 'UPI' && (
                     <div className="space-y-3 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-black text-[#0A0A0A]">Pay via Instant UPI</span>
-                        <span className="text-[10px] font-bold text-[#EB1B23] bg-[#EB1B23]/10 px-2 py-0.5 rounded-md border border-[#EB1B23]/20">
+                        <span className="font-bold text-[#111111]">Pay via Instant UPI</span>
+                        <span className="text-[10px] font-bold text-[#1F5E43] bg-[#1F5E43]/10 px-2 py-0.5 rounded-md border border-[#1F5E43]/20">
                           ⚡ 1-Tap Checkout
                         </span>
+                      </div>
+                      <div className="grid grid-cols-4 gap-2">
+                        {(['GPay', 'PhonePe', 'Paytm', 'BHIM'] as const).map((app) => (
+                          <button
+                            key={app}
+                            type="button"
+                            onClick={() => {
+                              setUpiApp(app);
+                              const suffix =
+                                app === 'GPay'
+                                  ? '@okicici'
+                                  : app === 'PhonePe'
+                                  ? '@ybl'
+                                  : app === 'Paytm'
+                                  ? '@paytm'
+                                  : '@upi';
+                              setUpiId((prev) => {
+                                const handle = (prev || 'user').split('@')[0] || 'user';
+                                return `${handle}${suffix}`;
+                              });
+                            }}
+                            className={`py-2 px-2 rounded-xl border text-[11px] font-bold cursor-pointer transition-colors ${
+                              upiApp === app
+                                ? 'bg-[#111111] text-white border-[#111111]'
+                                : 'bg-white text-[#111111] border-[#E6E2DA] hover:border-[#111111]'
+                            }`}
+                          >
+                            {app}
+                          </button>
+                        ))}
                       </div>
                       <div className="flex gap-2">
                         <input
@@ -1295,6 +1378,61 @@ export default function CheckoutClient() {
 
         </div>
       </main>
+
+      {/* Sticky Mobile Bottom Action Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E6E2DA] px-4 py-2.5 flex items-center justify-between gap-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div className="shrink-0">
+          <p className="text-[10px] text-[#5C5954] font-medium">
+            {isPrepaid ? 'Prepaid Total' : 'COD Total'}
+          </p>
+          <p className="text-base font-bold text-[#111111] leading-tight">
+            ₹{payableTotal.toLocaleString('en-IN')}
+          </p>
+        </div>
+
+        {activeStep === 1 && (
+          <button
+            type="button"
+            onClick={() => {
+              if (isAddingNewAddress && (!addressForm.fullName || !addressForm.phone || !addressForm.addressLine1 || !addressForm.pincode)) {
+                alert('Please fill out all required address fields.');
+                return;
+              }
+              setActiveStep(2);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex-1 max-w-[220px] py-3 px-4 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+          >
+            <span>Continue to Privacy</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
+
+        {activeStep === 2 && (
+          <button
+            type="button"
+            onClick={handleProceedToStep3}
+            className="flex-1 max-w-[220px] py-3 px-4 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+          >
+            <span>Continue to Pay</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
+
+        {activeStep === 3 && (
+          <button
+            type="button"
+            disabled={isSubmitting}
+            onClick={handlePlaceOrder}
+            className="flex-1 max-w-[230px] py-3 px-4 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+          >
+            <ShieldCheck className="w-4 h-4 shrink-0" />
+            <span>
+              {isSubmitting ? 'Placing...' : `Pay ₹${payableTotal.toLocaleString('en-IN')}`}
+            </span>
+          </button>
+        )}
+      </div>
 
       <AeroFooter />
     </div>

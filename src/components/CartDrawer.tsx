@@ -160,8 +160,8 @@ export default function CartDrawer(props: CartDrawerProps) {
       />
 
       {/* Drawer Container */}
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
-        <div className="w-screen max-w-md bg-[#F8F7F4] border-l border-[#E6E2DA] shadow-2xl flex flex-col justify-between text-[#111111]">
+      <div className="fixed inset-y-0 right-0 w-full sm:max-w-md flex">
+        <div className="w-full h-full bg-[#F8F7F4] sm:border-l border-[#E6E2DA] shadow-2xl flex flex-col justify-between text-[#111111] overflow-hidden">
           {/* Header */}
           <div className="px-4 sm:px-5 py-3.5 border-b border-[#E6E2DA] flex items-center justify-between bg-white">
             <div className="flex items-center gap-2">

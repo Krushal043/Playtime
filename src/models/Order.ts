@@ -30,13 +30,28 @@ export interface IOrder extends Document {
     promoCode?: string;
   };
   paymentMethod: 'COD' | 'UPI' | 'CARD';
-  paymentStatus: 'pending' | 'paid' | 'failed';
-  fulfillmentStatus: 'pending' | 'confirmed' | 'dispatched' | 'in_transit' | 'delivered' | 'cancelled';
+  paymentStatus: 'pending' | 'paid' | 'failed' | 'refunded';
+  fulfillmentStatus:
+    | 'pending'
+    | 'confirmed'
+    | 'dispatched'
+    | 'in_transit'
+    | 'delivered'
+    | 'cancelled'
+    | 'return_requested'
+    | 'returned'
+    | 'rto';
   tracking?: {
     courierPartner?: string;
     trackingNumber?: string;
     dispatchedAt?: Date;
     deliveredAt?: Date;
+  };
+  returnInfo?: {
+    reason?: string;
+    requestedAt?: Date;
+    refundStatus?: 'none' | 'pending' | 'processed' | 'rejected';
+    refundAmount?: number;
   };
   notes?: string;
   createdAt: Date;
@@ -77,10 +92,20 @@ const OrderSchema = new Schema<IOrder>(
       promoCode: { type: String },
     },
     paymentMethod: { type: String, enum: ['COD', 'UPI', 'CARD'], default: 'COD' },
-    paymentStatus: { type: String, enum: ['pending', 'paid', 'failed'], default: 'pending' },
+    paymentStatus: { type: String, enum: ['pending', 'paid', 'failed', 'refunded'], default: 'pending' },
     fulfillmentStatus: {
       type: String,
-      enum: ['pending', 'confirmed', 'dispatched', 'in_transit', 'delivered', 'cancelled'],
+      enum: [
+        'pending',
+        'confirmed',
+        'dispatched',
+        'in_transit',
+        'delivered',
+        'cancelled',
+        'return_requested',
+        'returned',
+        'rto',
+      ],
       default: 'pending',
     },
     tracking: {
@@ -88,6 +113,16 @@ const OrderSchema = new Schema<IOrder>(
       trackingNumber: { type: String },
       dispatchedAt: { type: Date },
       deliveredAt: { type: Date },
+    },
+    returnInfo: {
+      reason: { type: String },
+      requestedAt: { type: Date },
+      refundStatus: {
+        type: String,
+        enum: ['none', 'pending', 'processed', 'rejected'],
+        default: 'none',
+      },
+      refundAmount: { type: Number, default: 0 },
     },
     notes: { type: String },
   },

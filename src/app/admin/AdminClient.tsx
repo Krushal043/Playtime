@@ -31,11 +31,13 @@ import {
   Video,
   Film,
   Play,
-  UploadCloud
+  UploadCloud,
+  RotateCcw
 } from 'lucide-react';
 import CloudinaryMediaUpload from '@/components/admin/CloudinaryMediaUpload';
 import CloudinaryMultiImageUpload from '@/components/admin/CloudinaryMultiImageUpload';
 import CloudinaryMediaManager from '@/components/admin/CloudinaryMediaManager';
+import TurnstileCaptcha from '@/components/TurnstileCaptcha';
 import { DEFAULT_NAV_MENUS } from '@/types/cms';
 
 interface ProductItem {
@@ -102,6 +104,12 @@ interface OrderItem {
     courierPartner?: string;
     trackingNumber?: string;
   };
+  returnInfo?: {
+    reason?: string;
+    requestedAt?: string;
+    refundStatus?: 'none' | 'pending' | 'processed' | 'rejected';
+    refundAmount?: number;
+  };
   createdAt: string;
 }
 
@@ -121,9 +129,10 @@ export default function AdminClient() {
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [adminTurnstileToken, setAdminTurnstileToken] = useState('');
 
   // Active navigation tab
-  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'coupons' | 'cms' | 'videos' | 'media' | 'database'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'returns' | 'coupons' | 'cms' | 'videos' | 'media' | 'database'>('overview');
 
   // Data states
   const [loading, setLoading] = useState(false);
@@ -152,10 +161,10 @@ export default function AdminClient() {
     timeline_steps: [],
     standards_grid: [],
     footer_config: {
-      email: 'care@playtime.in',
-      phone: '+91 800-PLAYTIME',
+      email: 'care@raftaar.in',
+      phone: '+91 800-RAFTAAR',
       workingHours: 'Daily 9:00 AM - 9:00 PM',
-      companyName: 'Playtime Botanical Labs',
+      companyName: 'Raftaar Ayurvedic Labs',
       companyAddress: 'Mumbai, MH, India',
       discreetNotice: 'All orders are packed in unmarked plain cartons with no product descriptions or brand identifiers.',
     },
@@ -218,6 +227,8 @@ export default function AdminClient() {
   const [courierPartner, setCourierPartner] = useState('BlueDart Air');
   const [trackingNumber, setTrackingNumber] = useState('');
   const [newStatus, setNewStatus] = useState('dispatched');
+  const [returnReasonInput, setReturnReasonInput] = useState('');
+  const [refundStatusInput, setRefundStatusInput] = useState<'none' | 'pending' | 'processed' | 'rejected'>('pending');
 
   // Toast / feedback message
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -306,7 +317,11 @@ export default function AdminClient() {
       const res = await fetch('/api/admin/auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
+        body: JSON.stringify({
+          email: loginEmail,
+          password: loginPassword,
+          turnstileToken: adminTurnstileToken || undefined,
+        }),
       });
       const data = await res.json();
       if (data.success) {
@@ -430,18 +445,33 @@ export default function AdminClient() {
     e.preventDefault();
     if (!fulfillmentModalOrder) return;
 
+    const isReturnState = ['return_requested', 'returned', 'rto'].includes(newStatus);
+    const payload: Record<string, any> = {
+      orderId: fulfillmentModalOrder.orderId,
+      fulfillmentStatus: newStatus,
+      tracking: {
+        courierPartner,
+        trackingNumber: trackingNumber || `AWB-${Math.floor(100000 + Math.random() * 900000)}`,
+      },
+    };
+
+    if (isReturnState) {
+      payload.returnInfo = {
+        reason: returnReasonInput || fulfillmentModalOrder.returnInfo?.reason || 'Customer Return / RTO',
+        requestedAt: fulfillmentModalOrder.returnInfo?.requestedAt || new Date().toISOString(),
+        refundStatus: refundStatusInput,
+        refundAmount: fulfillmentModalOrder.pricing?.totalAmount || 0,
+      };
+      if (refundStatusInput === 'processed') {
+        payload.paymentStatus = 'refunded';
+      }
+    }
+
     try {
       const res = await fetch('/api/admin/orders', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderId: fulfillmentModalOrder.orderId,
-          fulfillmentStatus: newStatus,
-          tracking: {
-            courierPartner,
-            trackingNumber: trackingNumber || `AWB-${Math.floor(100000 + Math.random() * 900000)}`,
-          },
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (data.success) {
@@ -608,20 +638,20 @@ export default function AdminClient() {
   // 2. Unauthenticated Login Screen
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-radial from-[#0A0A0A] via-[#C4121A] to-[#0A0A0A] flex items-center justify-center p-4">
-        <div className="relative w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl border border-[#EB1B23]/30 overflow-hidden">
+      <div className="min-h-screen bg-[#F8F7F4] flex items-center justify-center p-4">
+        <div className="relative w-full max-w-md bg-white rounded-3xl p-8 shadow-xl border border-[#E6E2DA] overflow-hidden">
           
           {/* Top Logo */}
           <div className="text-center mb-6">
-            <div className="inline-block bg-[#0A0A0A] p-3 rounded-2xl shadow-md border border-[#EB1B23]/40 mb-3">
+            <div className="inline-block bg-[#111111] p-3 rounded-2xl shadow-sm mb-3">
               <Image src="/logo.svg" alt="Raftaar Admin" width={110} height={45} className="object-contain" priority />
             </div>
-            <h1 className="text-2xl font-black text-[#0A0A0A] tracking-tight">Raftaar Command Center</h1>
-            <p className="text-xs text-slate-500 font-medium mt-1">Authorized Operations &amp; Database Desk</p>
+            <h1 className="text-2xl font-bold text-[#111111] tracking-tight">Raftaar Command Center</h1>
+            <p className="text-xs text-[#5C5954] font-medium mt-1">Authorized Operations &amp; Database Desk</p>
           </div>
 
           {loginError && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-[#EB1B23] text-xs font-bold flex items-center gap-2">
+            <div className="mb-4 p-3 rounded-xl bg-[#C81E25]/10 border border-[#C81E25]/25 text-[#C81E25] text-xs font-bold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{loginError}</span>
             </div>
@@ -629,69 +659,39 @@ export default function AdminClient() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Admin Email</label>
+              <label className="block text-xs font-bold text-[#111111] mb-1">Admin Email</label>
               <input
                 type="email"
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0A0A0A] font-bold focus:outline-none focus:border-[#EB1B23]"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E6E2DA] text-xs text-[#111111] font-semibold focus:outline-none focus:border-[#111111]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Secret Access Key / Password</label>
+              <label className="block text-xs font-bold text-[#111111] mb-1">Secret Access Key / Password</label>
               <input
                 type="password"
                 required
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-[#0A0A0A] font-mono focus:outline-none focus:border-[#EB1B23]"
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E6E2DA] text-xs text-[#111111] font-mono focus:outline-none focus:border-[#111111]"
               />
             </div>
+
+            <TurnstileCaptcha
+              onVerify={(token) => setAdminTurnstileToken(token)}
+              onExpire={() => setAdminTurnstileToken('')}
+            />
 
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A0A0A] via-[#EB1B23] to-[#EB1B23] text-white text-xs font-black tracking-widest uppercase shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
+              className="w-full py-3 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:opacity-50"
             >
               {isLoggingIn ? 'AUTHENTICATING...' : 'ENTER ADMIN PORTAL'}
             </button>
-
-            {/* Fast 1-Click Admin Access (development only) */}
-            {process.env.NODE_ENV !== 'production' && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={async () => {
-                    setIsLoggingIn(true);
-                    setLoginError('');
-                    try {
-                      const res = await fetch('/api/admin/auth', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ fastLogin: true }),
-                      });
-                      const data = await res.json();
-                      if (data.success) {
-                        setIsAuthenticated(true);
-                        showToast('Logged in via Fast Admin Access!');
-                      } else {
-                        setLoginError(data.message || 'Fast login failed');
-                      }
-                    } catch {
-                      setLoginError('Server error during fast login');
-                    } finally {
-                      setIsLoggingIn(false);
-                    }
-                  }}
-                  className="w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-[#0A0A0A] text-xs font-black flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 shadow-xs"
-                >
-                  <Zap className="w-4 h-4 text-amber-600 fill-amber-500 shrink-0" />
-                  <span>⚡ FAST ADMIN 1-CLICK LOGIN</span>
-                </button>
-              </div>
-            )}
           </form>
 
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-medium">
@@ -726,7 +726,7 @@ export default function AdminClient() {
           <div className="p-5 border-b border-white/10">
             <Link href="/" target="_blank" className="flex items-center gap-2">
               <div className="bg-white rounded-xl p-1.5 w-32 shadow-xs">
-                <Image src="/logo.svg" alt="Playtime" width={110} height={40} className="object-contain" priority />
+                <Image src="/logo.svg" alt="Raftaar" width={110} height={40} className="object-contain" priority />
               </div>
             </Link>
             <div className="mt-3 flex items-center justify-between">
@@ -771,6 +771,23 @@ export default function AdminClient() {
             >
               <ShoppingBag className="w-4 h-4" />
               <span>Orders &amp; Dispatch</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('returns')}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'returns' ? 'bg-gradient-to-r from-[#EB1B23] to-[#EB1B23] text-white shadow-md' : 'text-slate-300 hover:bg-white/5'
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <RotateCcw className="w-4 h-4" />
+                <span>Returns &amp; RTO</span>
+              </span>
+              {orders.filter((o) => ['return_requested', 'returned', 'rto'].includes(o.fulfillmentStatus)).length > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-amber-500 text-[#111111] text-[10px] font-black">
+                  {orders.filter((o) => ['return_requested', 'returned', 'rto'].includes(o.fulfillmentStatus)).length}
+                </span>
+              )}
             </button>
 
             <button
@@ -872,12 +889,12 @@ export default function AdminClient() {
             </button>
 
             <div className="flex items-center gap-2 pl-3 border-l border-slate-200">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EB1B23] to-[#EB1B23] text-white font-black text-xs flex items-center justify-center shadow-xs">
-                PA
+              <div className="w-8 h-8 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center shadow-xs">
+                RA
               </div>
               <div className="hidden sm:block text-left text-xs">
-                <p className="font-bold text-[#0A0A0A] leading-none">Super Admin</p>
-                <p className="text-[10px] text-slate-400">admin@playtime.in</p>
+                <p className="font-bold text-[#111111] leading-none">Raftaar Admin</p>
+                <p className="text-[10px] text-[#5C5954]">raftaar.support@gmail.com</p>
               </div>
             </div>
           </div>
@@ -1081,6 +1098,45 @@ export default function AdminClient() {
               </div>
             </div>
 
+            {/* Most Viewed Formulations Analytics */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-[#111111]">Most Viewed Formulations</h3>
+                  <p className="text-xs text-slate-500">Top products ranked by live customer views</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('products')}
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#111111] cursor-pointer"
+                >
+                  Manage Products &rarr;
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                {[...products]
+                  .sort((a: any, b: any) => (b.viewCount || 0) - (a.viewCount || 0))
+                  .slice(0, 5)
+                  .map((p: any, i: number) => (
+                    <div
+                      key={p.id}
+                      className="p-3 rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] flex flex-col justify-between gap-2"
+                    >
+                      <div className="flex items-center justify-between text-[10px] font-bold">
+                        <span className="text-[#C81E25]">#{i + 1}</span>
+                        <span className="inline-flex items-center gap-1 text-[#111111] bg-white px-2 py-0.5 rounded-full border border-[#E6E2DA]">
+                          <Eye className="w-3 h-3" />
+                          {(p.viewCount || 0).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                      <p className="text-xs font-bold text-[#111111] line-clamp-1">{p.name}</p>
+                      <p className="text-[11px] text-[#5C5954]">₹{p.basePrice.toLocaleString('en-IN')}</p>
+                    </div>
+                  ))}
+              </div>
+            </div>
+
           </div>
         )}
 
@@ -1118,7 +1174,9 @@ export default function AdminClient() {
                     <tr>
                       <th className="py-3 px-4">Product</th>
                       <th className="py-3 px-4">Category</th>
+                      <th className="py-3 px-4">Badges</th>
                       <th className="py-3 px-4">Base Price</th>
+                      <th className="py-3 px-4">Views</th>
                       <th className="py-3 px-4">Rating</th>
                       <th className="py-3 px-4">In Stock</th>
                       <th className="py-3 px-4 text-right">Actions</th>
@@ -1143,6 +1201,25 @@ export default function AdminClient() {
                               {product.category}
                             </span>
                           </td>
+                          <td className="py-3.5 px-4">
+                            <div className="flex flex-wrap gap-1">
+                              {(product as any).isBestseller && (
+                                <span className="px-2 py-0.5 rounded-full bg-[#111111] text-white text-[9px] font-bold uppercase">
+                                  Bestseller
+                                </span>
+                              )}
+                              {(product as any).isNewArrival && (
+                                <span className="px-2 py-0.5 rounded-full bg-[#1F5E43] text-white text-[9px] font-bold uppercase">
+                                  New Arrival
+                                </span>
+                              )}
+                              {(product as any).coverVideo && (
+                                <span className="px-2 py-0.5 rounded-full bg-[#C81E25]/10 text-[#C81E25] text-[9px] font-bold uppercase">
+                                  Video Cover
+                                </span>
+                              )}
+                            </div>
+                          </td>
                           <td className="py-3.5 px-4 font-black text-[#050505]">
                             ₹{product.basePrice.toLocaleString('en-IN')}
                             {product.originalPrice && (
@@ -1150,6 +1227,9 @@ export default function AdminClient() {
                                 ₹{product.originalPrice}
                               </span>
                             )}
+                          </td>
+                          <td className="py-3.5 px-4 text-xs font-bold text-[#111111]">
+                            {((product as any).viewCount || 0).toLocaleString('en-IN')}
                           </td>
                           <td className="py-3.5 px-4 text-amber-500 font-bold">
                             ★ {product.rating} <span className="text-slate-400 text-[10px]">({product.reviewsCount})</span>
@@ -1187,6 +1267,45 @@ export default function AdminClient() {
               </div>
             </div>
 
+            {/* Most Viewed Formulations Analytics */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-[#111111]">Most Viewed Formulations</h3>
+                  <p className="text-xs text-slate-500">Top products ranked by live customer views</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('products')}
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#111111] cursor-pointer"
+                >
+                  Manage Products &rarr;
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                {[...products]
+                  .sort((a: any, b: any) => (b.viewCount || 0) - (a.viewCount || 0))
+                  .slice(0, 5)
+                  .map((p: any, i: number) => (
+                    <div
+                      key={p.id}
+                      className="p-3 rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] flex flex-col justify-between gap-2"
+                    >
+                      <div className="flex items-center justify-between text-[10px] font-bold">
+                        <span className="text-[#C81E25]">#{i + 1}</span>
+                        <span className="inline-flex items-center gap-1 text-[#111111] bg-white px-2 py-0.5 rounded-full border border-[#E6E2DA]">
+                          <Eye className="w-3 h-3" />
+                          {(p.viewCount || 0).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                      <p className="text-xs font-bold text-[#111111] line-clamp-1">{p.name}</p>
+                      <p className="text-[11px] text-[#5C5954]">₹{p.basePrice.toLocaleString('en-IN')}</p>
+                    </div>
+                  ))}
+              </div>
+            </div>
+
           </div>
         )}
 
@@ -1197,7 +1316,7 @@ export default function AdminClient() {
             {/* Filters Row */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                {['all', 'pending', 'confirmed', 'dispatched', 'in_transit', 'delivered'].map((st) => (
+                {['all', 'pending', 'confirmed', 'dispatched', 'in_transit', 'delivered', 'return_requested', 'returned', 'rto'].map((st) => (
                   <button
                     key={st}
                     onClick={() => {
@@ -1308,6 +1427,160 @@ export default function AdminClient() {
               </div>
             </div>
 
+            {/* Most Viewed Formulations Analytics */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-[#111111]">Most Viewed Formulations</h3>
+                  <p className="text-xs text-slate-500">Top products ranked by live customer views</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('products')}
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#111111] cursor-pointer"
+                >
+                  Manage Products &rarr;
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                {[...products]
+                  .sort((a: any, b: any) => (b.viewCount || 0) - (a.viewCount || 0))
+                  .slice(0, 5)
+                  .map((p: any, i: number) => (
+                    <div
+                      key={p.id}
+                      className="p-3 rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] flex flex-col justify-between gap-2"
+                    >
+                      <div className="flex items-center justify-between text-[10px] font-bold">
+                        <span className="text-[#C81E25]">#{i + 1}</span>
+                        <span className="inline-flex items-center gap-1 text-[#111111] bg-white px-2 py-0.5 rounded-full border border-[#E6E2DA]">
+                          <Eye className="w-3 h-3" />
+                          {(p.viewCount || 0).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                      <p className="text-xs font-bold text-[#111111] line-clamp-1">{p.name}</p>
+                      <p className="text-[11px] text-[#5C5954]">₹{p.basePrice.toLocaleString('en-IN')}</p>
+                    </div>
+                  ))}
+              </div>
+            </div>
+
+          </div>
+        )}
+
+        {/* TAB 3B: RETURNS & RTO DESK */}
+        {activeTab === 'returns' && (
+          <div className="p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-lg font-bold text-[#111111]">Returns &amp; RTO Management</h3>
+                <p className="text-xs text-[#5C5954]">
+                  Track customer return requests, RTO parcels, and refund status.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('orders')}
+                className="px-4 py-2 rounded-xl bg-white border border-[#E6E2DA] text-xs font-bold text-[#111111] hover:border-[#111111] cursor-pointer w-fit"
+              >
+                &larr; All Orders
+              </button>
+            </div>
+
+            {(() => {
+              const returnOrders = orders.filter((o) =>
+                ['return_requested', 'returned', 'rto'].includes(o.fulfillmentStatus)
+              );
+
+              if (returnOrders.length === 0) {
+                return (
+                  <div className="bg-white rounded-2xl border border-[#E6E2DA] p-12 text-center space-y-2">
+                    <RotateCcw className="w-8 h-8 text-[#8E8980] mx-auto" />
+                    <p className="text-sm font-bold text-[#111111]">No Return or RTO Orders Yet</p>
+                    <p className="text-xs text-[#5C5954] max-w-md mx-auto">
+                      Orders marked as Return Requested, Returned, or RTO from Dispatch Desk will appear here automatically.
+                    </p>
+                  </div>
+                );
+              }
+
+              return (
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 border-b border-slate-100 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
+                        <tr>
+                          <th className="py-3 px-4">Order ID</th>
+                          <th className="py-3 px-4">Customer</th>
+                          <th className="py-3 px-4">Reason</th>
+                          <th className="py-3 px-4">Amount</th>
+                          <th className="py-3 px-4">Return Status</th>
+                          <th className="py-3 px-4">Refund</th>
+                          <th className="py-3 px-4 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 font-medium">
+                        {returnOrders.map((order) => (
+                          <tr key={order.orderId} className="hover:bg-slate-50/60">
+                            <td className="py-3.5 px-4 font-mono font-bold text-[#111111]">
+                              {order.orderId}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <p className="font-bold text-[#111111]">{order.customer.name}</p>
+                              <p className="text-[10px] text-[#5C5954]">{order.customer.phone}</p>
+                            </td>
+                            <td className="py-3.5 px-4 text-xs text-[#5C5954] max-w-[200px] truncate">
+                              {order.returnInfo?.reason || 'RTO / Undelivered'}
+                            </td>
+                            <td className="py-3.5 px-4 font-bold text-[#111111]">
+                              ₹{(order.pricing?.totalAmount || 0).toLocaleString('en-IN')}
+                              <span className="block text-[10px] font-normal text-[#5C5954]">
+                                {order.paymentMethod}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase">
+                                {order.fulfillmentStatus.replace('_', ' ')}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                                  order.returnInfo?.refundStatus === 'processed'
+                                    ? 'bg-[#1F5E43]/15 text-[#1F5E43]'
+                                    : order.returnInfo?.refundStatus === 'rejected'
+                                    ? 'bg-[#C81E25]/15 text-[#C81E25]'
+                                    : 'bg-slate-100 text-slate-700'
+                                }`}
+                              >
+                                {order.returnInfo?.refundStatus || 'pending'}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4 text-right space-x-1.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setFulfillmentModalOrder(order);
+                                  setNewStatus(order.fulfillmentStatus);
+                                  setCourierPartner(order.tracking?.courierPartner || 'BlueDart Air');
+                                  setTrackingNumber(order.tracking?.trackingNumber || '');
+                                  setReturnReasonInput(order.returnInfo?.reason || '');
+                                  setRefundStatusInput(order.returnInfo?.refundStatus || 'pending');
+                                }}
+                                className="px-3 py-1.5 rounded-xl bg-[#111111] hover:bg-[#C81E25] text-white text-[11px] font-bold cursor-pointer transition-colors"
+                              >
+                                Manage
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         )}
 
@@ -2544,6 +2817,15 @@ export default function AdminClient() {
                   />
                   <span>New Arrival Badge</span>
                 </label>
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean((editingProduct as any).coverVideo)}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, coverVideo: e.target.checked } as any)}
+                    className="rounded border-slate-300"
+                  />
+                  <span>Use Video as Card Cover</span>
+                </label>
               </div>
 
               <CloudinaryMediaUpload
@@ -2698,6 +2980,15 @@ export default function AdminClient() {
                   />
                   <span>New Arrival Badge</span>
                 </label>
+                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean((newProductData as any).coverVideo)}
+                    onChange={(e) => setNewProductData({ ...newProductData, coverVideo: e.target.checked })}
+                    className="rounded border-slate-300"
+                  />
+                  <span>Use Video as Card Cover</span>
+                </label>
               </div>
 
               <CloudinaryMediaUpload
@@ -2788,8 +3079,43 @@ export default function AdminClient() {
                   <option value="in_transit">In Transit</option>
                   <option value="delivered">Delivered</option>
                   <option value="cancelled">Cancelled</option>
+                  <option value="return_requested">Return Requested</option>
+                  <option value="returned">Returned (Received)</option>
+                  <option value="rto">RTO (Return to Origin)</option>
                 </select>
               </div>
+
+              {['return_requested', 'returned', 'rto'].includes(newStatus) && (
+                <div className="p-3.5 rounded-2xl bg-[#F8F7F4] border border-[#E6E2DA] space-y-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">
+                      Return / RTO Reason
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Customer unreachable / Wrong pack"
+                      value={returnReasonInput}
+                      onChange={(e) => setReturnReasonInput(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border border-[#E6E2DA] bg-white text-xs font-medium"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">
+                      Refund Status
+                    </label>
+                    <select
+                      value={refundStatusInput}
+                      onChange={(e) => setRefundStatusInput(e.target.value as any)}
+                      className="w-full px-3 py-2 rounded-xl border border-[#E6E2DA] bg-white text-xs font-bold"
+                    >
+                      <option value="none">N/A (COD Unpaid)</option>
+                      <option value="pending">Refund Pending</option>
+                      <option value="processed">Refund Processed</option>
+                      <option value="rejected">Refund Rejected</option>
+                    </select>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Courier Partner</label>

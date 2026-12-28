@@ -29,7 +29,6 @@ export default function AccountClient() {
     user,
     orders,
     logout,
-    demoLogin,
     setIsAuthModalOpen,
     addAddress,
     deleteAddress,
@@ -97,15 +96,6 @@ export default function AccountClient() {
                 className="w-full py-3.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold tracking-wide cursor-pointer transition-colors"
               >
                 Sign In with Mobile OTP / Email &rarr;
-              </button>
-
-              <button
-                type="button"
-                onClick={demoLogin}
-                className="w-full py-3 rounded-full bg-[#F1EFEA] hover:bg-[#E6E2DA] text-[#111111] border border-[#D5CFC4] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
-              >
-                <Zap className="w-4 h-4 text-[#C81E25]" />
-                <span>Instant Demo Login (Rahul Sharma)</span>
               </button>
             </div>
           </div>

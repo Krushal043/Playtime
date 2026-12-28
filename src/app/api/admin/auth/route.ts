@@ -48,36 +48,42 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email, password, fastLogin, turnstileToken } = body;
+    // If ADMIN_ACCESS_KEY is configured, require valid gate cookie before login
+    const accessKey = process.env.ADMIN_ACCESS_KEY?.trim();
+    if (accessKey) {
+      const cookieStore = await cookies();
+      const gateCookie = cookieStore.get('raftaar_admin_gate')?.value;
+      if (!gateCookie || !timingSafeEqualStr(gateCookie, accessKey)) {
+        return NextResponse.json(
+          { success: false, message: 'Unauthorized admin gateway.' },
+          { status: 403 }
+        );
+      }
+    }
 
-    const allowFastDevLogin = !isProd && fastLogin === true;
+    const { email, password, turnstileToken } = body;
 
-    if (!allowFastDevLogin && (!email || !password)) {
+    if (!email || !password) {
       return NextResponse.json(
         { success: false, message: 'Email and password are required' },
         { status: 400 }
       );
     }
 
-    if (!allowFastDevLogin) {
-      const captchaCheck = await verifyTurnstileToken(turnstileToken, ip);
-      if (!captchaCheck.ok) {
-        return NextResponse.json(
-          { success: false, message: captchaCheck.error || 'Security check failed.' },
-          { status: 400 }
-        );
-      }
+    const captchaCheck = await verifyTurnstileToken(turnstileToken, ip);
+    if (!captchaCheck.ok) {
+      return NextResponse.json(
+        { success: false, message: captchaCheck.error || 'Security check failed.' },
+        { status: 400 }
+      );
     }
 
     // Constant-time credential verification
-    const isEmailValid =
-      allowFastDevLogin ||
-      timingSafeEqualStr(
-        String(email).toLowerCase().trim(),
-        ADMIN_EMAIL.toLowerCase().trim()
-      );
-    const isPasswordValid =
-      allowFastDevLogin || timingSafeEqualStr(String(password), ADMIN_PASSWORD);
+    const isEmailValid = timingSafeEqualStr(
+      String(email).toLowerCase().trim(),
+      ADMIN_EMAIL.toLowerCase().trim()
+    );
+    const isPasswordValid = timingSafeEqualStr(String(password), ADMIN_PASSWORD);
 
     if (isEmailValid && isPasswordValid) {
       // Generate cryptographically signed HMAC-SHA256 session token
