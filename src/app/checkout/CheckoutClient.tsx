@@ -9,6 +9,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Address, Order, OrderItem } from '@/types';
 import AeroNavbar from '@/components/AeroNavbar';
 import AeroFooter from '@/components/AeroFooter';
+import TurnstileCaptcha from '@/components/TurnstileCaptcha';
 import {
   ShieldCheck,
   EyeOff,
@@ -68,6 +69,15 @@ export default function CheckoutClient() {
   const [hideContentsFromPartner, setHideContentsFromPartner] = useState(true);
   const [customDeliveryNote, setCustomDeliveryNote] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [orderError, setOrderError] = useState<string | null>(null);
+  const [contactEmail, setContactEmail] = useState(user?.email || '');
+  const [otpInput, setOtpInput] = useState('');
+  const [otpToken, setOtpToken] = useState('');
+  const [emailVerifiedToken, setEmailVerifiedToken] = useState('');
+  const [otpStatus, setOtpStatus] = useState<{ text: string; error?: boolean } | null>(null);
+  const [otpSending, setOtpSending] = useState(false);
+  const [otpVerifying, setOtpVerifying] = useState(false);
 
   // Payment method
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'NetBanking' | 'COD'>('UPI');
@@ -152,8 +162,77 @@ export default function CheckoutClient() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isPrepaid = paymentMethod !== 'COD';
+  const potentialPrepaidDiscount =
+    subtotal > 0 ? Math.min(100, Math.max(25, Math.round(subtotal * 0.05))) : 0;
+  const prepaidDiscount = isPrepaid ? potentialPrepaidDiscount : 0;
+  const codFee = !isPrepaid && subtotal > 0 ? 49 : 0;
+  const payableTotal = Math.max(0, finalTotal - prepaidDiscount + codFee);
+  const totalPrepaidAdvantage = potentialPrepaidDiscount + 49;
+
+  const handleSendEmailOtp = async () => {
+    const email = contactEmail.trim().toLowerCase();
+    if (!email) {
+      setOtpStatus({ text: 'Please enter an email address first.', error: true });
+      return;
+    }
+    setOtpSending(true);
+    setOtpStatus(null);
+    try {
+      const res = await fetch('/api/auth/email-otp/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setOtpStatus({ text: data.message || 'Could not send OTP.', error: true });
+      } else {
+        setOtpToken(data.otpToken || '');
+        setOtpStatus({
+          text: data.devOtp
+            ? `OTP sent! (Dev preview code: ${data.devOtp})`
+            : '6-digit OTP sent to your email.',
+        });
+      }
+    } catch {
+      setOtpStatus({ text: 'Network error sending OTP.', error: true });
+    } finally {
+      setOtpSending(false);
+    }
+  };
+
+  const handleVerifyEmailOtp = async () => {
+    if (!otpInput.trim() || !otpToken) return;
+    setOtpVerifying(true);
+    setOtpStatus(null);
+    try {
+      const res = await fetch('/api/auth/email-otp/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: contactEmail.trim().toLowerCase(),
+          otp: otpInput.trim(),
+          otpToken,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setOtpStatus({ text: data.message || 'Invalid OTP.', error: true });
+      } else {
+        setEmailVerifiedToken(data.emailVerifiedToken || '');
+        setOtpStatus({ text: 'Email verified successfully.' });
+      }
+    } catch {
+      setOtpStatus({ text: 'Verification failed. Retry.', error: true });
+    } finally {
+      setOtpVerifying(false);
+    }
+  };
+
   const handlePlaceOrder = async () => {
     setIsSubmitting(true);
+    setOrderError(null);
 
     const shippingAddress = getEffectiveAddress();
     const orderId = `PT-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -177,10 +256,10 @@ export default function CheckoutClient() {
       paymentStatus: paymentMethod === 'COD' ? 'COD' : 'Paid',
       billingDescriptor: 'PT Logistics',
       subtotal,
-      discount,
+      discount: discount + prepaidDiscount,
       couponCode: promoCode || undefined,
-      shippingFee,
-      totalAmount: finalTotal,
+      shippingFee: shippingFee + codFee,
+      totalAmount: payableTotal,
       discreetDeliveryPreference: {
         unmarkedBox,
         discreteCallOnArrival,
@@ -202,7 +281,7 @@ export default function CheckoutClient() {
           customer: {
             name: shippingAddress.fullName,
             phone: shippingAddress.phone,
-            email: user?.email || '',
+            email: contactEmail.trim() || user?.email || '',
             address: `${shippingAddress.addressLine1} ${shippingAddress.addressLine2 || ''} ${shippingAddress.landmark || ''}`.trim(),
             city: shippingAddress.city,
             state: shippingAddress.state,
@@ -219,18 +298,26 @@ export default function CheckoutClient() {
           })),
           pricing: {
             subtotal,
-            discount,
-            shippingFee,
-            totalAmount: finalTotal,
+            discount: discount + prepaidDiscount,
+            shippingFee: shippingFee + codFee,
+            totalAmount: payableTotal,
             promoCode: promoCode || undefined,
           },
           paymentMethod,
           notes: customDeliveryNote || undefined,
           website_honeypot: honeypot || undefined,
+          turnstileToken: turnstileToken || undefined,
+          emailVerifiedToken: emailVerifiedToken || undefined,
         }),
       });
 
       const data = await res.json();
+      if (!res.ok || data?.success === false) {
+        setOrderError(data?.message || 'Unable to place order. Please check your details.');
+        setIsSubmitting(false);
+        return;
+      }
+
       const confirmedOrderId = data.orderId || orderId;
       const tokenQuery = data.accessToken ? `?token=${encodeURIComponent(data.accessToken)}` : '';
 
@@ -484,6 +571,89 @@ export default function CheckoutClient() {
                       </div>
                     </div>
 
+                    {/* Email + 6-Digit OTP Verification */}
+                    <div className="p-3.5 rounded-2xl bg-[#F8F7F4] border border-[#E6E2DA] space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="block text-xs font-bold text-[#111111]">
+                          Email for Order Updates (OTP Verified)
+                        </label>
+                        {emailVerifiedToken && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#1F5E43]/10 text-[#1F5E43] text-[10px] font-bold">
+                            ✓ Verified
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex gap-2">
+                        <input
+                          type="email"
+                          placeholder="you@gmail.com"
+                          value={contactEmail}
+                          disabled={Boolean(emailVerifiedToken)}
+                          onChange={(e) => {
+                            setContactEmail(e.target.value);
+                            setOtpToken('');
+                            setEmailVerifiedToken('');
+                          }}
+                          className="flex-1 px-3.5 py-2 rounded-xl border border-[#E6E2DA] bg-white text-[#111111] text-xs font-semibold focus:outline-none focus:border-[#111111] disabled:bg-[#F1EFEA]"
+                        />
+                        {!emailVerifiedToken ? (
+                          <button
+                            type="button"
+                            disabled={otpSending || !contactEmail.trim()}
+                            onClick={handleSendEmailOtp}
+                            className="px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold cursor-pointer disabled:opacity-50 transition-colors shrink-0"
+                          >
+                            {otpSending ? 'Sending...' : otpToken ? 'Resend OTP' : 'Send OTP'}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEmailVerifiedToken('');
+                              setOtpToken('');
+                              setOtpInput('');
+                              setOtpStatus(null);
+                            }}
+                            className="px-3 py-2 rounded-xl bg-white border border-[#E6E2DA] text-[11px] font-semibold text-[#5C5954] hover:text-[#111111] cursor-pointer"
+                          >
+                            Change
+                          </button>
+                        )}
+                      </div>
+
+                      {otpToken && !emailVerifiedToken && (
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            maxLength={6}
+                            placeholder="Enter 6-digit OTP"
+                            value={otpInput}
+                            onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ''))}
+                            className="flex-1 px-3.5 py-2 rounded-xl border border-[#E6E2DA] bg-white text-[#111111] text-xs font-bold tracking-widest focus:outline-none focus:border-[#111111]"
+                          />
+                          <button
+                            type="button"
+                            disabled={otpVerifying || otpInput.length < 6}
+                            onClick={handleVerifyEmailOtp}
+                            className="px-4 py-2 rounded-xl bg-[#1F5E43] hover:bg-[#111111] text-white text-xs font-bold cursor-pointer disabled:opacity-50 transition-colors shrink-0"
+                          >
+                            {otpVerifying ? 'Verifying...' : 'Verify OTP'}
+                          </button>
+                        </div>
+                      )}
+
+                      {otpStatus && (
+                        <p
+                          className={`text-[11px] font-semibold ${
+                            otpStatus.error ? 'text-[#C81E25]' : 'text-[#1F5E43]'
+                          }`}
+                        >
+                          {otpStatus.text}
+                        </p>
+                      )}
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-slate-700 mb-1">PIN Code *</label>
@@ -531,7 +701,7 @@ export default function CheckoutClient() {
                         placeholder="Flat 402, Sea Breeze Apts"
                         value={addressForm.addressLine1}
                         onChange={(e) => setAddressForm({ ...addressForm, addressLine1: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-medium shadow-2xs"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#111111] focus:outline-none focus:border-[#111111] text-xs font-medium shadow-2xs"
                       />
                     </div>
 
@@ -542,7 +712,7 @@ export default function CheckoutClient() {
                         placeholder="Hill Road, Bandra West"
                         value={addressForm.addressLine2}
                         onChange={(e) => setAddressForm({ ...addressForm, addressLine2: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-medium shadow-2xs"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#111111] focus:outline-none focus:border-[#111111] text-xs font-medium shadow-2xs"
                       />
                     </div>
 
@@ -600,14 +770,14 @@ export default function CheckoutClient() {
                 <div className="space-y-4">
                   
                   {/* Plain Box */}
-                  <div className="p-4 rounded-2xl bg-[#EB1B23]/10 border border-[#EB1B23]/30 flex items-start gap-3.5 shadow-2xs">
-                    <div className="p-2 rounded-xl bg-[#EB1B23] text-white shrink-0 mt-0.5">
+                  <div className="p-4 rounded-2xl bg-[#1F5E43]/8 border border-[#1F5E43]/25 flex items-start gap-3.5 shadow-2xs">
+                    <div className="p-2 rounded-xl bg-[#1F5E43] text-white shrink-0 mt-0.5">
                       <EyeOff className="w-4 h-4" />
                     </div>
                     <div className="flex-1 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-black text-[#0A0A0A] text-sm">100% Plain Unmarked Outer Box</span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#EB1B23] text-white font-black text-[10px]">
+                        <span className="font-bold text-[#111111] text-sm">100% Plain Unmarked Outer Box</span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#1F5E43] text-white font-bold text-[10px]">
                           GUARANTEED
                         </span>
                       </div>
@@ -623,7 +793,7 @@ export default function CheckoutClient() {
                       type="checkbox"
                       checked={discreteCallOnArrival}
                       onChange={(e) => setDiscreteCallOnArrival(e.target.checked)}
-                      className="w-4 h-4 accent-[#EB1B23] rounded-md mt-1"
+                      className="w-4 h-4 accent-[#1F5E43] rounded-md mt-1"
                     />
                     <div className="flex-1 text-xs">
                       <p className="font-black text-[#0A0A0A] text-sm">Discreet Call on Arrival</p>
@@ -639,7 +809,7 @@ export default function CheckoutClient() {
                       type="checkbox"
                       checked={hideContentsFromPartner}
                       onChange={(e) => setHideContentsFromPartner(e.target.checked)}
-                      className="w-4 h-4 accent-[#EB1B23] rounded-md mt-1"
+                      className="w-4 h-4 accent-[#1F5E43] rounded-md mt-1"
                     />
                     <div className="flex-1 text-xs">
                       <p className="font-black text-[#0A0A0A] text-sm">Do Not Hand Over to Neighbors</p>
@@ -655,7 +825,7 @@ export default function CheckoutClient() {
                       <label className="block text-xs font-bold text-slate-700">
                         Special Delivery Instructions (Optional)
                       </label>
-                      <span className="text-[10px] text-[#EB1B23] font-bold bg-[#EB1B23]/10 px-2 py-0.5 rounded-full border border-[#EB1B23]/20">
+                      <span className="text-[10px] text-[#1F5E43] font-bold bg-[#1F5E43]/10 px-2 py-0.5 rounded-full border border-[#1F5E43]/20">
                         🔒 Printed on Outer Courier Label
                       </span>
                     </div>
@@ -690,7 +860,7 @@ export default function CheckoutClient() {
                           onClick={() => setCustomDeliveryNote(preset.text)}
                           className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer flex items-start gap-2 ${
                             customDeliveryNote === preset.text
-                              ? 'bg-[#EB1B23]/15 border-[#EB1B23] text-[#0A0A0A] font-bold'
+                              ? 'bg-[#1F5E43]/10 border-[#1F5E43] text-[#111111] font-bold'
                               : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
                           }`}
                         >
@@ -708,7 +878,7 @@ export default function CheckoutClient() {
                       placeholder="Or type custom note e.g. Call before reaching, do not hand to neighbors..."
                       value={customDeliveryNote}
                       onChange={(e) => setCustomDeliveryNote(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#0A0A0A] focus:outline-none focus:border-[#EB1B23] text-xs font-medium shadow-2xs"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white text-[#111111] focus:outline-none focus:border-[#111111] text-xs font-medium shadow-2xs"
                     />
                   </div>
 
@@ -747,9 +917,24 @@ export default function CheckoutClient() {
                   </div>
 
                   <div className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200/80 text-[11px] font-black flex items-center gap-1 shadow-2xs">
-                    <Lock className="w-3 h-3 text-[#EB1B23]" />
+                    <Lock className="w-3 h-3 text-[#1F5E43]" />
                     <span>PT LOGISTICS Bill</span>
                   </div>
+                </div>
+
+                {/* Prepaid Advantage Strip */}
+                <div className="p-3.5 rounded-2xl bg-[#1F5E43]/8 border border-[#1F5E43]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="space-y-0.5">
+                    <p className="font-bold text-[#1F5E43]">
+                      Prepaid Exclusive: Save ₹{totalPrepaidAdvantage} + Priority Dispatch
+                    </p>
+                    <p className="text-[11px] text-[#5C5954]">
+                      Extra 5% instant OFF + ₹0 COD fee + Zero-Contact Silent Drop
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-[#1F5E43] text-white text-[10px] font-bold">
+                    Recommended
+                  </span>
                 </div>
 
                 {/* Method Selectors */}
@@ -757,13 +942,16 @@ export default function CheckoutClient() {
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('UPI')}
-                    className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
+                    className={`relative p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'UPI'
-                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#111111] bg-[#111111] text-white font-bold shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <QrCode className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'UPI' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
+                    <span className="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-[#1F5E43] text-white text-[9px] font-bold">
+                      Save ₹{totalPrepaidAdvantage}
+                    </span>
+                    <QrCode className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'UPI' ? 'text-white' : 'text-[#111111]'}`} />
                     <span className="text-xs">UPI / QR</span>
                   </button>
 
@@ -772,11 +960,11 @@ export default function CheckoutClient() {
                     onClick={() => setPaymentMethod('Card')}
                     className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'Card'
-                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#111111] bg-[#111111] text-white font-bold shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <CreditCard className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'Card' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
+                    <CreditCard className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'Card' ? 'text-white' : 'text-[#111111]'}`} />
                     <span className="text-xs">Cards</span>
                   </button>
 
@@ -785,11 +973,11 @@ export default function CheckoutClient() {
                     onClick={() => setPaymentMethod('NetBanking')}
                     className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'NetBanking'
-                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#111111] bg-[#111111] text-white font-bold shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <Building2 className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'NetBanking' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
+                    <Building2 className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'NetBanking' ? 'text-white' : 'text-[#111111]'}`} />
                     <span className="text-xs">Net Banking</span>
                   </button>
 
@@ -798,12 +986,15 @@ export default function CheckoutClient() {
                     onClick={() => setPaymentMethod('COD')}
                     className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                       paymentMethod === 'COD'
-                        ? 'border-[#EB1B23] bg-[#0A0A0A] text-white font-black shadow-md'
+                        ? 'border-[#111111] bg-[#111111] text-white font-bold shadow-md'
                         : 'border-slate-200/90 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold'
                     }`}
                   >
-                    <Banknote className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'COD' ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`} />
-                    <span className="text-xs">Discreet COD</span>
+                    <Banknote className={`w-5 h-5 mx-auto mb-1 ${paymentMethod === 'COD' ? 'text-white' : 'text-[#5C5954]'}`} />
+                    <span className="text-xs block">Discreet COD</span>
+                    <span className={`text-[9px] ${paymentMethod === 'COD' ? 'text-white/75' : 'text-[#8E8980]'}`}>
+                      +₹49 Fee
+                    </span>
                   </button>
                 </div>
 
@@ -891,11 +1082,31 @@ export default function CheckoutClient() {
                   )}
 
                   {paymentMethod === 'COD' && (
-                    <div className="space-y-2 text-xs">
-                      <p className="font-black text-[#0A0A0A]">Pay via Cash upon Delivery</p>
-                      <p className="text-slate-600 leading-relaxed font-medium">
-                        Pay cash or UPI directly to the courier agent when your plain unmarked package arrives.
-                      </p>
+                    <div className="space-y-3 text-xs">
+                      <div>
+                        <p className="font-bold text-[#111111]">Pay via Cash upon Delivery (+₹49 Handling Fee)</p>
+                        <p className="text-[#5C5954] leading-relaxed mt-0.5">
+                          Requires phone confirmation before dispatch. Courier agent collects cash/UPI at doorstep.
+                        </p>
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-[#1F5E43]/10 border border-[#1F5E43]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="space-y-0.5">
+                          <p className="font-bold text-[#1F5E43]">
+                            Save ₹{totalPrepaidAdvantage} with Instant UPI!
+                          </p>
+                          <p className="text-[11px] text-[#5C5954]">
+                            Get Extra 5% OFF (₹{potentialPrepaidDiscount}) + ₹49 COD fee waived + Zero-Contact Silent Drop.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMethod('UPI')}
+                          className="shrink-0 px-4 py-2 rounded-full bg-[#1F5E43] hover:bg-[#111111] text-white text-[11px] font-bold cursor-pointer transition-colors"
+                        >
+                          Switch to UPI &amp; Save ₹{totalPrepaidAdvantage}
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -908,6 +1119,18 @@ export default function CheckoutClient() {
                     <span>Your credit card or bank SMS will show &ldquo;<strong>PT Logistics</strong>&rdquo;. No product name or adult references will ever appear.</span>
                   </div>
                 </div>
+
+                <TurnstileCaptcha
+                  onVerify={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken('')}
+                  className="pt-1"
+                />
+
+                {orderError && (
+                  <div className="p-3 rounded-xl bg-[#C81E25]/10 border border-[#C81E25]/25 text-xs font-semibold text-[#C81E25]">
+                    {orderError}
+                  </div>
+                )}
 
                 <div className="pt-4 flex items-center justify-between">
                   <button
@@ -922,11 +1145,11 @@ export default function CheckoutClient() {
                     type="button"
                     disabled={isSubmitting}
                     onClick={handlePlaceOrder}
-                    className="py-4 px-8 rounded-full btn-gradient text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-lg hover:shadow-xl cursor-pointer disabled:opacity-50 transition-all"
+                    className="py-4 px-8 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg hover:shadow-xl cursor-pointer disabled:opacity-50 transition-all"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>
-                      {isSubmitting ? 'Securing Order...' : `Pay & Place Order (₹${finalTotal.toLocaleString('en-IN')})`}
+                      {isSubmitting ? 'Securing Order...' : `Pay & Place Order (₹${payableTotal.toLocaleString('en-IN')})`}
                     </span>
                   </button>
                 </div>
@@ -956,9 +1179,9 @@ export default function CheckoutClient() {
                     <Image src={item.product.image} alt={item.product.name} fill className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0 text-xs">
-                    <h4 className="font-black text-[#0A0A0A] truncate">{item.product.name}</h4>
-                    <p className="text-[11px] text-[#EB1B23] font-bold mt-0.5">{item.selectedPack.label}</p>
-                    <p className="text-[10px] text-slate-500 font-medium">Qty: {item.quantity}</p>
+                    <h4 className="font-bold text-[#111111] truncate">{item.product.name}</h4>
+                    <p className="text-[11px] text-[#5C5954] font-medium mt-0.5">{item.selectedPack.label}</p>
+                    <p className="text-[10px] text-[#8E8980] font-medium">Qty: {item.quantity}</p>
                   </div>
                   <div className="text-right text-xs font-black text-[#0A0A0A]">
                     ₹{(item.selectedPack.price * item.quantity).toLocaleString('en-IN')}
@@ -988,19 +1211,22 @@ export default function CheckoutClient() {
                 </button>
               </div>
 
-              {couponMsg && (
-                <p className={`text-[11px] font-bold ${couponMsg.error ? 'text-[#EB1B23]' : 'text-[#EB1B23]'}`}>
+              {couponMsg && !promoCode && (
+                <p className={`text-[11px] font-semibold ${couponMsg.error ? 'text-[#C81E25]' : 'text-[#1F5E43]'}`}>
                   {couponMsg.text}
                 </p>
               )}
 
               {promoCode && (
-                <div className="flex items-center justify-between text-[11px] text-[#EB1B23] font-black">
-                  <span>✓ Code {promoCode} Applied (10% Off)</span>
+                <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#1F5E43]/10 border border-[#1F5E43]/20 text-[11px] text-[#1F5E43] font-semibold">
+                  <span>✓ Code {promoCode} Applied</span>
                   <button
                     type="button"
-                    onClick={removePromo}
-                    className="text-slate-400 hover:text-[#EB1B23] cursor-pointer text-[10px]"
+                    onClick={() => {
+                      removePromo();
+                      setCouponMsg(null);
+                    }}
+                    className="text-[#1F5E43] hover:text-[#C81E25] cursor-pointer text-[10px] font-bold"
                   >
                     Remove
                   </button>
@@ -1016,26 +1242,40 @@ export default function CheckoutClient() {
               </div>
 
               {discount > 0 && (
-                <div className="flex justify-between text-[#EB1B23] font-black">
-                  <span>Promo Discount (10%)</span>
+                <div className="flex justify-between text-[#1F5E43] font-bold">
+                  <span>Promo Discount ({promoCode})</span>
                   <span>-₹{discount.toLocaleString('en-IN')}</span>
                 </div>
               )}
 
-              <div className="flex justify-between text-slate-600 font-medium">
+              <div className="flex justify-between text-[#5C5954] font-medium">
                 <span>Discreet Express Shipping</span>
                 <span>
                   {shippingFee === 0 ? (
-                    <strong className="text-[#EB1B23] font-black">FREE</strong>
+                    <strong className="text-[#1F5E43] font-bold">FREE</strong>
                   ) : (
                     `₹${shippingFee}`
                   )}
                 </span>
               </div>
 
+              {prepaidDiscount > 0 && (
+                <div className="flex justify-between text-[#1F5E43] font-bold">
+                  <span>Prepaid Instant Savings (5% OFF)</span>
+                  <span>-₹{prepaidDiscount.toLocaleString('en-IN')}</span>
+                </div>
+              )}
+
+              {codFee > 0 && (
+                <div className="flex justify-between text-[#5C5954] font-medium">
+                  <span>COD Cash Handling Fee</span>
+                  <span className="font-bold text-[#111111]">+₹{codFee}</span>
+                </div>
+              )}
+
               <div className="flex justify-between text-base font-black text-[#0A0A0A] pt-3 border-t border-slate-200/80">
                 <span>Total Payable</span>
-                <span>₹{finalTotal.toLocaleString('en-IN')}</span>
+                <span>₹{payableTotal.toLocaleString('en-IN')}</span>
               </div>
             </div>
 

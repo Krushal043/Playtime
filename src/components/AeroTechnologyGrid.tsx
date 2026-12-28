@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { ShieldCheck, EyeOff, Sparkles, Zap, Leaf, Stethoscope, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ShieldCheck, EyeOff, Sparkles, Zap, Leaf, Stethoscope } from 'lucide-react';
 import { useSettings } from '@/context/SettingsContext';
 import { TechnologyGridSkeleton } from '@/components/Skeleton';
+import CarouselDots from '@/components/CarouselDots';
 
 export default function AeroTechnologyGrid() {
   const { standardsGrid, loading } = useSettings();
@@ -71,26 +72,6 @@ export default function AeroTechnologyGrid() {
             Every batch is NABL lab-tested for purity, potency, and zero heavy metals.
           </p>
         </div>
-
-        {/* Mobile Arrow Scroll Controls */}
-        <div className="flex sm:hidden items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => scroll('left')}
-            className="w-8 h-8 rounded-full bg-white border border-[#E6E2DA] text-[#111111] hover:border-[#111111] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
-            aria-label="Previous standard"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scroll('right')}
-            className="w-8 h-8 rounded-full bg-[#111111] border border-[#111111] text-white hover:bg-[#C81E25] hover:border-[#C81E25] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
-            aria-label="Next standard"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
       </div>
 
       {/* 1-Column Arrow-Scroll on Mobile -> 3/6-Column Grid on Tablet/Desktop */}
@@ -128,6 +109,12 @@ export default function AeroTechnologyGrid() {
           );
         })}
       </div>
+
+      <CarouselDots
+        containerRef={scrollContainerRef}
+        count={standardsGrid.length}
+        className="sm:hidden"
+      />
     </section>
   );
 }

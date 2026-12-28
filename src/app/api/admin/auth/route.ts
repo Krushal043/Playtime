@@ -1,15 +1,28 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { createAdminToken, verifyAdminToken, checkRateLimit } from '@/lib/auth';
+import {
+  getClientIp,
+  hasNoSqlInjection,
+  isPayloadTooLarge,
+  timingSafeEqualStr,
+  verifyTurnstileToken,
+} from '@/lib/security';
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@playtime.in';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'PlaytimeAdmin#2026!';
 
 export async function POST(request: Request) {
   try {
+    if (isPayloadTooLarge(request, 16384)) {
+      return NextResponse.json(
+        { success: false, message: 'Request payload too large.' },
+        { status: 413 }
+      );
+    }
+
     // Extract client IP for brute force defense
-    const forwarded = request.headers.get('x-forwarded-for');
-    const ip = forwarded ? forwarded.split(',')[0].trim() : '127.0.0.1';
+    const ip = getClientIp(request);
 
     // Rate limiting in production: allow max 5 attempts per 15 minutes
     const isProd = process.env.NODE_ENV === 'production';
@@ -27,7 +40,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email, password, fastLogin } = await request.json();
+    const body = await request.json();
+    if (hasNoSqlInjection(body)) {
+      return NextResponse.json(
+        { success: false, message: 'Invalid request payload.' },
+        { status: 400 }
+      );
+    }
+
+    const { email, password, fastLogin, turnstileToken } = body;
 
     const allowFastDevLogin = !isProd && fastLogin === true;
 
@@ -38,11 +59,25 @@ export async function POST(request: Request) {
       );
     }
 
-    // Secure exact check
+    if (!allowFastDevLogin) {
+      const captchaCheck = await verifyTurnstileToken(turnstileToken, ip);
+      if (!captchaCheck.ok) {
+        return NextResponse.json(
+          { success: false, message: captchaCheck.error || 'Security check failed.' },
+          { status: 400 }
+        );
+      }
+    }
+
+    // Constant-time credential verification
     const isEmailValid =
       allowFastDevLogin ||
-      email.toLowerCase().trim() === ADMIN_EMAIL.toLowerCase().trim();
-    const isPasswordValid = allowFastDevLogin || password === ADMIN_PASSWORD;
+      timingSafeEqualStr(
+        String(email).toLowerCase().trim(),
+        ADMIN_EMAIL.toLowerCase().trim()
+      );
+    const isPasswordValid =
+      allowFastDevLogin || timingSafeEqualStr(String(password), ADMIN_PASSWORD);
 
     if (isEmailValid && isPasswordValid) {
       // Generate cryptographically signed HMAC-SHA256 session token
@@ -60,7 +95,7 @@ export async function POST(request: Request) {
       cookieStore.set('playtime_admin_session', sessionToken, {
         httpOnly: true,
         secure: isHttps,
-        sameSite: 'lax',
+        sameSite: 'strict',
         maxAge: 60 * 60 * 24 * 7,
         path: '/',
       });

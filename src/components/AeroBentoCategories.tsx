@@ -2,9 +2,10 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
-import { ArrowRight, ShoppingBag, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ShoppingBag, Star } from 'lucide-react';
 import { CategoryType, Product, ProductPack } from '@/types';
 import { LAUNCH_PRODUCTS } from '@/data/products';
+import CarouselDots from '@/components/CarouselDots';
 
 interface AeroBentoCategoriesProps {
   onSelectCategory: (cat: CategoryType) => void;
@@ -143,26 +144,6 @@ export default function AeroBentoCategories({
             Explore clean, doctor-reviewed Ayurvedic essentials tailored to your routine.
           </p>
         </div>
-
-        {/* Mobile Arrow Scroll Controls */}
-        <div className="flex md:hidden items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => scroll('left')}
-            className="w-8 h-8 rounded-full bg-white border border-[#E6E2DA] text-[#111111] hover:border-[#111111] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
-            aria-label="Previous collection"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scroll('right')}
-            className="w-8 h-8 rounded-full bg-[#111111] border border-[#111111] text-white hover:bg-[#C81E25] hover:border-[#C81E25] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
-            aria-label="Next collection"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
       </div>
 
       {/* 1-Column Arrow-Scroll on Mobile -> 2x2 Editorial Grid on Tablet/Desktop */}
@@ -230,6 +211,12 @@ export default function AeroBentoCategories({
           </div>
         ))}
       </div>
+
+      <CarouselDots
+        containerRef={scrollContainerRef}
+        count={bentoItems.length}
+        className="md:hidden"
+      />
     </section>
   );
 }

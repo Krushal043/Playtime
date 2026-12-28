@@ -1,12 +1,23 @@
 import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import Product from '@/models/Product';
+import { checkRateLimit } from '@/lib/auth';
+import { getClientIp } from '@/lib/security';
 
 export async function POST(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const ip = getClientIp(request);
+    const rateCheck = checkRateLimit(ip, 'product-view', 30, 60);
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        { success: false, error: 'Too many requests' },
+        { status: 429 }
+      );
+    }
+
     const { id } = await context.params;
     if (!id) {
       return NextResponse.json({ success: false, error: 'Missing product id' }, { status: 400 });

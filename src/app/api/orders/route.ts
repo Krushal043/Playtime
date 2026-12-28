@@ -10,6 +10,17 @@ import {
   createOrderAccessToken,
   verifyOrderAccessToken,
 } from '@/lib/auth';
+import {
+  getClientIp,
+  hasNoSqlInjection,
+  isPayloadTooLarge,
+  isValidIndianPhone,
+  isValidIndianPincode,
+  normalizeIndianPhone,
+  verifyEmailAddress,
+  verifyTurnstileToken,
+} from '@/lib/security';
+import { verifyEmailVerifiedToken } from '@/lib/emailOtp';
 
 /**
  * Helper to mask phone numbers for public/unauthenticated views
@@ -24,10 +35,16 @@ function maskPhoneNumber(phone: string): string {
 
 export async function POST(request: Request) {
   try {
-    // Rate limit checkout requests per IP (max 10 orders per 10 minutes)
-    const forwarded = request.headers.get('x-forwarded-for');
-    const ip = forwarded ? forwarded.split(',')[0].trim() : '127.0.0.1';
-    const rateCheck = checkRateLimit(ip, 'create-order', 10, 600);
+    if (isPayloadTooLarge(request, 65536)) {
+      return NextResponse.json(
+        { success: false, message: 'Order payload too large.' },
+        { status: 413 }
+      );
+    }
+
+    // Rate limit checkout requests per IP (max 5 orders per 10 minutes)
+    const ip = getClientIp(request);
+    const rateCheck = checkRateLimit(ip, 'create-order', 5, 600);
     if (!rateCheck.allowed) {
       return NextResponse.json(
         { success: false, message: 'Too many order requests. Please try again later.' },
@@ -37,6 +54,95 @@ export async function POST(request: Request) {
 
     await connectToDatabase();
     const body = await request.json();
+
+    if (hasNoSqlInjection(body)) {
+      return NextResponse.json(
+        { success: false, message: 'Invalid characters in request.' },
+        { status: 400 }
+      );
+    }
+
+    // Optional Cloudflare Turnstile verification (active when TURNSTILE_SECRET_KEY is set)
+    const captchaCheck = await verifyTurnstileToken(body.turnstileToken, ip);
+    if (!captchaCheck.ok) {
+      return NextResponse.json(
+        { success: false, message: captchaCheck.error || 'Security verification failed.' },
+        { status: 400 }
+      );
+    }
+
+    // Strict Indian Phone & Pincode Validation
+    const rawPhone = String(body.customer?.phone || body.shippingAddress?.phone || '').trim();
+    const rawPincode = String(body.customer?.pincode || body.shippingAddress?.pincode || '').trim();
+    if (!isValidIndianPhone(rawPhone)) {
+      return NextResponse.json(
+        { success: false, message: 'Please enter a valid 10-digit Indian mobile number.' },
+        { status: 400 }
+      );
+    }
+    if (rawPincode && !isValidIndianPincode(rawPincode)) {
+      return NextResponse.json(
+        { success: false, message: 'Please enter a valid 6-digit pincode.' },
+        { status: 400 }
+      );
+    }
+
+    // Fake / Disposable Email & MX Domain Validation
+    const rawEmail = String(body.customer?.email || body.shippingAddress?.email || '').trim();
+    if (rawEmail) {
+      const emailCheck = await verifyEmailAddress(rawEmail);
+      if (!emailCheck.valid) {
+        return NextResponse.json(
+          { success: false, message: emailCheck.reason || 'Please enter a valid email address.' },
+          { status: 400 }
+        );
+      }
+
+      const requireOtp = process.env.REQUIRE_EMAIL_OTP === 'true';
+      if (requireOtp || body.emailVerifiedToken) {
+        const tokenValid = verifyEmailVerifiedToken(body.emailVerifiedToken, rawEmail);
+        if (!tokenValid) {
+          return NextResponse.json(
+            { success: false, message: 'Please verify your email with the 6-digit OTP.' },
+            { status: 400 }
+          );
+        }
+      }
+    } else if (process.env.REQUIRE_EMAIL_OTP === 'true') {
+      return NextResponse.json(
+        { success: false, message: 'Verified email address is required to place an order.' },
+        { status: 400 }
+      );
+    }
+
+    // Duplicate COD Flood Guard: max 2 active COD orders per phone number in 24 hours
+    const normalizedPhone = normalizeIndianPhone(rawPhone);
+    const isCodOrder =
+      body.paymentMethod !== 'UPI' &&
+      body.paymentMethod !== 'CARD' &&
+      body.paymentMethod !== 'Card' &&
+      body.paymentMethod !== 'NetBanking';
+
+    if (isCodOrder) {
+      const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      const recentCodCount = await Order.countDocuments({
+        'customer.phone': { $in: [rawPhone, normalizedPhone, `+91${normalizedPhone}`] },
+        paymentMethod: 'COD',
+        fulfillmentStatus: { $in: ['pending', 'confirmed'] },
+        createdAt: { $gte: twentyFourHoursAgo },
+      });
+
+      if (recentCodCount >= 2) {
+        return NextResponse.json(
+          {
+            success: false,
+            message:
+              'Maximum 2 active COD orders allowed per phone number in 24 hours. Please pay via UPI or wait for your current order.',
+          },
+          { status: 429 }
+        );
+      }
+    }
 
     // Anti-spam Honeypot Check: Automated bots populate hidden form fields
     if (body.website_honeypot || body.company_fax || body.honeypot) {

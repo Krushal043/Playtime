@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Star, Heart, ShoppingBag, Check, ArrowRight, Eye } from 'lucide-react';
 import { Product, ProductPack } from '@/types';
 import { ProductCardSkeleton } from '@/components/Skeleton';
 import ProductBadges from '@/components/ProductBadges';
+import CarouselDots from '@/components/CarouselDots';
 
 interface AeroBestsellersRowProps {
   products: Product[];
@@ -24,9 +25,41 @@ export default function AeroBestsellersRow({
   const [favorites, setFavorites] = useState<Record<string, boolean>>({});
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
   const [selectedPackIndexMap, setSelectedPackIndexMap] = useState<Record<string, number>>({});
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
 
   // Show only 4 products on the homepage
   const visibleProducts = products.slice(0, 4);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (!scrollContainerRef.current) return;
+    const container = scrollContainerRef.current;
+    const step = Math.max(260, Math.round(container.clientWidth * 0.9));
+    const maxScrollLeft = container.scrollWidth - container.clientWidth;
+    if (maxScrollLeft <= 10) return;
+
+    if (direction === 'right') {
+      if (container.scrollLeft >= maxScrollLeft - 10) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (container.scrollLeft <= 10) {
+        container.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (isPaused || visibleProducts.length <= 1) return;
+    const timer = setInterval(() => {
+      scroll('right');
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isPaused, visibleProducts.length]);
 
   const toggleFav = (id: string) => {
     setFavorites((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -76,8 +109,15 @@ export default function AeroBestsellersRow({
         </Link>
       </div>
 
-      {/* Static Grid (4 products max, no horizontal scroll on home) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {/* Mobile: 1-Column Arrow-Scroll Carousel | Desktop: 4-Column Grid */}
+      <div
+        ref={scrollContainerRef}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+        className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-x-visible snap-x snap-mandatory scrollbar-none touch-pan-x pb-1 sm:pb-0"
+      >
         {loading ? (
           <>
             <ProductCardSkeleton />
@@ -108,7 +148,7 @@ export default function AeroBestsellersRow({
             return (
               <div
                 key={product.id}
-                className="group relative rounded-2xl bg-white border border-[#E6E2DA] hover:border-[#D5CFC4] p-4 shadow-[0_1px_2px_rgba(17,17,17,0.03)] hover:shadow-[0_12px_28px_-12px_rgba(17,17,17,0.12)] transition-all duration-200 flex flex-col justify-between"
+                className="w-full sm:w-auto shrink-0 sm:shrink snap-center group relative rounded-2xl bg-white border border-[#E6E2DA] hover:border-[#D5CFC4] p-4 shadow-[0_1px_2px_rgba(17,17,17,0.03)] hover:shadow-[0_12px_28px_-12px_rgba(17,17,17,0.12)] transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   {/* Top Row: Badges & Wishlist */}
@@ -256,16 +296,13 @@ export default function AeroBestsellersRow({
         )}
       </div>
 
-      {/* Bottom View All CTA */}
-      <div className="mt-6 flex justify-center">
-        <Link
-          href="/catalog"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-[#111111] text-[#111111] hover:text-white border border-[#D5CFC4] hover:border-[#111111] text-xs font-semibold transition-colors"
-        >
-          <span>View All Products</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
-      </div>
+      {!loading && (
+        <CarouselDots
+          containerRef={scrollContainerRef}
+          count={visibleProducts.length}
+          className="sm:hidden"
+        />
+      )}
     </section>
   );
 }

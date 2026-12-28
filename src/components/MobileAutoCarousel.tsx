@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import CarouselDots from '@/components/CarouselDots';
 
 interface MobileAutoCarouselProps {
   children: React.ReactNode;
@@ -63,28 +63,11 @@ export default function MobileAutoCarousel({
 
   return (
     <div className={className}>
-      {/* Mobile Arrow Controls Row */}
-      <div className={`flex items-center justify-between gap-3 mb-3 ${hideArrowsClass}`}>
-        <div className="min-w-0">{headerLeft}</div>
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => scroll('left')}
-            className="w-8 h-8 rounded-full bg-white border border-[#E6E2DA] text-[#111111] hover:border-[#111111] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
-            aria-label="Previous"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scroll('right')}
-            className="w-8 h-8 rounded-full bg-[#111111] border border-[#111111] text-white hover:bg-[#C81E25] hover:border-[#C81E25] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
-            aria-label="Next"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+      {headerLeft && (
+        <div className={`mb-3 ${hideArrowsClass}`}>
+          {headerLeft}
         </div>
-      </div>
+      )}
 
       {/* 1-Column Snap Carousel on Mobile -> Multi-Column Grid on Desktop */}
       <div
@@ -97,6 +80,12 @@ export default function MobileAutoCarousel({
       >
         {children}
       </div>
+
+      <CarouselDots
+        containerRef={scrollContainerRef}
+        count={React.Children.count(children)}
+        className={hideArrowsClass}
+      />
     </div>
   );
 }

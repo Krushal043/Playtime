@@ -17,6 +17,7 @@ import { Product, ProductPack } from '@/types';
 import { ALL_PRODUCTS } from '@/data/products';
 import { useCart } from '@/context/CartContext';
 import ProductBadges from '@/components/ProductBadges';
+import CarouselDots from '@/components/CarouselDots';
 import {
   rankMostViewedProducts,
   resolveRecentlyViewedProducts,
@@ -167,7 +168,7 @@ export default function ProductRecommendationCarousel({
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="hidden sm:flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => scroll('left')}
@@ -309,6 +310,12 @@ export default function ProductRecommendationCarousel({
           );
         })}
       </div>
+
+      <CarouselDots
+        containerRef={scrollRef}
+        count={items.length}
+        className="sm:hidden"
+      />
     </section>
   );
 }
