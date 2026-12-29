@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 
 export default function GlobalError({
@@ -10,6 +10,20 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    fetch('/api/errors', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'frontend',
+        message: error?.message || 'Critical Global Error',
+        stack: error?.stack,
+        digest: error?.digest,
+        url: typeof window !== 'undefined' ? window.location.pathname : '',
+      }),
+    }).catch(() => {});
+  }, [error]);
+
   return (
     <html lang="en">
       <body className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6 font-sans">

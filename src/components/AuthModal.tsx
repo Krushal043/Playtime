@@ -134,7 +134,7 @@ export default function AuthModal() {
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
-      login(inputValue, userName || (activeTab === 'signup' ? 'Playtime Member' : undefined));
+      login(inputValue, userName || (activeTab === 'signup' ? 'Raftaar Member' : undefined));
       handleClose();
     }, 600);
   };
@@ -204,10 +204,9 @@ export default function AuthModal() {
               <div className="bg-white rounded-2xl px-5 py-3 shadow-md border border-white/80 w-40 h-24 relative transition-transform hover:scale-[1.02] flex items-center justify-center">
                 <Image
                   src="/logo.svg"
-                  alt="Playtime"
+                  alt="Raftaar"
                   width={130}
                   height={60}
-                  priority
                   className="object-contain"
                 />
               </div>
@@ -473,7 +472,7 @@ export default function AuthModal() {
           {/* Desktop Footer Disclaimer */}
           <div className="pt-4 text-center space-y-1">
             <p className="text-[11px] text-slate-400 leading-relaxed">
-              I accept that I have read &amp; understood Playtime&apos;s{' '}
+              I accept that I have read &amp; understood Raftaar&apos;s{' '}
               <a href="#terms" className="underline hover:text-[#050505]">
                 Privacy Policy
               </a>
@@ -759,7 +758,7 @@ export default function AuthModal() {
           {/* 8. Mobile Footer */}
           <div className="pt-0.5 flex items-center justify-between text-[9px] text-slate-400">
             <span>
-              By continuing, you agree to Playtime&apos;s{' '}
+              By continuing, you agree to Raftaar&apos;s{' '}
               <a href="#terms" className="underline hover:text-[#0A0A0A]">
                 Privacy Policy
               </a>{' '}
@@ -817,7 +816,7 @@ export default function AuthModal() {
 
             <div className="mt-4 pt-3 border-t border-slate-200 flex gap-2">
               <a
-                href="https://wa.me/919876543210?text=Hi%20Playtime,%20I%20need%20help%20logging%20in"
+                href="https://wa.me/919876543210?text=Hi%20Raftaar,%20I%20need%20help%20logging%20in"
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"

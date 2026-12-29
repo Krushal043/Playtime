@@ -8,12 +8,17 @@ import { Product, ProductPack } from '@/types';
 import { ProductCardSkeleton } from '@/components/Skeleton';
 import ProductBadges from '@/components/ProductBadges';
 import CarouselDots from '@/components/CarouselDots';
+import LazyVideo from '@/components/common/LazyVideo';
+import EmptyState from '@/components/common/EmptyState';
 
 interface AeroBestsellersRowProps {
   products: Product[];
   onAddToCart: (product: Product, pack: ProductPack) => void;
   onQuickView?: (product: Product) => void;
   loading?: boolean;
+  searchQuery?: string;
+  selectedCategory?: string;
+  onResetFilters?: () => void;
 }
 
 export default function AeroBestsellersRow({
@@ -21,6 +26,9 @@ export default function AeroBestsellersRow({
   onAddToCart,
   onQuickView,
   loading = false,
+  searchQuery = '',
+  selectedCategory = 'all',
+  onResetFilters,
 }: AeroBestsellersRowProps) {
   const [favorites, setFavorites] = useState<Record<string, boolean>>({});
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
@@ -110,6 +118,22 @@ export default function AeroBestsellersRow({
       </div>
 
       {/* Mobile: 1-Column Arrow-Scroll Carousel | Desktop: 4-Column Grid */}
+      {!loading && visibleProducts.length === 0 ? (
+        <EmptyState
+          title={
+            searchQuery.trim()
+              ? `No formulations found for "${searchQuery.trim()}"`
+              : 'No formulations in this category'
+          }
+          description={
+            searchQuery.trim() || selectedCategory !== 'all'
+              ? 'Try another keyword or reset your filters to view all Ayurvedic formulations.'
+              : 'Formulations are currently being restocked. Please check back shortly.'
+          }
+          actionLabel={onResetFilters ? 'Show All Formulations' : undefined}
+          onAction={onResetFilters}
+        />
+      ) : (
       <div
         ref={scrollContainerRef}
         onMouseEnter={() => setIsPaused(true)}
@@ -176,8 +200,9 @@ export default function AeroBestsellersRow({
                       className="relative w-full h-full block"
                     >
                       {product.coverVideo && product.videoUrl ? (
-                        <video
+                        <LazyVideo
                           src={product.videoUrl}
+                          poster={product.image}
                           autoPlay
                           muted
                           loop
@@ -295,8 +320,9 @@ export default function AeroBestsellersRow({
           })
         )}
       </div>
+      )}
 
-      {!loading && (
+      {!loading && visibleProducts.length > 0 && (
         <CarouselDots
           containerRef={scrollContainerRef}
           count={visibleProducts.length}

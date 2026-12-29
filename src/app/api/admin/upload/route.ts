@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { uploadBufferToCloudinary, generateCloudinarySignature } from '@/lib/cloudinary';
+import {
+  uploadBufferToCloudinary,
+  generateCloudinarySignature,
+  detectMediaTypeFromMagicBytes,
+} from '@/lib/cloudinary';
 import { verifyAdminRequest } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
@@ -102,15 +106,25 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Convert file to Node Buffer
+    // Convert file to Node Buffer and verify real binary magic bytes
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
+    const detectedType = detectMediaTypeFromMagicBytes(buffer);
 
-    // Upload to Cloudinary
+    if (!detectedType || (isImage && detectedType !== 'image') || (isVideo && detectedType !== 'video')) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Invalid file signature. File contents do not match an allowed image or video format.',
+        },
+        { status: 400 }
+      );
+    }
+
+    // Upload to isolated Cloudinary storage with random UUID & image re-encoding
     const uploadResult = await uploadBufferToCloudinary(buffer, {
       folder,
-      resource_type: isVideo ? 'video' : 'image',
-      filename: file.name,
+      resource_type: detectedType,
     });
 
     return NextResponse.json({

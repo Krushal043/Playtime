@@ -2,6 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { Product, ProductPack, CartItem } from '@/types';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { useToast } from '@/context/ToastContext';
 
 interface CartContextType {
   cart: CartItem[];
@@ -12,7 +14,7 @@ interface CartContextType {
   removeItem: (productId: string, packSize: number) => void;
   clearCart: () => void;
   promoCode: string | null;
-  applyPromo: (code: string) => boolean;
+  applyPromo: (code: string) => Promise<boolean>;
   removePromo: () => void;
   cartCount: number;
   subtotal: number;
@@ -24,6 +26,7 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
+  const { showToast } = useToast();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [promoCode, setPromoCode] = useState<string | null>(null);
@@ -77,6 +80,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { product, selectedPack: pack, quantity }];
     });
+    showToast(`${product.name} added to bag`, 'success');
     setIsCartOpen(true);
   };
 
@@ -100,6 +104,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         (item) => !(item.product.id === productId && item.selectedPack.packSize === packSize)
       )
     );
+    showToast('Item removed from bag', 'info');
   };
 
   const clearCart = () => {
@@ -108,52 +113,39 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const [promoDiscount, setPromoDiscount] = useState<{ type: string; value: number } | null>(null);
 
-  const applyPromo = (code: string): boolean => {
+  const applyPromo = async (code: string): Promise<boolean> => {
     const clean = code.trim().toUpperCase();
-    const validCodes = [
-      'PLAY10',
-      'MATCH10',
-      'VIP20',
-      'DISCREET10',
-      'WELCOME10',
-      'PLAY15',
-      'PLAY20',
-      'SECRET150',
-      'LUCKY100',
-      'FREESHIP',
-      'AYURGIFT',
-    ];
+    if (!clean) return false;
 
-    // Optimistic local match
-    if (validCodes.includes(clean)) {
-      setPromoCode(clean);
-      if (clean === 'VIP20' || clean === 'PLAY20') setPromoDiscount({ type: 'percentage', value: 20 });
-      else if (clean === 'PLAY15') setPromoDiscount({ type: 'percentage', value: 15 });
-      else setPromoDiscount({ type: 'percentage', value: 10 });
-      return true;
+    try {
+      const res = await fetchWithTimeout(
+        '/api/coupons/validate',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: clean, cartTotal: subtotal }),
+        },
+        6000
+      );
+      const data = await res.json();
+      if (data.valid) {
+        setPromoCode(data.code);
+        setPromoDiscount({ type: data.discountType, value: data.discountValue });
+        showToast(`Coupon ${data.code} applied!`, 'success');
+        return true;
+      }
+      showToast(data.message || 'Invalid or expired coupon code', 'error');
+      return false;
+    } catch {
+      showToast('Could not validate coupon right now', 'error');
+      return false;
     }
-
-    // Also trigger async validation against MongoDB
-    fetch('/api/coupons/validate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: clean, cartTotal: subtotal }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.valid) {
-          setPromoCode(data.code);
-          setPromoDiscount({ type: data.discountType, value: data.discountValue });
-        }
-      })
-      .catch(() => {});
-
-    return false;
   };
 
   const removePromo = () => {
     setPromoCode(null);
     setPromoDiscount(null);
+    showToast('Coupon removed', 'info');
   };
 
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);

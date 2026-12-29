@@ -12,6 +12,7 @@ import {
   Sparkles,
   PhoneCall
 } from 'lucide-react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface DoctorConsultationDrawerProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ interface DoctorConsultationDrawerProps {
 }
 
 export default function DoctorConsultationDrawer({ isOpen, onClose }: DoctorConsultationDrawerProps) {
+  useEscapeKey(isOpen, onClose);
   if (!isOpen) return null;
 
   return (

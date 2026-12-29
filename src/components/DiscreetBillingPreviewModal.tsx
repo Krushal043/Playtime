@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { X, CheckCircle2, CreditCard } from 'lucide-react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface DiscreetBillingPreviewModalProps {
   isOpen: boolean;
@@ -9,6 +10,7 @@ interface DiscreetBillingPreviewModalProps {
 }
 
 export default function DiscreetBillingPreviewModal({ isOpen, onClose }: DiscreetBillingPreviewModalProps) {
+  useEscapeKey(isOpen, onClose);
   if (!isOpen) return null;
 
   return (

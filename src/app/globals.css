@@ -1,12 +1,25 @@
 @import "tailwindcss";
 
 :root {
+  /* Core Surfaces & Borders (High-contrast sunlight-readable palette) */
   --background: #F8F7F4;
   --surface: #FFFFFF;
-  --surface-muted: #F1EFEA;
-  --border-subtle: #E6E2DA;
-  --foreground: #111111;
-  --muted-foreground: #5C5954;
+  --surface-muted: #EFECE6;
+  --border-subtle: #D8D2C7;
+
+  /* Typography Colors (WCAG AA/AAA contrast >= 6.8:1 on light surfaces) */
+  --foreground: #0A0A0A;
+  --muted-foreground: #43403C;
+  --subtle-foreground: #57534E;
+
+  /* Brand & Semantic Accents */
+  --brand-primary: #C81E25;
+  --brand-primary-hover: #A6161C;
+  --brand-dark: #111111;
+  --brand-success: #1F5E43;
+  --brand-success-light: #2A7A57;
+
+  /* Legacy Aliases (Preserved for compatibility) */
   --jet-black: #111111;
   --cerulean-blue: #C81E25;
   --neon-rose: #A6161C;
@@ -17,31 +30,109 @@
   --red-ruby: #A6161C;
   --green-logo: #1F5E43;
   --green-leaf: #2A7A57;
+
+  /* Radii & Shadows */
+  --radius-card: 1.25rem;
+  --radius-modal: 1.5rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 3px rgba(17, 17, 17, 0.04), 0 8px 24px -12px rgba(17, 17, 17, 0.06);
+  --shadow-elevated: 0 16px 40px -16px rgba(17, 17, 17, 0.08), 0 2px 6px rgba(17, 17, 17, 0.03);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-subtle: var(--border-subtle);
   --color-foreground: var(--foreground);
-  --color-jetblack: #111111;
-  --color-cerulean: #C81E25;
-  --color-neonrose: #A6161C;
+  --color-muted: var(--muted-foreground);
+  --color-jetblack: #0A0A0A;
+  --color-cerulean: #B91C1C;
+  --color-neonrose: #991B1B;
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-success: var(--brand-success);
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* Unified Design Token Utility Classes */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-primary-token {
+  background: var(--brand-dark);
+  color: #FFFFFF;
+  border-radius: var(--radius-pill);
+}
+.btn-primary-token:hover {
+  background: var(--brand-primary);
+}
+
 html {
   width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background-color: #F8F7F4;
-  color: #111111;
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   width: 100%;
   min-height: 100vh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sunlight readability boost for subtle/secondary text & placeholders */
+::placeholder {
+  color: #57534E;
+  opacity: 1;
+}
+
+/* Clear keyboard focus indicator for laptop Tab / Arrow navigation */
+:focus-visible {
+  outline: 2px solid #C81E25;
+  outline-offset: 2px;
+}
+
+/* Instant tactile click feedback on all interactive buttons */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), opacity 0.12s ease, background-color 0.15s ease;
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+/* Respect user's OS/browser reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .glass-card:hover,
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: none !important;
+  }
 }
 
 .font-editorial {

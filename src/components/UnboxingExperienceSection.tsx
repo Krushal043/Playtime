@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import LazyVideo from '@/components/common/LazyVideo';
 import {
   ShieldCheck,
   Package,
@@ -151,7 +152,6 @@ export default function UnboxingExperienceSection() {
                 fill
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 sizes="(max-width: 768px) 100vw, 50vw"
-                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 
@@ -188,7 +188,7 @@ export default function UnboxingExperienceSection() {
             {/* In-Line Video Player when toggled */}
             {isVideoPlaying && (
               <div className="mt-4 rounded-2xl overflow-hidden border border-slate-300 shadow-xl bg-black">
-                <video
+                <LazyVideo
                   src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
                   poster={current.imageUrl}
                   controls

@@ -9,6 +9,7 @@ import { Order } from '@/types';
 import AeroNavbar from '@/components/AeroNavbar';
 import AeroFooter from '@/components/AeroFooter';
 import { OrderSuccessSkeleton } from '@/components/Skeleton';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import {
   CheckCircle2,
   Package,
@@ -41,7 +42,7 @@ function OrderSuccessContent() {
   React.useEffect(() => {
     if (!localOrder && orderId) {
       const tokenParam = token ? `&token=${encodeURIComponent(token)}` : '';
-      fetch(`/api/orders?orderId=${encodeURIComponent(orderId)}${tokenParam}`)
+      fetchWithTimeout(`/api/orders?orderId=${encodeURIComponent(orderId)}${tokenParam}`, undefined, 8000)
         .then((r) => {
           if (r.status === 403) {
             setAccessDenied(true);

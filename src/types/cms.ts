@@ -92,7 +92,24 @@ export interface StoreSettingsMap {
   standards_grid?: StandardCardConfig[];
   bento_categories?: BentoItemConfig[];
   footer_config?: FooterConfig;
+  feature_flags?: FeatureFlagsConfig;
 }
+
+export interface FeatureFlagsConfig {
+  enableCod: boolean;
+  enableReviews: boolean;
+  enableSpinWheel: boolean;
+  enableOrderTracking: boolean;
+  enableMaintenanceMode: boolean;
+}
+
+export const DEFAULT_FEATURE_FLAGS: FeatureFlagsConfig = {
+  enableCod: true,
+  enableReviews: true,
+  enableSpinWheel: true,
+  enableOrderTracking: true,
+  enableMaintenanceMode: false,
+};
 
 export const DEFAULT_NAV_MENUS: NavMenuConfig[] = [
   { id: 'nav-1', label: 'Catalog', target: '/catalog', isVisible: true },

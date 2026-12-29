@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import Product from '@/models/Product';
 import { verifyAdminRequest } from '@/lib/auth';
-import { hasNoSqlInjection, isPayloadTooLarge } from '@/lib/security';
+import { hasNoSqlInjection, isPayloadTooLarge, claimRequestLock } from '@/lib/security';
 
 function normalizeProduct(prod: any) {
   const p = typeof prod.toObject === 'function' ? prod.toObject() : { ...prod };
@@ -61,6 +61,13 @@ export async function POST(request: Request) {
 
     if (!body.name || !body.basePrice) {
       return NextResponse.json({ success: false, message: 'Product name and base price are required' }, { status: 400 });
+    }
+
+    if (!claimRequestLock(`admin-prod:${admin.email}:${String(body.name).trim().toLowerCase()}`, 8000)) {
+      return NextResponse.json(
+        { success: false, message: 'Duplicate product creation request ignored.' },
+        { status: 409 }
+      );
     }
 
     try {
@@ -175,8 +182,16 @@ export async function PUT(request: Request) {
 
     delete body.galleryImagesText;
     delete body.galleryText;
+    delete body._id;
+    delete body.createdAt;
+    delete body.updatedAt;
+    delete body.__v;
 
-    const updated = await Product.findOneAndUpdate({ id: body.id }, body, { new: true });
+    const updated = await Product.findOneAndUpdate(
+      { id: body.id },
+      { $set: body },
+      { new: true }
+    );
     return NextResponse.json({ success: true, product: updated });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

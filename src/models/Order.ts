@@ -12,6 +12,7 @@ export interface IOrderItem {
 
 export interface IOrder extends Document {
   orderId: string;
+  idempotencyKey?: string;
   customer: {
     name: string;
     phone: string;
@@ -74,6 +75,7 @@ const OrderItemSchema = new Schema<IOrderItem>(
 const OrderSchema = new Schema<IOrder>(
   {
     orderId: { type: String, required: true, unique: true, index: true },
+    idempotencyKey: { type: String, unique: true, sparse: true, index: true },
     customer: {
       name: { type: String, required: true },
       phone: { type: String, required: true },
@@ -128,6 +130,12 @@ const OrderSchema = new Schema<IOrder>(
   },
   { timestamps: true }
 );
+
+OrderSchema.index({ createdAt: -1 });
+OrderSchema.index({ fulfillmentStatus: 1, createdAt: -1 });
+OrderSchema.index({ 'customer.name': 1 });
+OrderSchema.index({ 'customer.email': 1 }, { sparse: true });
+OrderSchema.index({ 'customer.phone': 1, paymentMethod: 1, fulfillmentStatus: 1, createdAt: -1 });
 
 export const Order: Model<IOrder> =
   mongoose.models.Order || mongoose.model<IOrder>('Order', OrderSchema);

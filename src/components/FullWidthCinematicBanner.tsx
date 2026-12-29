@@ -3,6 +3,8 @@
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import LazyVideo from '@/components/common/LazyVideo';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import {
   Play,
   Volume2,
@@ -22,6 +24,8 @@ export default function FullWidthCinematicBanner() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEscapeKey(isVideoModalOpen, () => setIsVideoModalOpen(false));
 
   const toggleMute = () => {
     if (videoRef.current) {
@@ -52,7 +56,7 @@ export default function FullWidthCinematicBanner() {
       
       {/* Background Cinematic Video with High-Res Fallback Poster */}
       <div className="absolute inset-0 z-0">
-        <video
+        <LazyVideo
           ref={videoRef}
           src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
           poster="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1600&auto=format&fit=crop&q=80"
@@ -226,7 +230,7 @@ export default function FullWidthCinematicBanner() {
 
             {/* Video Player */}
             <div className="relative aspect-video w-full bg-slate-950">
-              <video
+              <LazyVideo
                 src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
                 poster="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1600&auto=format&fit=crop&q=80"
                 controls

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import mongoose from 'mongoose';
 import { notFound } from 'next/navigation';
 import { getProductById, ALL_PRODUCTS } from '@/data/products';
 import { connectToDatabase } from '@/lib/mongodb';
@@ -42,7 +43,10 @@ async function getLiveOrStaticProduct(id: string): Promise<Product | null> {
 export async function generateStaticParams() {
   try {
     await connectToDatabase();
-    const dbProds = await ProductModel.find({ id: { $exists: true, $type: 'string', $ne: '' } }, 'id').lean();
+    const dbProds = await ProductModel.find(
+      { id: mongoose.trusted({ $exists: true, $type: 'string', $ne: '' }) },
+      'id'
+    ).lean();
     if (dbProds && dbProds.length > 0) {
       const valid = dbProds
         .map((p: any) => ({ id: typeof p.id === 'string' ? p.id.trim() : '' }))

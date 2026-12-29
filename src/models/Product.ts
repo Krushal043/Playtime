@@ -29,6 +29,7 @@ export interface IProduct extends Document {
   images: IProductImage[];
   videoUrl?: string;
   coverVideo?: boolean;
+  videoSlot?: number;
   description: string;
   features: string[];
   specs: {
@@ -41,6 +42,7 @@ export interface IProduct extends Document {
   };
   packs: IProductPack[];
   inStock: boolean;
+  stockCount?: number;
   discreetPackagingGuaranteed: boolean;
   howToUse: string[];
   isFeatured?: boolean;
@@ -93,6 +95,7 @@ const ProductSchema = new Schema<IProduct>(
     images: [ProductImageSchema],
     videoUrl: { type: String },
     coverVideo: { type: Boolean, default: false },
+    videoSlot: { type: Number, min: 1, max: 6, default: 6 },
     description: { type: String, required: true },
     features: [{ type: String }],
     specs: {
@@ -105,6 +108,7 @@ const ProductSchema = new Schema<IProduct>(
     },
     packs: [ProductPackSchema],
     inStock: { type: Boolean, default: true },
+    stockCount: { type: Number, default: 100 },
     discreetPackagingGuaranteed: { type: Boolean, default: true },
     howToUse: [{ type: String }],
     isFeatured: { type: Boolean, default: false },
@@ -117,6 +121,10 @@ const ProductSchema = new Schema<IProduct>(
     timestamps: true,
   }
 );
+
+ProductSchema.index({ sortOrder: 1, createdAt: -1 });
+ProductSchema.index({ category: 1, inStock: 1, basePrice: 1 });
+ProductSchema.index({ name: 'text', tagline: 'text', description: 'text' });
 
 // Prevent re-compilation in development
 export const Product: Model<IProduct> =

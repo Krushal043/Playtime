@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useEffect, useRef, useMemo } from 'react';
+import React, { useEffect, useRef, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { Product } from '@/types';
 import { ALL_PRODUCTS } from '@/data/products';
+import { useDebounce } from '@/hooks/useDebounce';
 
 interface SearchAutoSuggestionModalProps {
   isOpen: boolean;
@@ -81,6 +82,8 @@ export default function SearchAutoSuggestionModal({
 }: SearchAutoSuggestionModalProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const debouncedQuery = useDebounce(query, 200);
+  const [activeSuggestionIdx, setActiveSuggestionIdx] = useState<number>(-1);
 
   // Auto-focus input when opened
   useEffect(() => {
@@ -97,19 +100,10 @@ export default function SearchAutoSuggestionModal({
     };
   }, [isOpen]);
 
-  // Handle ESC key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
-  // Filter products live
-  const matchingProducts = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return SHOWCASE_PRODUCTS;
+  // Filter products live (debounced)
+  const { matchingProducts, hasExactMatch } = useMemo(() => {
+    const q = debouncedQuery.trim().toLowerCase();
+    if (!q) return { matchingProducts: SHOWCASE_PRODUCTS, hasExactMatch: true };
 
     const filtered = SHOWCASE_PRODUCTS.filter((prod) => {
       return (
@@ -119,8 +113,38 @@ export default function SearchAutoSuggestionModal({
       );
     });
 
-    return filtered.length > 0 ? filtered : SHOWCASE_PRODUCTS;
-  }, [query]);
+    return filtered.length > 0
+      ? { matchingProducts: filtered, hasExactMatch: true }
+      : { matchingProducts: SHOWCASE_PRODUCTS, hasExactMatch: false };
+  }, [debouncedQuery]);
+
+  // Handle ESC and Arrow key navigation across suggestions
+  useEffect(() => {
+    if (!isOpen) {
+      setActiveSuggestionIdx(-1);
+      return;
+    }
+    const maxItems = Math.min(5, matchingProducts.length);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        if (maxItems === 0) return;
+        e.preventDefault();
+        setActiveSuggestionIdx((prev) => (prev + 1) % maxItems);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        if (maxItems === 0) return;
+        e.preventDefault();
+        setActiveSuggestionIdx((prev) => (prev <= 0 ? maxItems - 1 : prev - 1));
+      } else if (e.key === 'Enter' && activeSuggestionIdx >= 0 && activeSuggestionIdx < maxItems) {
+        e.preventDefault();
+        handleSelectProductItem(matchingProducts[activeSuggestionIdx].id);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose, activeSuggestionIdx, matchingProducts]);
 
   const handleSearchSubmit = (searchTerm?: string) => {
     const term = (searchTerm ?? query).trim();
@@ -213,16 +237,33 @@ export default function SearchAutoSuggestionModal({
             PRODUCTS SECTION: 5-Card Horizontal Image Grid
            ======================================================== */}
         <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-8">
+          {!hasExactMatch && debouncedQuery.trim() && (
+            <div className="mb-4 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-amber-900 font-medium">
+                No exact match for <strong>&ldquo;{debouncedQuery.trim()}&rdquo;</strong> — showing popular formulations instead.
+              </span>
+              <button
+                type="button"
+                onClick={() => onQueryChange('')}
+                className="text-amber-900 font-bold underline hover:text-black cursor-pointer"
+              >
+                Clear search
+              </button>
+            </div>
+          )}
           <div className="text-[11px] font-medium uppercase tracking-widest text-gray-500 mb-4">
-            PRODUCTS
+            {hasExactMatch ? 'PRODUCTS' : 'POPULAR FORMULATIONS'}
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-            {matchingProducts.slice(0, 5).map((product) => (
-              <div
+            {matchingProducts.slice(0, 5).map((product, idx) => (
+              <button
+                type="button"
                 key={product.id}
                 onClick={() => handleSelectProductItem(product.id)}
-                className="group cursor-pointer flex flex-col text-left"
+                className={`group cursor-pointer flex flex-col text-left rounded-xl p-1 transition-all ${
+                  activeSuggestionIdx === idx ? 'ring-2 ring-[#C81E25] bg-neutral-50' : ''
+                }`}
               >
                 {/* Full-bleed Portrait Image */}
                 <div className="relative w-full aspect-[3/4] bg-neutral-100 overflow-hidden">
@@ -245,7 +286,7 @@ export default function SearchAutoSuggestionModal({
                     ₹{product.basePrice}
                   </p>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>

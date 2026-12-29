@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -10,6 +10,7 @@ import { Address, Order, OrderItem } from '@/types';
 import AeroNavbar from '@/components/AeroNavbar';
 import AeroFooter from '@/components/AeroFooter';
 import TurnstileCaptcha from '@/components/TurnstileCaptcha';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import {
   ShieldCheck,
   EyeOff,
@@ -83,6 +84,7 @@ export default function CheckoutClient() {
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const [upiApp, setUpiApp] = useState<'GPay' | 'PhonePe' | 'Paytm' | 'BHIM'>('GPay');
   const [pinLookupMsg, setPinLookupMsg] = useState<string | null>(null);
+  const idempotencyKeyRef = useRef<string>('');
 
   const handlePincodeChange = async (rawPin: string) => {
     const clean = rawPin.replace(/\D/g, '').slice(0, 6);
@@ -91,7 +93,7 @@ export default function CheckoutClient() {
 
     if (clean.length === 6) {
       try {
-        const res = await fetch(`https://api.postalpincode.in/pincode/${clean}`);
+        const res = await fetchWithTimeout(`https://api.postalpincode.in/pincode/${clean}`, undefined, 4000);
         const data = await res.json();
         const postOffice = data?.[0]?.PostOffice?.[0];
         if (postOffice?.District && postOffice?.State) {
@@ -119,6 +121,14 @@ export default function CheckoutClient() {
   });
   const [selectedBank, setSelectedBank] = useState('HDFC Bank');
 
+  // Reset idempotency key only when cart contents or payment method change
+  useEffect(() => {
+    idempotencyKeyRef.current =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `idem_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  }, [cart, paymentMethod, promoCode]);
+
   // Sync user addresses if available
   useEffect(() => {
     if (user?.addresses && user.addresses.length > 0) {
@@ -130,14 +140,46 @@ export default function CheckoutClient() {
     }
   }, [user]);
 
-  const handleApplyCoupon = (e: React.FormEvent) => {
+  // Sync abandoned cart in background when user enters a valid 10-digit phone
+  useEffect(() => {
+    const rawPhone = (addressForm.phone || user?.phone || '').replace(/\D/g, '').slice(-10);
+    if (rawPhone.length !== 10 || cart.length === 0) return;
+
+    const timer = setTimeout(() => {
+      fetchWithTimeout(
+        '/api/abandoned-carts',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: rawPhone,
+            name: addressForm.fullName || user?.name || '',
+            email: contactEmail.trim() || user?.email || '',
+            subtotal,
+            items: cart.map((item) => ({
+              productId: item.product.id,
+              productName: item.product.name,
+              packLabel: item.selectedPack.label,
+              quantity: item.quantity,
+              price: item.selectedPack.price,
+            })),
+          }),
+        },
+        5000
+      ).catch(() => {});
+    }, 1200);
+
+    return () => clearTimeout(timer);
+  }, [addressForm.phone, addressForm.fullName, user?.phone, user?.name, contactEmail, cart, subtotal]);
+
+  const handleApplyCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!couponInput.trim()) return;
-    const ok = applyPromo(couponInput);
+    const ok = await applyPromo(couponInput);
     if (ok) {
-      setCouponMsg({ text: 'Coupon applied! 10% instant discount subtracted.' });
+      setCouponMsg({ text: 'Coupon applied! Discount updated.' });
     } else {
-      setCouponMsg({ text: 'Invalid coupon. Try "PLAY10" for 10% off.', error: true });
+      setCouponMsg({ text: 'Invalid or expired coupon code.', error: true });
     }
   };
 
@@ -191,11 +233,15 @@ export default function CheckoutClient() {
     setOtpSending(true);
     setOtpStatus(null);
     try {
-      const res = await fetch('/api/auth/email-otp/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
+      const res = await fetchWithTimeout(
+        '/api/auth/email-otp/send',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        },
+        8000
+      );
       const data = await res.json();
       if (!res.ok || !data.success) {
         setOtpStatus({ text: data.message || 'Could not send OTP.', error: true });
@@ -219,15 +265,19 @@ export default function CheckoutClient() {
     setOtpVerifying(true);
     setOtpStatus(null);
     try {
-      const res = await fetch('/api/auth/email-otp/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: contactEmail.trim().toLowerCase(),
-          otp: otpInput.trim(),
-          otpToken,
-        }),
-      });
+      const res = await fetchWithTimeout(
+        '/api/auth/email-otp/verify',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: contactEmail.trim().toLowerCase(),
+            otp: otpInput.trim(),
+            otpToken,
+          }),
+        },
+        8000
+      );
       const data = await res.json();
       if (!res.ok || !data.success) {
         setOtpStatus({ text: data.message || 'Invalid OTP.', error: true });
@@ -284,12 +334,26 @@ export default function CheckoutClient() {
     };
 
     try {
-      // POST order directly to MongoDB database!
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      if (!idempotencyKeyRef.current) {
+        idempotencyKeyRef.current =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `idem_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      }
+      const idempotencyKey = idempotencyKeyRef.current;
+
+      // POST order directly to MongoDB database with Idempotency-Key & 15s timeout!
+      const res = await fetchWithTimeout(
+        '/api/orders',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Idempotency-Key': idempotencyKey,
+          },
+          body: JSON.stringify({
           orderId,
+          idempotencyKey,
           customer: {
             name: shippingAddress.fullName,
             phone: shippingAddress.phone,
@@ -321,7 +385,9 @@ export default function CheckoutClient() {
           turnstileToken: turnstileToken || undefined,
           emailVerifiedToken: emailVerifiedToken || undefined,
         }),
-      });
+        },
+        15000
+      );
 
       const data = await res.json();
       if (!res.ok || data?.success === false) {
@@ -1210,8 +1276,16 @@ export default function CheckoutClient() {
                 />
 
                 {orderError && (
-                  <div className="p-3 rounded-xl bg-[#C81E25]/10 border border-[#C81E25]/25 text-xs font-semibold text-[#C81E25]">
-                    {orderError}
+                  <div className="p-3.5 rounded-xl bg-[#C81E25]/10 border border-[#C81E25]/25 text-xs font-semibold text-[#C81E25] flex flex-wrap items-center justify-between gap-2">
+                    <span>{orderError}</span>
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={handlePlaceOrder}
+                      className="px-3.5 py-1.5 rounded-full bg-[#C81E25] hover:bg-[#A6161C] text-white text-[11px] font-bold cursor-pointer disabled:opacity-50 shrink-0"
+                    >
+                      {isSubmitting ? 'Retrying...' : 'Try Again'}
+                    </button>
                   </div>
                 )}
 

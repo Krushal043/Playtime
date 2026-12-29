@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, Address, Order } from '@/types';
+import { useToast } from '@/context/ToastContext';
 
 interface AuthContextType {
   user: User | null;
@@ -80,6 +81,7 @@ const SAMPLE_ORDERS: Order[] = [
 ];
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const { showToast } = useToast();
   const [user, setUser] = useState<User | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -125,16 +127,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = (phoneOrEmail: string, name?: string) => {
     const isEmail = phoneOrEmail.includes('@');
+    const cleanPhone = !isEmail ? phoneOrEmail : '9876543210';
+    const cleanEmail = isEmail ? phoneOrEmail : `${phoneOrEmail.replace(/\D/g, '')}@privatemail.in`;
+    const resolvedName = name?.trim() || (isEmail ? phoneOrEmail.split('@')[0] : 'Raftaar Member');
     const newUser: User = {
       id: `usr_${Date.now()}`,
-      name: name?.trim() || (isEmail ? phoneOrEmail.split('@')[0] : 'Playtime Member'),
-      email: isEmail ? phoneOrEmail : `${phoneOrEmail.replace(/\D/g, '')}@privatemail.in`,
-      phone: !isEmail ? phoneOrEmail : '9876543210',
+      name: resolvedName,
+      email: cleanEmail,
+      phone: cleanPhone,
       addresses: user?.addresses || [],
       defaultAddressId: user?.defaultAddressId
     };
     setUser(newUser);
     setIsAuthModalOpen(false);
+    showToast(`Welcome, ${resolvedName}!`, 'success');
+
+    // Persist login activity in MongoDB for Admin visibility
+    fetch('/api/customers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'login',
+        phone: cleanPhone,
+        email: cleanEmail,
+        name: resolvedName,
+      }),
+    }).catch(() => {});
   };
 
   const demoLogin = () => {
@@ -144,6 +162,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setUser(null);
+    fetch('/api/customers', { method: 'DELETE' }).catch(() => {});
+    showToast('Signed out successfully', 'info');
   };
 
   const addAddress = (addressData: Omit<Address, 'id'>): Address => {

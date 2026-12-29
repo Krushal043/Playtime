@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { connectToDatabase } from '@/lib/mongodb';
 import Order from '@/models/Order';
 import Product from '@/models/Product';
 import Coupon from '@/models/Coupon';
+import AbandonedCart from '@/models/AbandonedCart';
 import { ALL_PRODUCTS } from '@/data/products';
 import {
   verifyAdminRequest,
@@ -21,6 +23,8 @@ import {
   verifyTurnstileToken,
 } from '@/lib/security';
 import { verifyEmailVerifiedToken } from '@/lib/emailOtp';
+import { enqueueBackgroundTask } from '@/lib/queue';
+import { withCircuitBreaker } from '@/lib/circuitBreaker';
 
 /**
  * Helper to mask phone numbers for public/unauthenticated views
@@ -60,6 +64,30 @@ export async function POST(request: Request) {
         { success: false, message: 'Invalid characters in request.' },
         { status: 400 }
       );
+    }
+
+    // Idempotency check: prevent duplicate charges / orders on double-click or network retry
+    const rawIdempotencyKey = (
+      request.headers.get('idempotency-key') ||
+      body.idempotencyKey ||
+      ''
+    )
+      .toString()
+      .trim()
+      .slice(0, 128);
+
+    if (rawIdempotencyKey) {
+      const existingOrder = await Order.findOne({ idempotencyKey: rawIdempotencyKey }).lean();
+      if (existingOrder) {
+        const accessToken = await createOrderAccessToken(existingOrder.orderId);
+        return NextResponse.json({
+          success: true,
+          deduplicated: true,
+          orderId: existingOrder.orderId,
+          accessToken,
+          order: existingOrder,
+        });
+      }
     }
 
     // Optional Cloudflare Turnstile verification (active when TURNSTILE_SECRET_KEY is set)
@@ -126,10 +154,10 @@ export async function POST(request: Request) {
     if (isCodOrder) {
       const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
       const recentCodCount = await Order.countDocuments({
-        'customer.phone': { $in: [rawPhone, normalizedPhone, `+91${normalizedPhone}`] },
+        'customer.phone': mongoose.trusted({ $in: [rawPhone, normalizedPhone, `+91${normalizedPhone}`] }),
         paymentMethod: 'COD',
-        fulfillmentStatus: { $in: ['pending', 'confirmed'] },
-        createdAt: { $gte: twentyFourHoursAgo },
+        fulfillmentStatus: mongoose.trusted({ $in: ['pending', 'confirmed'] }),
+        createdAt: mongoose.trusted({ $gte: twentyFourHoursAgo }),
       });
 
       if (recentCodCount >= 2) {
@@ -223,22 +251,34 @@ export async function POST(request: Request) {
             calculatedDiscount = Math.min(calculatedSubtotal, Number(couponRecord.discountValue));
           }
 
-          // Increment coupon usage
-          await Coupon.findOneAndUpdate({ code: rawCoupon }, { $inc: { timesUsed: 1 } });
+          // Increment coupon usage in background queue after response is sent
+          enqueueBackgroundTask(
+            'increment-coupon-usage',
+            { code: rawCoupon },
+            async () => {
+              await Coupon.findOneAndUpdate({ code: rawCoupon }, { $inc: { timesUsed: 1 } });
+            }
+          );
         }
       }
     }
 
-    const shippingFee = calculatedSubtotal > 499 ? 0 : 0; // Free shipping standard
-    const finalTotalAmount = Math.max(0, calculatedSubtotal - calculatedDiscount + shippingFee);
+    const prepaidDiscount =
+      !isCodOrder && calculatedSubtotal > 0
+        ? Math.min(100, Math.max(25, Math.round(calculatedSubtotal * 0.05)))
+        : 0;
+    const totalDiscount = calculatedDiscount + prepaidDiscount;
+    const shippingFee = isCodOrder && calculatedSubtotal > 0 ? 49 : 0; // ₹49 COD fee, Free Prepaid shipping
+    const finalTotalAmount = Math.max(0, calculatedSubtotal - totalDiscount + shippingFee);
 
     // 3. Generate non-sequential, cryptographically unpredictable Order ID
     const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
     const timestampPart = Date.now().toString(36).toUpperCase().slice(-4);
     const orderId = `ORD-${timestampPart}-${randomSuffix}`;
 
-    const newOrder = await Order.create({
+    const orderPayload = {
       orderId,
+      ...(rawIdempotencyKey ? { idempotencyKey: rawIdempotencyKey } : {}),
       customer: {
         name: (body.customer?.name || body.shippingAddress?.fullName || 'Valued Customer').slice(0, 80),
         phone: (body.customer?.phone || body.shippingAddress?.phone || '').slice(0, 20),
@@ -254,22 +294,129 @@ export async function POST(request: Request) {
       items: validatedItems,
       pricing: {
         subtotal: calculatedSubtotal,
-        discount: calculatedDiscount,
+        discount: totalDiscount,
         shippingFee,
         totalAmount: finalTotalAmount,
         promoCode: calculatedDiscount > 0 ? rawCoupon : undefined,
       },
       paymentMethod: (body.paymentMethod === 'UPI' ? 'UPI' : body.paymentMethod === 'CARD' ? 'CARD' : 'COD') as 'COD' | 'UPI' | 'CARD',
       paymentStatus: (body.paymentMethod === 'UPI' || body.paymentMethod === 'CARD' ? 'paid' : 'pending') as 'pending' | 'paid',
-      fulfillmentStatus: 'pending',
+      fulfillmentStatus: 'pending' as const,
       notes: (
         body.notes ||
         (body.discreetDeliveryPreference?.customNote ? `Note: ${body.discreetDeliveryPreference.customNote}` : '')
       ).slice(0, 300),
-    });
+    };
+
+    let newOrder: any;
+    const session = await mongoose.startSession();
+    try {
+      session.startTransaction();
+      try {
+        const [created] = await Order.create([orderPayload], { session });
+        newOrder = created;
+        await session.commitTransaction();
+      } catch (txErr: any) {
+        if (session.inTransaction()) {
+          await session.abortTransaction();
+        }
+        // Fallback when running on standalone MongoDB without replica set
+        if (
+          typeof txErr?.message === 'string' &&
+          txErr.message.includes('Transaction numbers are only allowed on a replica set')
+        ) {
+          newOrder = await Order.create(orderPayload);
+        } else {
+          throw txErr;
+        }
+      }
+    } catch (createErr: any) {
+      // Handle simultaneous race condition with identical Idempotency-Key
+      if (createErr?.code === 11000 && rawIdempotencyKey) {
+        const existingOrder = await Order.findOne({ idempotencyKey: rawIdempotencyKey }).lean();
+        if (existingOrder) {
+          const accessToken = await createOrderAccessToken(existingOrder.orderId);
+          return NextResponse.json({
+            success: true,
+            deduplicated: true,
+            orderId: existingOrder.orderId,
+            accessToken,
+            order: existingOrder,
+          });
+        }
+      }
+      throw createErr;
+    } finally {
+      await session.endSession();
+    }
 
     const createdOrder = newOrder as any;
     const accessToken = await createOrderAccessToken(createdOrder.orderId);
+
+    enqueueBackgroundTask(
+      'order-created',
+      {
+        orderId: createdOrder.orderId,
+        totalAmount: finalTotalAmount,
+        paymentMethod: createdOrder.paymentMethod,
+      },
+      async () => {
+        // 1. Decrement product stockCount in background
+        for (const item of validatedItems) {
+          await Product.findOneAndUpdate(
+            { id: item.productId },
+            { $inc: { stockCount: -item.quantity } }
+          ).catch(() => {});
+        }
+
+        // 1b. Mark abandoned cart recovered for this customer phone
+        const cleanPhone = normalizeIndianPhone(createdOrder.customer?.phone || '');
+        if (cleanPhone.length === 10) {
+          await AbandonedCart.findOneAndUpdate(
+            { phone: cleanPhone },
+            { $set: { status: 'recovered' } }
+          ).catch(() => {});
+        }
+
+        // 2. Send discreet order confirmation email via Resend if configured & email provided
+        const resendApiKey = process.env.RESEND_API_KEY?.trim();
+        const customerEmail = createdOrder.customer?.email?.trim();
+        if (resendApiKey && customerEmail && !customerEmail.endsWith('@privatemail.in')) {
+          const fromEmail = process.env.RESEND_FROM_EMAIL || 'Raftaar <onboarding@resend.dev>';
+          await withCircuitBreaker(
+            'resend-email',
+            async () => {
+              const res = await fetch('https://api.resend.com/emails', {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${resendApiKey}`,
+                  'Content-Type': 'application/json',
+                },
+                signal: AbortSignal.timeout(5000),
+                body: JSON.stringify({
+                  from: fromEmail,
+                  to: [customerEmail],
+                  subject: `Order #${createdOrder.orderId} Confirmed | Raftaar`,
+                  html: `
+                    <div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#F8F7F4;border-radius:16px;border:1px solid #E6E2DA;">
+                      <p style="font-size:12px;font-weight:700;color:#1F5E43;text-transform:uppercase;margin:0 0 8px;">Discreet Order Confirmed</p>
+                      <h2 style="font-size:20px;color:#111111;margin:0 0 12px;">Thank you, ${createdOrder.customer?.name || 'Customer'}!</h2>
+                      <p style="font-size:13px;color:#5C5954;margin:0 0 16px;">Your order <strong>#${createdOrder.orderId}</strong> has been confirmed and will ship in a 100% plain unmarked box (Billing: PT Logistics).</p>
+                      <div style="background:#FFFFFF;border:1px solid #E6E2DA;border-radius:12px;padding:14px;font-size:13px;color:#111111;">
+                        <p style="margin:0 0 6px;"><strong>Total Amount:</strong> ₹${finalTotalAmount.toLocaleString('en-IN')}</p>
+                        <p style="margin:0;"><strong>Payment Method:</strong> ${createdOrder.paymentMethod}</p>
+                      </div>
+                    </div>
+                  `,
+                }),
+              });
+              if (!res.ok) throw new Error(`Resend HTTP ${res.status}`);
+            },
+            () => undefined
+          );
+        }
+      }
+    );
 
     return NextResponse.json({
       success: true,

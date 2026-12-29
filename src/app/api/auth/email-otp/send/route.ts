@@ -5,8 +5,10 @@ import {
   hasNoSqlInjection,
   isPayloadTooLarge,
   verifyEmailAddress,
+  claimRequestLock,
 } from '@/lib/security';
 import { createOtpToken, generateNumericOtp } from '@/lib/emailOtp';
+import { withCircuitBreaker } from '@/lib/circuitBreaker';
 
 export async function POST(request: Request) {
   try {
@@ -44,41 +46,59 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!claimRequestLock(`otp:${email}`, 10000)) {
+      return NextResponse.json(
+        { success: false, message: 'OTP already sent. Please wait 10 seconds before retrying.' },
+        { status: 429 }
+      );
+    }
+
     const otp = generateNumericOtp();
     const otpToken = createOtpToken(email, otp, 600);
     const resendApiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.RESEND_FROM_EMAIL || 'Raftaar <onboarding@resend.dev>';
 
     if (resendApiKey) {
-      const emailRes = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendApiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [email],
-          subject: `${otp} is your Raftaar verification code`,
-          html: `
-            <div style="font-family:sans-serif;max-width:460px;margin:0 auto;padding:24px;background:#F8F7F4;border-radius:16px;border:1px solid #E6E2DA;">
-              <p style="font-size:12px;font-weight:700;color:#C81E25;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 8px;">Raftaar Verification</p>
-              <h2 style="font-size:20px;color:#111111;margin:0 0 12px;">Your 6-digit OTP Code</h2>
-              <div style="font-size:28px;font-weight:800;letter-spacing:6px;color:#111111;background:#FFFFFF;border:1px solid #E6E2DA;padding:14px 20px;border-radius:12px;text-align:center;margin:16px 0;">
-                ${otp}
-              </div>
-              <p style="font-size:12px;color:#5C5954;margin:0;">Valid for 10 minutes. Do not share this code with anyone.</p>
-            </div>
-          `,
-        }),
-      });
+      const emailSent = await withCircuitBreaker(
+        'resend-email',
+        async () => {
+          const emailRes = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${resendApiKey}`,
+              'Content-Type': 'application/json',
+            },
+            signal: AbortSignal.timeout(5000),
+            body: JSON.stringify({
+              from: fromEmail,
+              to: [email],
+              subject: `${otp} is your Raftaar verification code`,
+              html: `
+                <div style="font-family:sans-serif;max-width:460px;margin:0 auto;padding:24px;background:#F8F7F4;border-radius:16px;border:1px solid #E6E2DA;">
+                  <p style="font-size:12px;font-weight:700;color:#C81E25;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 8px;">Raftaar Verification</p>
+                  <h2 style="font-size:20px;color:#111111;margin:0 0 12px;">Your 6-digit OTP Code</h2>
+                  <div style="font-size:28px;font-weight:800;letter-spacing:6px;color:#111111;background:#FFFFFF;border:1px solid #E6E2DA;padding:14px 20px;border-radius:12px;text-align:center;margin:16px 0;">
+                    ${otp}
+                  </div>
+                  <p style="font-size:12px;color:#5C5954;margin:0;">Valid for 10 minutes. Do not share this code with anyone.</p>
+                </div>
+              `,
+            }),
+          });
 
-      if (!emailRes.ok) {
-        const errText = await emailRes.text();
-        console.error('Resend OTP email error:', errText);
+          if (!emailRes.ok) {
+            const errText = await emailRes.text();
+            throw new Error(`Resend HTTP ${emailRes.status}: ${errText}`);
+          }
+          return true;
+        },
+        () => false
+      );
+
+      if (!emailSent) {
         return NextResponse.json(
-          { success: false, message: 'Failed to send OTP email. Please try again.' },
-          { status: 502 }
+          { success: false, message: 'Email service temporarily busy. Please try again in 30 seconds.' },
+          { status: 503 }
         );
       }
 

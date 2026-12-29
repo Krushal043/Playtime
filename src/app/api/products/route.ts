@@ -2,9 +2,20 @@ import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import Product from '@/models/Product';
 import { ALL_PRODUCTS } from '@/data/products';
+import { optimizeCloudinaryUrl } from '@/lib/cloudinary';
+import { withCircuitBreaker } from '@/lib/circuitBreaker';
 
 function normalizeProduct(prod: any) {
   const p = typeof prod.toObject === 'function' ? prod.toObject() : { ...prod };
+  if (p.image) p.image = optimizeCloudinaryUrl(p.image);
+  if (p.videoUrl) p.videoUrl = optimizeCloudinaryUrl(p.videoUrl);
+  if (Array.isArray(p.images)) {
+    p.images = p.images.map((img: any) =>
+      img && typeof img === 'object' && img.url
+        ? { ...img, url: optimizeCloudinaryUrl(img.url) }
+        : img
+    );
+  }
   if (!p.packs || !Array.isArray(p.packs) || p.packs.length === 0) {
     const price = Number(p.basePrice) || 499;
     const origPrice = Number(p.originalPrice) || Math.round(price * 1.4);
@@ -74,6 +85,10 @@ function filterAndSortProducts(list: any[], searchParams: URLSearchParams) {
   return filtered;
 }
 
+const PUBLIC_CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+};
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
@@ -81,25 +96,38 @@ export async function GET(request: Request) {
   const limitParam = searchParams.get('limit');
 
   try {
-    await connectToDatabase();
+    const baseList = await withCircuitBreaker(
+      'mongodb',
+      async () => {
+        await connectToDatabase();
+        if (id) {
+          const product = await Product.findOne({ id }).lean();
+          return product ? [normalizeProduct(product)] : [];
+        }
+        const dbProducts = await Product.find({}).sort({ sortOrder: 1, createdAt: -1 }).lean();
+        return dbProducts && dbProducts.length > 0
+          ? dbProducts.map(normalizeProduct)
+          : ALL_PRODUCTS.map(normalizeProduct);
+      },
+      () => {
+        if (id) {
+          const staticProd = ALL_PRODUCTS.find((p) => p.id === id);
+          return staticProd ? [normalizeProduct(staticProd)] : [];
+        }
+        return ALL_PRODUCTS.map(normalizeProduct);
+      }
+    );
 
     if (id) {
-      const product = await Product.findOne({ id });
-      if (product) {
-        return NextResponse.json({ success: true, product: normalizeProduct(product) });
-      }
-      const staticProd = ALL_PRODUCTS.find((p) => p.id === id);
-      return NextResponse.json({
-        success: true,
-        product: staticProd ? normalizeProduct(staticProd) : null,
-      });
+      const staticProd = baseList[0] || ALL_PRODUCTS.find((p) => p.id === id);
+      return NextResponse.json(
+        {
+          success: true,
+          product: staticProd ? normalizeProduct(staticProd) : null,
+        },
+        { headers: PUBLIC_CACHE_HEADERS }
+      );
     }
-
-    const dbProducts = await Product.find({}).sort({ sortOrder: 1, createdAt: -1 });
-    const baseList =
-      dbProducts && dbProducts.length > 0
-        ? dbProducts.map(normalizeProduct)
-        : ALL_PRODUCTS.map(normalizeProduct);
 
     if (pageParam || limitParam) {
       const page = Math.max(1, Number(pageParam) || 1);
@@ -109,17 +137,20 @@ export async function GET(request: Request) {
       const start = (page - 1) * limit;
       const paged = filtered.slice(start, start + limit);
 
-      return NextResponse.json({
-        success: true,
-        products: paged,
-        total,
-        page,
-        limit,
-        hasMore: start + paged.length < total,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          products: paged,
+          total,
+          page,
+          limit,
+          hasMore: start + paged.length < total,
+        },
+        { headers: PUBLIC_CACHE_HEADERS }
+      );
     }
 
-    return NextResponse.json({ success: true, products: baseList });
+    return NextResponse.json({ success: true, products: baseList }, { headers: PUBLIC_CACHE_HEADERS });
   } catch (error: any) {
     console.error('Products fetch error, falling back to static data:', error);
     const baseList = ALL_PRODUCTS.map(normalizeProduct);
@@ -132,16 +163,19 @@ export async function GET(request: Request) {
       const start = (page - 1) * limit;
       const paged = filtered.slice(start, start + limit);
 
-      return NextResponse.json({
-        success: true,
-        products: paged,
-        total,
-        page,
-        limit,
-        hasMore: start + paged.length < total,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          products: paged,
+          total,
+          page,
+          limit,
+          hasMore: start + paged.length < total,
+        },
+        { headers: PUBLIC_CACHE_HEADERS }
+      );
     }
 
-    return NextResponse.json({ success: true, products: baseList });
+    return NextResponse.json({ success: true, products: baseList }, { headers: PUBLIC_CACHE_HEADERS });
   }
 }

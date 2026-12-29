@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { Product, ProductPack } from '@/types';
 import { X, Star, EyeOff, Check, ShoppingBag } from 'lucide-react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface ProductQuickViewProps {
   product: Product | null;
@@ -15,6 +16,8 @@ export default function ProductQuickView({ product, onClose, onAddToCart }: Prod
   const [selectedPackIndex, setSelectedPackIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+
+  useEscapeKey(Boolean(product), onClose);
 
   if (!product) return null;
 

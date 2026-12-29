@@ -21,8 +21,19 @@ interface ErrorProps {
 
 export default function ErrorPage({ error, reset }: ErrorProps) {
   useEffect(() => {
-    // Log the error securely for diagnostics
-    console.error('Playtime runtime error captured:', error);
+    // Log the error securely for diagnostics & report to Admin Error Tracker
+    console.error('Raftaar runtime error captured:', error);
+    fetch('/api/errors', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'frontend',
+        message: error?.message || 'Runtime UI Error',
+        stack: error?.stack,
+        digest: error?.digest,
+        url: typeof window !== 'undefined' ? window.location.pathname : '',
+      }),
+    }).catch(() => {});
   }, [error]);
 
   return (

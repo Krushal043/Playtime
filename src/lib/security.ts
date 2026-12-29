@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import dns from 'dns/promises';
+import { withCircuitBreaker } from '@/lib/circuitBreaker';
 
 /**
  * Safely extract the client IP address from reverse-proxy headers.
@@ -27,6 +28,84 @@ export function timingSafeEqualStr(a: string, b: string): boolean {
     return false;
   }
   return crypto.timingSafeEqual(bufA, bufB);
+}
+
+/**
+ * Hashes a password with a random 16-byte salt using scrypt (N=16384, r=8, p=1).
+ * Format: scrypt$16384$8$1$<saltHex>$<hashHex>
+ */
+export function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 });
+  return `scrypt$16384$8$1$${salt}$${derived.toString('hex')}`;
+}
+
+/**
+ * Verifies a plaintext password against a stored scrypt hash in constant time.
+ */
+export function verifyPassword(password: string, storedHash: string): boolean {
+  if (!password || !storedHash) return false;
+  const parts = storedHash.trim().split('$');
+  if (parts.length !== 6 || parts[0] !== 'scrypt') return false;
+
+  const N = Number(parts[1]);
+  const r = Number(parts[2]);
+  const p = Number(parts[3]);
+  const salt = parts[4];
+  const expectedHex = parts[5];
+
+  if (!N || !r || !p || !salt || !expectedHex) return false;
+
+  try {
+    const expectedBuf = Buffer.from(expectedHex, 'hex');
+    const derivedBuf = crypto.scryptSync(password, salt, expectedBuf.length, { N, r, p });
+    if (derivedBuf.length !== expectedBuf.length) return false;
+    return crypto.timingSafeEqual(derivedBuf, expectedBuf);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Verifies an HMAC-SHA256 webhook signature (e.g. Razorpay `x-razorpay-signature`)
+ * against the exact raw request body in constant time.
+ */
+export function verifyWebhookSignature(
+  rawBody: string,
+  receivedSignature: string | null | undefined,
+  secret: string | undefined
+): boolean {
+  if (!rawBody || !receivedSignature || !secret) return false;
+  try {
+    const expectedHex = crypto
+      .createHmac('sha256', secret)
+      .update(rawBody, 'utf8')
+      .digest('hex');
+    return timingSafeEqualStr(expectedHex, receivedSignature.trim());
+  } catch {
+    return false;
+  }
+}
+
+const activeRequestLocks = new Map<string, number>();
+
+/**
+ * Prevents duplicate rapid submissions (double-click / retry storms) for `ttlMs`.
+ * Returns `true` if lock acquired (proceed), `false` if duplicate request is already in window.
+ */
+export function claimRequestLock(key: string, ttlMs: number = 5000): boolean {
+  const now = Date.now();
+  if (activeRequestLocks.size > 2000) {
+    for (const [k, exp] of activeRequestLocks) {
+      if (exp < now) activeRequestLocks.delete(k);
+    }
+  }
+  const existingExp = activeRequestLocks.get(key);
+  if (existingExp && existingExp > now) {
+    return false;
+  }
+  activeRequestLocks.set(key, now + ttlMs);
+  return true;
 }
 
 /**
@@ -159,6 +238,10 @@ export async function verifyTurnstileToken(
   token: string | undefined | null,
   ip?: string
 ): Promise<{ ok: boolean; error?: string }> {
+  if (process.env.NODE_ENV !== 'production') {
+    return { ok: true };
+  }
+
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
     return { ok: true };
@@ -168,26 +251,33 @@ export async function verifyTurnstileToken(
     return { ok: false, error: 'Please complete the security verification check.' };
   }
 
-  try {
-    const formData = new URLSearchParams();
-    formData.append('secret', secret);
-    formData.append('response', token);
-    if (ip && ip !== '127.0.0.1') {
-      formData.append('remoteip', ip);
-    }
+  return withCircuitBreaker(
+    'turnstile',
+    async () => {
+      const formData = new URLSearchParams();
+      formData.append('secret', secret);
+      formData.append('response', token);
+      if (ip && ip !== '127.0.0.1') {
+        formData.append('remoteip', ip);
+      }
 
-    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: formData.toString(),
-    });
-    const data = await res.json();
+      const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString(),
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!res.ok) {
+        throw new Error(`Turnstile HTTP ${res.status}`);
+      }
+      const data = await res.json();
 
-    if (!data?.success) {
-      return { ok: false, error: 'Security verification failed. Please retry.' };
-    }
-    return { ok: true };
-  } catch {
-    return { ok: false, error: 'Unable to verify security check. Please try again.' };
-  }
+      if (!data?.success) {
+        return { ok: false, error: 'Security verification failed. Please retry.' };
+      }
+      return { ok: true };
+    },
+    // Fail-open when Cloudflare Turnstile service itself is down so checkout/login isn't blocked
+    () => ({ ok: true })
+  );
 }

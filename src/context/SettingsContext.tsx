@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import {
   StoreSettingsMap,
   NavMenuConfig,
@@ -10,6 +11,7 @@ import {
   TimelineStepConfig,
   StandardCardConfig,
   FooterConfig,
+  FeatureFlagsConfig,
   DEFAULT_NAV_MENUS,
   DEFAULT_MARQUEE_ITEMS,
   DEFAULT_FAQS,
@@ -17,6 +19,7 @@ import {
   DEFAULT_TIMELINE_STEPS,
   DEFAULT_STANDARDS_GRID,
   DEFAULT_FOOTER_CONFIG,
+  DEFAULT_FEATURE_FLAGS,
 } from '@/types/cms';
 
 interface SettingsContextType {
@@ -28,6 +31,7 @@ interface SettingsContextType {
   timelineSteps: TimelineStepConfig[];
   standardsGrid: StandardCardConfig[];
   footerConfig: FooterConfig;
+  featureFlags: FeatureFlagsConfig;
   loading: boolean;
   refreshSettings: () => Promise<void>;
 }
@@ -41,6 +45,7 @@ const SettingsContext = createContext<SettingsContextType>({
   timelineSteps: DEFAULT_TIMELINE_STEPS,
   standardsGrid: DEFAULT_STANDARDS_GRID,
   footerConfig: DEFAULT_FOOTER_CONFIG,
+  featureFlags: DEFAULT_FEATURE_FLAGS,
   loading: true,
   refreshSettings: async () => {},
 });
@@ -51,7 +56,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
 
   const fetchSettings = async () => {
     try {
-      const res = await fetch('/api/settings');
+      const res = await fetchWithTimeout('/api/settings', undefined, 6000);
       const data = await res.json();
       if (data.success && data.settings) {
         setSettings(data.settings);
@@ -92,6 +97,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     : DEFAULT_STANDARDS_GRID;
 
   const footerConfig = settings.footer_config || DEFAULT_FOOTER_CONFIG;
+  const featureFlags: FeatureFlagsConfig = {
+    ...DEFAULT_FEATURE_FLAGS,
+    ...(settings.feature_flags || {}),
+  };
 
   return (
     <SettingsContext.Provider
@@ -104,6 +113,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         timelineSteps,
         standardsGrid,
         footerConfig,
+        featureFlags,
         loading,
         refreshSettings: fetchSettings,
       }}

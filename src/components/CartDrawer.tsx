@@ -121,16 +121,16 @@ export default function CartDrawer(props: CartDrawerProps) {
 
   if (!isOpen) return null;
 
-  const applyCode = (rawCode: string) => {
+  const applyCode = async (rawCode: string) => {
     const clean = rawCode.trim().toUpperCase();
     if (!clean) return;
-    const success = cartContext.applyPromo(clean);
+    const success = await cartContext.applyPromo(clean);
     if (success) {
       setCouponMsg(null);
       setCouponInput('');
       setCouponOpen(false);
     } else {
-      setCouponMsg({ text: 'Invalid code. Try PLAY10 or VIP20.', error: true });
+      setCouponMsg({ text: 'Invalid or expired coupon code.', error: true });
     }
   };
 
@@ -250,11 +250,11 @@ export default function CartDrawer(props: CartDrawerProps) {
                         </span>
                       ) : subtotal >= 999 ? (
                         <span>
-                          Free Shipping unlocked! Add <strong className="text-[#C81E25]">₹{(1499 - subtotal).toLocaleString('en-IN')}</strong> for <strong>Free Silk Pouch</strong>
+                          Free Prepaid Shipping! Add <strong className="text-[#C81E25]">₹{(1499 - subtotal).toLocaleString('en-IN')}</strong> for <strong>Free Silk Pouch</strong>
                         </span>
                       ) : (
                         <span>
-                          Add <strong className="text-[#C81E25]">₹{(999 - subtotal).toLocaleString('en-IN')}</strong> for <strong>FREE Discreet Shipping</strong>
+                          Free Prepaid Shipping unlocked! Add <strong className="text-[#C81E25]">₹{(999 - subtotal).toLocaleString('en-IN')}</strong> for <strong>Priority Dispatch</strong>
                         </span>
                       )}
                     </span>

@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import LazyVideo from '@/components/common/LazyVideo';
 import {
   ChevronLeft,
   ChevronRight,
@@ -233,8 +234,9 @@ export default function ProductRecommendationCarousel({
                   className="relative aspect-[4/3.5] w-full rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] overflow-hidden block"
                 >
                   {product.coverVideo && product.videoUrl ? (
-                    <video
+                    <LazyVideo
                       src={product.videoUrl}
+                      poster={product.image}
                       autoPlay
                       muted
                       loop

@@ -7,6 +7,9 @@ import { INFLUENCER_VIDEOS, InfluencerVideo } from '@/data/influencerVideos';
 import { Product, ProductPack } from '@/types';
 import { LAUNCH_PRODUCTS } from '@/data/products';
 import { VideoReelsSkeleton } from '@/components/Skeleton';
+import LazyVideo from '@/components/common/LazyVideo';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import {
   Play,
   Pause,
@@ -39,9 +42,11 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
   const [modalMuted, setModalMuted] = useState(false);
   const [addedVideoId, setAddedVideoId] = useState<string | null>(null);
 
+  useEscapeKey(Boolean(selectedVideo), () => setSelectedVideo(null));
+
   // Fetch dynamic videos from MongoDB
   useEffect(() => {
-    fetch('/api/videos')
+    fetchWithTimeout('/api/videos', undefined, 7000)
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.videos) && data.videos.length > 0) {
@@ -223,12 +228,20 @@ export default function InfluencerVideoSection({ onAddToCart }: InfluencerVideoS
                 className="w-[var(--card-step)] shrink-0 px-2 sm:px-2.5"
               >
                 <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedVideo(video)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedVideo(video);
+                    }
+                  }}
                   className="group relative h-[410px] sm:h-[480px] rounded-3xl overflow-hidden glass-card card-3d-hover border border-white/95 shadow-xl hover:shadow-2xl cursor-pointer transition-all duration-500 select-none flex flex-col justify-between hover:border-emerald-500/40"
                 >
                   {/* Background Video / Animated Poster Loop */}
                   <div className="absolute inset-0 bg-slate-900 z-0">
-                    <video
+                    <LazyVideo
                       ref={(el) => {
                         videoRefs.current[video.id] = el;
                       }}

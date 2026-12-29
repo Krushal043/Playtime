@@ -53,6 +53,33 @@ export default function AeroNavbar({
     setLocalSearch(searchQuery);
   }, [searchQuery]);
 
+  // Global keyboard shortcuts: Ctrl+K or '/' opens Search, Esc closes mobile menu
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchModalOpen(true);
+      } else if (!isTyping && e.key === '/') {
+        e.preventDefault();
+        setIsSearchModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
     if (pathname === '/') {
@@ -103,9 +130,11 @@ export default function AeroNavbar({
           {/* Center: Search Bar + Nav Links */}
           <div className="hidden lg:flex items-center gap-7">
             {/* Search Input Trigger */}
-            <div
+            <button
+              type="button"
               onClick={() => setIsSearchModalOpen(true)}
-              className="relative w-64 xl:w-72 cursor-pointer group"
+              aria-label="Search formulations (Ctrl+K)"
+              className="relative w-64 xl:w-72 cursor-pointer group text-left"
             >
               <div className="w-full bg-white/10 hover:bg-white/15 text-neutral-200 text-xs font-medium pl-4 pr-2 py-1.5 rounded-full border border-white/15 flex items-center justify-between transition-colors">
                 <span className={localSearch ? 'text-white font-medium truncate max-w-[180px]' : 'text-neutral-400'}>
@@ -115,7 +144,7 @@ export default function AeroNavbar({
                   <Search className="w-3.5 h-3.5" />
                 </div>
               </div>
-            </div>
+            </button>
 
             {/* Navigation Links */}
             <nav className="flex items-center gap-5 xl:gap-6 text-xs font-semibold text-neutral-300">

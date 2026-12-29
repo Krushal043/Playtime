@@ -6,12 +6,16 @@ import Link from 'next/link';
 import { ALL_PRODUCTS } from '@/data/products';
 import { Product, ProductPack, CategoryType } from '@/types';
 import { useCart } from '@/context/CartContext';
+import { useDebounce } from '@/hooks/useDebounce';
+import { useScrollRestoration } from '@/hooks/useScrollRestoration';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import AeroNavbar from '@/components/AeroNavbar';
 import AeroFooter from '@/components/AeroFooter';
 import ProductQuickView from '@/components/ProductQuickView';
 import WhatsAppChatButton from '@/components/WhatsAppChatButton';
 import { ProductCardSkeleton } from '@/components/Skeleton';
 import ProductBadges from '@/components/ProductBadges';
+import EmptyState from '@/components/common/EmptyState';
 import {
   Search,
   SlidersHorizontal,
@@ -35,9 +39,12 @@ export default function CatalogClient() {
   const [totalCount, setTotalCount] = useState<number>(ALL_PRODUCTS.length);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  useScrollRestoration('catalog', !loading);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
+  const debouncedSearchQuery = useDebounce(searchQuery, 350);
   const [selectedCategories, setSelectedCategories] = useState<CategoryType[]>([]);
   const [priceRange, setPriceRange] = useState<PriceRange>('all');
   const [minRating, setMinRating] = useState<number>(0);
@@ -71,6 +78,7 @@ export default function CatalogClient() {
       } else {
         setLoading(true);
       }
+      setFetchError(null);
 
       try {
         const params = new URLSearchParams({
@@ -84,11 +92,11 @@ export default function CatalogClient() {
         if (selectedCategories.length > 0) {
           params.set('categories', selectedCategories.join(','));
         }
-        if (searchQuery.trim()) {
-          params.set('search', searchQuery.trim());
+        if (debouncedSearchQuery.trim()) {
+          params.set('search', debouncedSearchQuery.trim());
         }
 
-        const res = await fetch(`/api/products?${params.toString()}`);
+        const res = await fetchWithTimeout(`/api/products?${params.toString()}`, undefined, 8000);
         const data = await res.json();
         if (data.success && Array.isArray(data.products)) {
           setProducts((prev) => (append ? [...prev, ...data.products] : data.products));
@@ -98,12 +106,13 @@ export default function CatalogClient() {
         }
       } catch (err) {
         console.error('Failed to fetch catalog page:', err);
+        setFetchError('Could not load products right now. Please try again.');
       } finally {
         setLoading(false);
         setLoadingMore(false);
       }
     },
-    [searchQuery, selectedCategories, priceRange, minRating, inStockOnly, sortBy]
+    [debouncedSearchQuery, selectedCategories, priceRange, minRating, inStockOnly, sortBy]
   );
 
   // Fetch page 1 whenever filters or sort change
@@ -359,7 +368,7 @@ export default function CatalogClient() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
       <AeroNavbar
         onOpenCart={() => setIsCartOpen(true)}
         searchQuery={searchQuery}
@@ -475,20 +484,24 @@ export default function CatalogClient() {
                   <ProductCardSkeleton key={i} />
                 ))}
               </div>
+            ) : fetchError ? (
+              <EmptyState
+                title="Unable to load formulations"
+                description={fetchError}
+                actionLabel="Try Again"
+                onAction={() => fetchCatalogPage(1, false)}
+              />
             ) : products.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E6E2DA] p-10 text-center space-y-3">
-                <p className="text-base font-bold text-[#111111]">No matching products found</p>
-                <p className="text-xs text-[#5C5954]">
-                  Try clearing some filters or searching with a different keyword.
-                </p>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold cursor-pointer transition-colors"
-                >
-                  Reset Filters
-                </button>
-              </div>
+              <EmptyState
+                title={
+                  searchQuery.trim()
+                    ? `No products found for "${searchQuery.trim()}"`
+                    : 'No matching products found'
+                }
+                description="Try clearing some filters or searching with a different keyword."
+                actionLabel="Reset Filters"
+                onAction={resetFilters}
+              />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
                 {products.map((product) => {

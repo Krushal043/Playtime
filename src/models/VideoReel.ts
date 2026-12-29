@@ -49,6 +49,8 @@ const VideoReelSchema = new Schema<IVideoReel>(
   { timestamps: true }
 );
 
+VideoReelSchema.index({ isPublished: 1, sortOrder: 1, createdAt: -1 });
+
 export const VideoReel: Model<IVideoReel> =
   mongoose.models.VideoReel || mongoose.model<IVideoReel>('VideoReel', VideoReelSchema);
 

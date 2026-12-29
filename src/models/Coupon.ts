@@ -27,6 +27,8 @@ const CouponSchema = new Schema<ICoupon>(
   { timestamps: true }
 );
 
+CouponSchema.index({ code: 1, isActive: 1 });
+
 export const Coupon: Model<ICoupon> =
   mongoose.models.Coupon || mongoose.model<ICoupon>('Coupon', CouponSchema);
 

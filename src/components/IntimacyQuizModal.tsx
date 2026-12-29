@@ -16,6 +16,7 @@ import {
   Heart,
   Users
 } from 'lucide-react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface IntimacyQuizModalProps {
   isOpen: boolean;
@@ -31,6 +32,8 @@ export default function IntimacyQuizModal({ isOpen, onClose, onAddToCart }: Inti
     priority: ''
   });
   const [isAdded, setIsAdded] = useState(false);
+
+  useEscapeKey(isOpen, onClose);
 
   if (!isOpen) return null;
 

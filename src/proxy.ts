@@ -22,12 +22,54 @@ function isIpAllowed(ip: string): boolean {
   return allowed.includes(ip);
 }
 
+function isSameOriginCsrfSafe(request: NextRequest): boolean {
+  const method = request.method.toUpperCase();
+  if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') {
+    return true;
+  }
+  // Webhooks are authenticated via cryptographic HMAC signatures, not browser origins
+  if (request.nextUrl.pathname.startsWith('/api/webhooks/')) {
+    return true;
+  }
+
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
+  if (!host) return true;
+
+  const origin = request.headers.get('origin');
+  if (origin) {
+    try {
+      return new URL(origin).host === host;
+    } catch {
+      return false;
+    }
+  }
+
+  const referer = request.headers.get('referer');
+  if (referer) {
+    try {
+      return new URL(referer).host === host;
+    } catch {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const clientIp = extractClientIp(request);
 
+  // 0. CSRF Origin / Referer Protection on state-changing API routes
+  if (pathname.startsWith('/api/') && !isSameOriginCsrfSafe(request)) {
+    return NextResponse.json(
+      { success: false, message: 'Forbidden: Cross-site request blocked (CSRF).' },
+      { status: 403 }
+    );
+  }
+
   // 1. Optional IP Allowlist for all /admin and /api/admin routes
-  if (!isIpAllowed(clientIp)) {
+  if ((pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) && !isIpAllowed(clientIp)) {
     if (pathname.startsWith('/api/admin')) {
       return NextResponse.json(
         { success: false, message: 'Forbidden: IP not authorized.' },
@@ -95,5 +137,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*'],
+  matcher: ['/admin/:path*', '/api/:path*'],
 };

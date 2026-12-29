@@ -1,21 +1,25 @@
 {
-  "name": "playtime",
+  "name": "raftaarweb",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "backup": "node scripts/backup-db.mjs",
+    "restore": "node scripts/restore-db.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "load-test": "node scripts/load-test.mjs"
   },
   "dependencies": {
     "@types/three": "^0.186.0",
-    "cloudinary": "^2.11.0",
-    "lucide-react": "^1.48.0",
-    "mongoose": "^9.10.3",
-    "next": "16.3.6",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "cloudinary": "^2.12.1",
+    "lucide-react": "^1.96.0",
+    "mongoose": "^9.13.7",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "three": "^0.186.1"
   },
   "devDependencies": {
@@ -24,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.6",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

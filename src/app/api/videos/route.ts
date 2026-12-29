@@ -2,19 +2,44 @@ import { NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import VideoReel from '@/models/VideoReel';
 import { INFLUENCER_VIDEOS } from '@/data/influencerVideos';
+import { optimizeCloudinaryUrl } from '@/lib/cloudinary';
+import { withCircuitBreaker } from '@/lib/circuitBreaker';
+
+const PUBLIC_CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+};
 
 export async function GET() {
   try {
-    await connectToDatabase();
-    const videos = await VideoReel.find({ isPublished: true }).sort({ sortOrder: 1, createdAt: -1 });
+    const videos = await withCircuitBreaker(
+      'mongodb',
+      async () => {
+        await connectToDatabase();
+        const rows = await VideoReel.find({ isPublished: true })
+          .sort({ sortOrder: 1, createdAt: -1 })
+          .lean();
+        return rows && rows.length > 0 ? rows : INFLUENCER_VIDEOS;
+      },
+      () => INFLUENCER_VIDEOS
+    );
 
-    if (!videos || videos.length === 0) {
-      return NextResponse.json({ success: true, videos: INFLUENCER_VIDEOS });
-    }
+    const optimizedVideos = videos.map((v: any) => ({
+      ...v,
+      avatar: optimizeCloudinaryUrl(v.avatar),
+      videoUrl: optimizeCloudinaryUrl(v.videoUrl),
+      poster: optimizeCloudinaryUrl(v.poster),
+      productImage: optimizeCloudinaryUrl(v.productImage),
+    }));
 
-    return NextResponse.json({ success: true, videos });
+    return NextResponse.json(
+      { success: true, videos: optimizedVideos },
+      { headers: PUBLIC_CACHE_HEADERS }
+    );
   } catch (error: any) {
     console.error('Public videos fetch error:', error);
-    return NextResponse.json({ success: true, videos: INFLUENCER_VIDEOS });
+    return NextResponse.json(
+      { success: true, videos: INFLUENCER_VIDEOS },
+      { headers: PUBLIC_CACHE_HEADERS }
+    );
   }
 }

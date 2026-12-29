@@ -1,26 +1,32 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import { LAUNCH_PRODUCTS } from '@/data/products';
 import { Product, ProductPack, CategoryType } from '@/types';
 import { useCart } from '@/context/CartContext';
+import { useDebounce } from '@/hooks/useDebounce';
+import { useScrollRestoration } from '@/hooks/useScrollRestoration';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import AeroNavbar from '@/components/AeroNavbar';
 import AeroHeroIsland from '@/components/AeroHeroIsland';
 import AeroSearchCategoryBar from '@/components/AeroSearchCategoryBar';
 import AeroBestsellersRow from '@/components/AeroBestsellersRow';
-import AeroBentoCategories from '@/components/AeroBentoCategories';
-import AeroTechnologyGrid from '@/components/AeroTechnologyGrid';
-import CustomerReviews from '@/components/CustomerReviews';
 import AeroTrustStrip from '@/components/AeroTrustStrip';
 import AeroFooter from '@/components/AeroFooter';
-import CustomBundleBuilder from '@/components/CustomBundleBuilder';
-import InfluencerVideoSection from '@/components/home/InfluencerVideoSection';
-import DiscreetBillingPreviewModal from '@/components/DiscreetBillingPreviewModal';
-import AgeVerificationModal from '@/components/AgeVerificationModal';
-import IntimacyQuizModal from '@/components/IntimacyQuizModal';
-import DoctorConsultationDrawer from '@/components/DoctorConsultationDrawer';
-import ProductQuickView from '@/components/ProductQuickView';
-import ProductRecommendationCarousel from '@/components/ProductRecommendationCarousel';
+
+const AeroBentoCategories = dynamic(() => import('@/components/AeroBentoCategories'));
+const AeroTechnologyGrid = dynamic(() => import('@/components/AeroTechnologyGrid'));
+const CustomerReviews = dynamic(() => import('@/components/CustomerReviews'));
+const CustomBundleBuilder = dynamic(() => import('@/components/CustomBundleBuilder'));
+const InfluencerVideoSection = dynamic(() => import('@/components/home/InfluencerVideoSection'));
+const ProductRecommendationCarousel = dynamic(() => import('@/components/ProductRecommendationCarousel'));
+
+const DiscreetBillingPreviewModal = dynamic(() => import('@/components/DiscreetBillingPreviewModal'), { ssr: false });
+const AgeVerificationModal = dynamic(() => import('@/components/AgeVerificationModal'), { ssr: false });
+const IntimacyQuizModal = dynamic(() => import('@/components/IntimacyQuizModal'), { ssr: false });
+const DoctorConsultationDrawer = dynamic(() => import('@/components/DoctorConsultationDrawer'), { ssr: false });
+const ProductQuickView = dynamic(() => import('@/components/ProductQuickView'), { ssr: false });
 
 export default function Home() {
   const { addToCart, setIsCartOpen } = useCart();
@@ -31,16 +37,18 @@ export default function Home() {
   // Live products from MongoDB
   const [products, setProducts] = useState<Product[]>(LAUNCH_PRODUCTS);
   const [loadingProducts, setLoadingProducts] = useState(true);
+  useScrollRestoration('home', !loadingProducts);
 
   // Filters & Quick View
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const debouncedSearchQuery = useDebounce(searchQuery, 250);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   // Fetch live products from MongoDB on load
   const fetchLiveProducts = () => {
     setLoadingProducts(true);
-    fetch('/api/products')
+    fetchWithTimeout('/api/products', undefined, 7000)
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.products) && data.products.length > 0) {
@@ -85,7 +93,7 @@ export default function Home() {
         prod.category === selectedCategory ||
         (selectedCategory === 'bestsellers' && (prod.badge || prod.isFeatured));
 
-      const q = searchQuery.toLowerCase().trim();
+      const q = debouncedSearchQuery.toLowerCase().trim();
       const matchesSearch =
         !q ||
         prod.name.toLowerCase().includes(q) ||
@@ -94,10 +102,10 @@ export default function Home() {
 
       return matchesCategory && matchesSearch;
     });
-  }, [products, selectedCategory, searchQuery]);
+  }, [products, selectedCategory, debouncedSearchQuery]);
 
   return (
-    <div className="min-h-screen silver-shade-bg flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
+    <div className="min-h-screen w-full overflow-x-clip silver-shade-bg flex flex-col selection:bg-[#EB1B23]/25 selection:text-[#0A0A0A]">
       
       {/* 18+ Discretion Gate */}
       <AgeVerificationModal />
@@ -128,8 +136,14 @@ export default function Home() {
 
       {/* SECTION 3: Bestseller Formulations (Hit of Sales Row) */}
       <AeroBestsellersRow
-        products={filteredProducts.length > 0 ? filteredProducts : products}
+        products={filteredProducts}
         loading={loadingProducts}
+        searchQuery={searchQuery}
+        selectedCategory={selectedCategory}
+        onResetFilters={() => {
+          setSearchQuery('');
+          setSelectedCategory('all');
+        }}
         onAddToCart={(prod, pack) => handleAddToCart(prod, pack, 1)}
         onQuickView={(prod) => setQuickViewProduct(prod)}
       />
@@ -174,23 +188,29 @@ export default function Home() {
       />
 
       {/* Discreet Billing Preview Modal */}
-      <DiscreetBillingPreviewModal
-        isOpen={isBillingModalOpen}
-        onClose={() => setIsBillingModalOpen(false)}
-      />
+      {isBillingModalOpen && (
+        <DiscreetBillingPreviewModal
+          isOpen={isBillingModalOpen}
+          onClose={() => setIsBillingModalOpen(false)}
+        />
+      )}
 
       {/* 30-Second Intimacy Matcher Quiz Modal */}
-      <IntimacyQuizModal
-        isOpen={isQuizOpen}
-        onClose={() => setIsQuizOpen(false)}
-        onAddToCart={(prod, pack) => handleAddToCart(prod, pack, 1)}
-      />
+      {isQuizOpen && (
+        <IntimacyQuizModal
+          isOpen={isQuizOpen}
+          onClose={() => setIsQuizOpen(false)}
+          onAddToCart={(prod, pack) => handleAddToCart(prod, pack, 1)}
+        />
+      )}
 
       {/* In-House Doctor Consultation Drawer */}
-      <DoctorConsultationDrawer
-        isOpen={isDoctorDrawerOpen}
-        onClose={() => setIsDoctorDrawerOpen(false)}
-      />
+      {isDoctorDrawerOpen && (
+        <DoctorConsultationDrawer
+          isOpen={isDoctorDrawerOpen}
+          onClose={() => setIsDoctorDrawerOpen(false)}
+        />
+      )}
 
       {/* Product Quick View Modal */}
       {quickViewProduct && (

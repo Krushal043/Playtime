@@ -125,6 +125,7 @@ export function escapeRegex(text: string): string {
  * Lightweight in-memory rate limiter per IP address
  */
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const MAX_RATE_LIMIT_ENTRIES = 5000;
 
 export function checkRateLimit(
   ip: string,
@@ -133,6 +134,19 @@ export function checkRateLimit(
   windowSeconds: number = 60
 ): { allowed: boolean; remaining: number } {
   const now = Date.now();
+
+  // Prune expired entries periodically to prevent unbounded memory growth
+  if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+    for (const [k, v] of rateLimitMap) {
+      if (v.resetTime < now) {
+        rateLimitMap.delete(k);
+      }
+    }
+    if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+      rateLimitMap.clear();
+    }
+  }
+
   const mapKey = `${key}:${ip}`;
   const record = rateLimitMap.get(mapKey);
 
@@ -168,5 +182,70 @@ export async function verifyOrderAccessToken(orderId: string, token: string | un
     return expected === token;
   } catch {
     return false;
+  }
+}
+
+export interface CustomerSessionPayload {
+  phone: string;
+  email?: string;
+  iat: number;
+  exp: number;
+}
+
+export const CUSTOMER_COOKIE_NAME = 'raftaar_customer_session';
+
+/**
+ * Creates a signed HMAC-SHA256 session token for a customer (for Row-Level Security).
+ */
+export async function createCustomerToken(payload: {
+  phone: string;
+  email?: string;
+  maxAgeSeconds?: number;
+}): Promise<string> {
+  const maxAge = payload.maxAgeSeconds || 60 * 60 * 24 * 14; // 14 days
+  const now = Math.floor(Date.now() / 1000);
+  const data: CustomerSessionPayload = {
+    phone: payload.phone,
+    email: payload.email,
+    iat: now,
+    exp: now + maxAge,
+  };
+  const encoded = Buffer.from(JSON.stringify(data)).toString('base64url');
+  const signature = await signData(`cust:${encoded}`, getSecret());
+  return `${encoded}.${signature}`;
+}
+
+/**
+ * Verifies the customer's signed httpOnly session cookie so APIs only return rows owned by this user.
+ */
+export async function verifyCustomerRequest(
+  request: Request | NextRequest
+): Promise<CustomerSessionPayload | null> {
+  const cookieHeader = request.headers.get('cookie') || '';
+  const cookies = Object.fromEntries(
+    cookieHeader
+      .split(';')
+      .map((c) => c.trim().split('='))
+      .filter(([k]) => Boolean(k))
+      .map(([k, ...v]) => [k, decodeURIComponent(v.join('='))])
+  );
+
+  const token = cookies[CUSTOMER_COOKIE_NAME];
+  if (!token) return null;
+
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+
+  const [encoded, receivedSig] = parts;
+  try {
+    const expectedSig = await signData(`cust:${encoded}`, getSecret());
+    if (expectedSig !== receivedSig) return null;
+
+    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as CustomerSessionPayload;
+    const now = Math.floor(Date.now() / 1000);
+    if (!parsed.exp || parsed.exp < now || !parsed.phone) return null;
+    return parsed;
+  } catch {
+    return null;
   }
 }

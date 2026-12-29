@@ -82,6 +82,8 @@ export default function CloudinaryMediaManager() {
   const handleDelete = async (asset: CloudinaryAsset) => {
     if (!confirm(`Are you sure you want to delete this ${asset.resource_type} from Cloudinary?`)) return;
 
+    const previousAssets = assets;
+    setAssets((prev) => prev.filter((a) => a.public_id !== asset.public_id));
     setDeletingId(asset.public_id);
     try {
       const res = await fetch(
@@ -89,12 +91,12 @@ export default function CloudinaryMediaManager() {
         { method: 'DELETE' }
       );
       const data = await res.json();
-      if (data.success) {
-        setAssets((prev) => prev.filter((a) => a.public_id !== asset.public_id));
-      } else {
+      if (!data.success) {
+        setAssets(previousAssets);
         alert(data.message || 'Failed to delete asset');
       }
     } catch (err: any) {
+      setAssets(previousAssets);
       alert(err.message || 'Deletion error');
     } finally {
       setDeletingId(null);

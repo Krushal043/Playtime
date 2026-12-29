@@ -34,7 +34,8 @@ export default function TurnstileCaptcha({
   onExpire,
   className = '',
 }: TurnstileCaptchaProps) {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const isDevLocal = process.env.NODE_ENV !== 'production';
+  const siteKey = isDevLocal ? '' : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
 

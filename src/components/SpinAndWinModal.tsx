@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, X, Gift, Check, Clock, Trophy, ArrowRight, RotateCw } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useSettings } from '@/context/SettingsContext';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface Segment {
   label: string;
@@ -23,6 +25,7 @@ const SEGMENTS: Segment[] = [
 
 export default function SpinAndWinModal() {
   const { applyPromo, setIsCartOpen } = useCart();
+  const { featureFlags } = useSettings();
   const [isOpen, setIsOpen] = useState(false);
   const [hasSpun, setHasSpun] = useState(false);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -35,6 +38,10 @@ export default function SpinAndWinModal() {
   const [scratchPercent, setScratchPercent] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawing = useRef(false);
+
+  useEscapeKey(isOpen, () => setIsOpen(false));
+
+  if (!featureFlags.enableSpinWheel) return null;
 
   // Check saved state from localStorage
   useEffect(() => {

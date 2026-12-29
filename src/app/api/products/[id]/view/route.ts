@@ -3,6 +3,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import Product from '@/models/Product';
 import { checkRateLimit } from '@/lib/auth';
 import { getClientIp } from '@/lib/security';
+import { enqueueBackgroundTask } from '@/lib/queue';
 
 export async function POST(
   request: Request,
@@ -23,25 +24,18 @@ export async function POST(
       return NextResponse.json({ success: false, error: 'Missing product id' }, { status: 400 });
     }
 
-    await connectToDatabase();
-
-    const updated = await Product.findOneAndUpdate(
-      { id },
-      { $inc: { viewCount: 1 } },
-      { new: true, projection: { id: 1, viewCount: 1 } }
-    );
-
-    if (!updated) {
-      return NextResponse.json({ success: false, error: 'Product not found' }, { status: 404 });
-    }
+    enqueueBackgroundTask('product-view', { id }, async () => {
+      await connectToDatabase();
+      await Product.findOneAndUpdate({ id }, { $inc: { viewCount: 1 } });
+    });
 
     return NextResponse.json({
       success: true,
-      id: updated.id,
-      viewCount: updated.viewCount ?? 1,
+      id,
+      queued: true,
     });
   } catch (error) {
-    console.error('Failed to increment product view count:', error);
+    console.error('Failed to queue product view count:', error);
     return NextResponse.json(
       { success: false, error: 'Failed to record view' },
       { status: 500 }

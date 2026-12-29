@@ -17,6 +17,17 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>(
     const container = containerRef.current;
     if (!container) return;
 
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      container
+        .querySelectorAll<HTMLElement>('.reveal, .reveal-left, .reveal-right, .reveal-zoom, [data-reveal]')
+        .forEach((el) => el.classList.add('revealed'));
+      return;
+    }
+
     const observeElements = (parent: HTMLElement, observer: IntersectionObserver) => {
       const targets = parent.querySelectorAll<HTMLElement>(
         '.reveal, .reveal-left, .reveal-right, .reveal-zoom, [data-reveal]'
@@ -74,6 +85,14 @@ export function useGlobalScrollReveal(
     if (typeof document === 'undefined') return;
 
     const selectors = '.reveal, .reveal-left, .reveal-right, .reveal-zoom, [data-reveal]';
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      document.querySelectorAll<HTMLElement>(selectors).forEach((el) => el.classList.add('revealed'));
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {

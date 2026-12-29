@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { connectToDatabase } from '@/lib/mongodb';
 import Order from '@/models/Order';
 import { verifyAdminRequest, escapeRegex } from '@/lib/auth';
@@ -18,17 +19,17 @@ export async function GET(request: Request) {
 
     const query: any = {};
     if (status === 'returns') {
-      query.fulfillmentStatus = { $in: ['return_requested', 'returned', 'rto'] };
+      query.fulfillmentStatus = mongoose.trusted({ $in: ['return_requested', 'returned', 'rto'] });
     } else if (status && status !== 'all') {
       query.fulfillmentStatus = status;
     }
     if (search && search.trim()) {
       const sanitized = escapeRegex(search.trim());
-      query.$or = [
+      query.$or = mongoose.trusted([
         { orderId: { $regex: sanitized, $options: 'i' } },
         { 'customer.name': { $regex: sanitized, $options: 'i' } },
         { 'customer.phone': { $regex: sanitized, $options: 'i' } },
-      ];
+      ]);
     }
 
     const orders = await Order.find(query).sort({ createdAt: -1 });

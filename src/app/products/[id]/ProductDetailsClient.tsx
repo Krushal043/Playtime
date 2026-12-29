@@ -2,16 +2,19 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getProductById, ALL_PRODUCTS } from '@/data/products';
 import { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import AeroNavbar from '@/components/AeroNavbar';
 import AeroFooter from '@/components/AeroFooter';
 import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-import FloatingStickyBuyBar from '@/components/FloatingStickyBuyBar';
-import DiscreetBillingPreviewModal from '@/components/DiscreetBillingPreviewModal';
+const FloatingStickyBuyBar = dynamic(() => import('@/components/FloatingStickyBuyBar'), { ssr: false });
+const DiscreetBillingPreviewModal = dynamic(() => import('@/components/DiscreetBillingPreviewModal'), { ssr: false });
 import MobileAutoCarousel from '@/components/MobileAutoCarousel';
 import ProductBadges from '@/components/ProductBadges';
 import ProductRecommendationCarousel from '@/components/ProductRecommendationCarousel';
@@ -177,18 +180,35 @@ export default function ProductDetailsClient({
   const productVideoUrl = product.videoUrl?.trim() || '';
 
   type MediaSlot = { type: 'image' | 'video'; url: string; label: string };
-  const mediaSlots: MediaSlot[] = [
-    ...galleryItems.slice(0, productVideoUrl ? 5 : 6).map((item) => ({
+  const imageSlots: MediaSlot[] = galleryItems
+    .slice(0, productVideoUrl ? 5 : 6)
+    .map((item) => ({
       type: 'image' as const,
       url: item.url,
       label: item.label,
-    })),
-    ...(productVideoUrl
-      ? [{ type: 'video' as const, url: productVideoUrl, label: 'Product Video' }]
-      : []),
-  ];
+    }));
 
+  const mediaSlots: MediaSlot[] = [...imageSlots];
+  if (productVideoUrl) {
+    const requestedSlot = Math.min(6, Math.max(1, Number(product.videoSlot) || 6));
+    const insertIdx = Math.min(requestedSlot - 1, mediaSlots.length);
+    mediaSlots.splice(insertIdx, 0, {
+      type: 'video' as const,
+      url: productVideoUrl,
+      label: 'Product Video',
+    });
+  }
+
+  const { user } = useAuth();
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [reviewFormOpen, setReviewFormOpen] = useState(false);
+  const [reviewName, setReviewName] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewTitle, setReviewTitle] = useState('');
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewStatus, setReviewStatus] = useState<string | null>(null);
   const [mobileSlideIndex, setMobileSlideIndex] = useState(0);
   const [mobileOpenSection, setMobileOpenSection] = useState<string>('overview');
 
@@ -196,11 +216,80 @@ export default function ProductDetailsClient({
     if (!product?.id) return;
     recordProductView(product.id);
     if (shouldIncrementServerView(product.id)) {
-      fetch(`/api/products/${encodeURIComponent(product.id)}/view`, {
-        method: 'POST',
-      }).catch(() => {});
+      fetchWithTimeout(
+        `/api/products/${encodeURIComponent(product.id)}/view`,
+        { method: 'POST' },
+        5000
+      ).catch(() => {});
     }
+    if (user?.phone || user?.email) {
+      fetchWithTimeout(
+        '/api/customers',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'view',
+            phone: user.phone,
+            email: user.email,
+            name: user.name,
+            productId: product.id,
+            productName: product.name,
+          }),
+        },
+        4000
+      ).catch(() => {});
+    }
+  }, [product?.id, user?.phone, user?.email]);
+
+  useEffect(() => {
+    if (!product?.id) return;
+    fetchWithTimeout(`/api/reviews?productId=${encodeURIComponent(product.id)}`, undefined, 6000)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.success && Array.isArray(d.reviews)) setReviews(d.reviews);
+      })
+      .catch(() => {});
   }, [product?.id]);
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!product?.id) return;
+    setReviewSubmitting(true);
+    setReviewStatus(null);
+    try {
+      const res = await fetchWithTimeout(
+        '/api/reviews',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            productId: product.id,
+            productName: product.name,
+            customerName: reviewName.trim() || user?.name || 'Verified Buyer',
+            customerPhone: user?.phone || '',
+            rating: reviewRating,
+            title: reviewTitle.trim(),
+            comment: reviewComment.trim(),
+          }),
+        },
+        8000
+      );
+      const data = await res.json();
+      if (data.success) {
+        setReviewStatus(data.message || 'Review submitted for approval!');
+        setReviewTitle('');
+        setReviewComment('');
+        setReviewFormOpen(false);
+      } else {
+        setReviewStatus(data.message || 'Could not submit review.');
+      }
+    } catch {
+      setReviewStatus('Network error submitting review.');
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     if (previewIndex === null) return;
@@ -924,6 +1013,103 @@ export default function ProductDetailsClient({
           threshold={320}
         />
       </div>
+
+      {/* Verified Customer Reviews Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 w-full">
+        <div className="bg-white rounded-3xl border border-[#E6E2DA] p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F1EFEA] pb-4">
+            <div>
+              <h2 className="text-lg sm:text-xl font-black text-[#111111]">
+                Verified Customer Reviews ({reviews.length})
+              </h2>
+              <p className="text-xs text-[#5C5954]">
+                Real feedback from discreetly delivered orders.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setReviewFormOpen((prev) => !prev)}
+              className="px-4 py-2 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold cursor-pointer transition-colors self-start sm:self-auto"
+            >
+              {reviewFormOpen ? 'Close Form' : 'Write a Review'}
+            </button>
+          </div>
+
+          {reviewStatus && (
+            <p className="text-xs font-semibold text-[#1F5E43] bg-[#1F5E43]/10 border border-[#1F5E43]/20 px-4 py-2.5 rounded-xl">
+              {reviewStatus}
+            </p>
+          )}
+
+          {reviewFormOpen && (
+            <form onSubmit={handleReviewSubmit} className="p-4 sm:p-5 rounded-2xl bg-[#F8F7F4] border border-[#E6E2DA] space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Name"
+                  value={reviewName}
+                  onChange={(e) => setReviewName(e.target.value)}
+                  className="px-3.5 py-2.5 rounded-xl border border-[#E6E2DA] bg-white text-xs"
+                />
+                <select
+                  value={reviewRating}
+                  onChange={(e) => setReviewRating(Number(e.target.value))}
+                  className="px-3.5 py-2.5 rounded-xl border border-[#E6E2DA] bg-white text-xs font-semibold"
+                >
+                  <option value={5}>★★★★★ (5/5 - Excellent)</option>
+                  <option value={4}>★★★★☆ (4/5 - Very Good)</option>
+                  <option value={3}>★★★☆☆ (3/5 - Good)</option>
+                  <option value={2}>★★☆☆☆ (2/5 - Fair)</option>
+                  <option value={1}>★☆☆☆☆ (1/5 - Poor)</option>
+                </select>
+              </div>
+              <input
+                type="text"
+                required
+                placeholder="Review Title (e.g., Effective & Discreet)"
+                value={reviewTitle}
+                onChange={(e) => setReviewTitle(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E2DA] bg-white text-xs"
+              />
+              <textarea
+                rows={3}
+                required
+                placeholder="Share your experience..."
+                value={reviewComment}
+                onChange={(e) => setReviewComment(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E6E2DA] bg-white text-xs"
+              />
+              <button
+                type="submit"
+                disabled={reviewSubmitting}
+                className="px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+              >
+                {reviewSubmitting ? 'Submitting...' : 'Submit Review'}
+              </button>
+            </form>
+          )}
+
+          {reviews.length === 0 ? (
+            <p className="text-xs text-[#5C5954]">
+              No customer reviews published for this product yet. Be the first to share your experience!
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {reviews.map((rev: any) => (
+                <div key={rev._id} className="p-4 rounded-2xl bg-[#F8F7F4] border border-[#E6E2DA] space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-bold text-[#111111]">{rev.customerName}</span>
+                    <span className="text-amber-500 font-bold">{'★'.repeat(rev.rating || 5)}</span>
+                  </div>
+                  <p className="text-xs font-bold text-[#111111]">{rev.title}</p>
+                  <p className="text-xs text-[#5C5954] leading-relaxed">{rev.comment}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
 
       <DiscreetBillingPreviewModal
         isOpen={isBillingModalOpen}
