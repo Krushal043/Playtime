@@ -81,7 +81,7 @@ export default function AeroTechnologyGrid() {
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
-        className="flex sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-x-visible snap-x snap-mandatory scrollbar-none touch-pan-x pb-1 sm:pb-0"
+        className="flex sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-x-visible snap-x snap-mandatory scrollbar-none touch-auto pb-1 sm:pb-0"
       >
         {standardsGrid.map((item) => {
           const Icon = getIcon(item.iconName);

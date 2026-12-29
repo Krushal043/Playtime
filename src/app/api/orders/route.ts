@@ -4,6 +4,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import Order from '@/models/Order';
 import Product from '@/models/Product';
 import Coupon from '@/models/Coupon';
+import Setting from '@/models/Setting';
 import AbandonedCart from '@/models/AbandonedCart';
 import { ALL_PRODUCTS } from '@/data/products';
 import {
@@ -57,6 +58,22 @@ export async function POST(request: Request) {
     }
 
     await connectToDatabase();
+
+    // Respect Admin Feature Flags (Maintenance Mode & COD toggle)
+    const featureFlagDoc = (await Setting.findOne({ key: 'feature_flags' }).lean()) as any;
+    const featureFlags = featureFlagDoc?.value || {};
+    if (featureFlags.enableMaintenanceMode === true) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            featureFlags.maintenanceMessage ||
+            'Store is currently under scheduled maintenance. Please try again shortly.',
+        },
+        { status: 503 }
+      );
+    }
+
     const body = await request.json();
 
     if (hasNoSqlInjection(body)) {
@@ -150,6 +167,16 @@ export async function POST(request: Request) {
       body.paymentMethod !== 'CARD' &&
       body.paymentMethod !== 'Card' &&
       body.paymentMethod !== 'NetBanking';
+
+    if (isCodOrder && featureFlags.enableCod === false) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Cash on Delivery is temporarily paused. Please pay via UPI or Card.',
+        },
+        { status: 403 }
+      );
+    }
 
     if (isCodOrder) {
       const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);

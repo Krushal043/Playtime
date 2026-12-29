@@ -153,7 +153,7 @@ export default function AeroBentoCategories({
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
-        className="flex md:grid md:grid-cols-2 gap-4 sm:gap-5 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scrollbar-none touch-pan-x pb-1 md:pb-0"
+        className="flex md:grid md:grid-cols-2 gap-4 sm:gap-5 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scrollbar-none touch-auto pb-1 md:pb-0"
       >
         {bentoItems.map((item) => (
           <div

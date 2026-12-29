@@ -196,7 +196,7 @@ export default function ProductRecommendationCarousel({
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none touch-pan-x pb-2"
+        className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none touch-auto pb-2"
       >
         {items.map((product) => {
           const pack: ProductPack =

@@ -406,7 +406,7 @@ export default function ProductDetailsClient({
                     setMobileSlideIndex(Math.round(el.scrollLeft / el.clientWidth));
                   }
                 }}
-                className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none touch-pan-x"
+                className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none touch-auto"
               >
                 {mediaSlots.map((slot, idx) => (
                   <div

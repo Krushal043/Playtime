@@ -101,6 +101,7 @@ export interface FeatureFlagsConfig {
   enableSpinWheel: boolean;
   enableOrderTracking: boolean;
   enableMaintenanceMode: boolean;
+  maintenanceMessage?: string;
 }
 
 export const DEFAULT_FEATURE_FLAGS: FeatureFlagsConfig = {
@@ -109,6 +110,8 @@ export const DEFAULT_FEATURE_FLAGS: FeatureFlagsConfig = {
   enableSpinWheel: true,
   enableOrderTracking: true,
   enableMaintenanceMode: false,
+  maintenanceMessage:
+    'We are performing a scheduled system upgrade to serve you better. Your existing orders and discreet deliveries are completely safe.',
 };
 
 export const DEFAULT_NAV_MENUS: NavMenuConfig[] = [

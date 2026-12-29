@@ -3760,6 +3760,46 @@ export default function AdminClient() {
                   </div>
                 );
               })}
+
+              {/* Custom Maintenance Message */}
+              <div className="p-4 space-y-2 bg-slate-50/60">
+                <label className="block text-xs font-bold text-[#050505]">
+                  Maintenance Screen Message (Shown when Maintenance Mode is ON)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    placeholder="We are performing a scheduled upgrade — back shortly!"
+                    value={
+                      cmsSettings.feature_flags?.maintenanceMessage ??
+                      DEFAULT_FEATURE_FLAGS.maintenanceMessage
+                    }
+                    onChange={(e) =>
+                      setCmsSettings((prev: any) => ({
+                        ...prev,
+                        feature_flags: {
+                          ...DEFAULT_FEATURE_FLAGS,
+                          ...(prev.feature_flags || {}),
+                          maintenanceMessage: e.target.value,
+                        },
+                      }))
+                    }
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSaveCms('feature_flags', {
+                        ...DEFAULT_FEATURE_FLAGS,
+                        ...(cmsSettings.feature_flags || {}),
+                      })
+                    }
+                    className="px-4 py-2 rounded-xl bg-[#050505] hover:bg-[#EB1B23] text-white text-xs font-bold cursor-pointer shrink-0"
+                  >
+                    Save Message
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}

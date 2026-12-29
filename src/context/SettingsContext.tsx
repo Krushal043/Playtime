@@ -56,7 +56,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
 
   const fetchSettings = async () => {
     try {
-      const res = await fetchWithTimeout('/api/settings', undefined, 6000);
+      const res = await fetchWithTimeout('/api/settings', { cache: 'no-store' }, 6000);
       const data = await res.json();
       if (data.success && data.settings) {
         setSettings(data.settings);

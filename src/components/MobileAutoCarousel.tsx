@@ -76,7 +76,7 @@ export default function MobileAutoCarousel({
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
-        className={`flex ${desktopGridClass} gap-4 sm:gap-5 overflow-x-auto ${desktopOverflowClass} snap-x snap-mandatory scrollbar-none touch-pan-x pb-1 ${childResetClass}`}
+        className={`flex ${desktopGridClass} gap-4 sm:gap-5 overflow-x-auto ${desktopOverflowClass} snap-x snap-mandatory scrollbar-none touch-auto pb-1 ${childResetClass}`}
       >
         {children}
       </div>

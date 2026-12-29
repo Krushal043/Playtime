@@ -54,7 +54,7 @@ export default function AeroSearchCategoryBar({
           : 'max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-2'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 overflow-x-auto scrollbar-none touch-pan-x px-1">
+      <div className="max-w-7xl mx-auto flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 overflow-x-auto scrollbar-none touch-auto px-1">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isSelected = selectedCategory === cat.id;
