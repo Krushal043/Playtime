@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Coupon from '@/models/Coupon';
-import { checkRateLimit } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Coupon from '@/backend/models/Coupon';
+import { checkRateLimit } from '@/backend/lib/auth';
 
 export async function POST(request: Request) {
   try {

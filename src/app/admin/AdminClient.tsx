@@ -4,7 +4,13 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { useDebounce } from '@/hooks/useDebounce';
+import { useDebounce } from '@/frontend/hooks/useDebounce';
+import { AdminPageSkeleton } from '@/frontend/components/Skeleton';
+import ExpandingSearchBar from '@/frontend/components/common/ExpandingSearchBar';
+import GlidingTabs from '@/frontend/components/common/GlidingTabs';
+import Tooltip from '@/frontend/components/common/Tooltip';
+import SquashToggle from '@/frontend/components/common/SquashToggle';
+import ProcessButton from '@/frontend/components/common/ProcessButton';
 import {
   LayoutDashboard,
   Package,
@@ -20,6 +26,7 @@ import {
   Truck,
   AlertCircle,
   Eye,
+  EyeOff,
   Trash2,
   Edit,
   Save,
@@ -37,11 +44,11 @@ import {
   RotateCcw,
   ChevronDown
 } from 'lucide-react';
-const CloudinaryMediaUpload = dynamic(() => import('@/components/admin/CloudinaryMediaUpload'), { ssr: false });
-const CloudinaryMultiImageUpload = dynamic(() => import('@/components/admin/CloudinaryMultiImageUpload'), { ssr: false });
-const CloudinaryMediaManager = dynamic(() => import('@/components/admin/CloudinaryMediaManager'), { ssr: false });
-const TurnstileCaptcha = dynamic(() => import('@/components/TurnstileCaptcha'), { ssr: false });
-import { DEFAULT_NAV_MENUS, DEFAULT_FEATURE_FLAGS } from '@/types/cms';
+const CloudinaryMediaUpload = dynamic(() => import('@/frontend/components/admin/CloudinaryMediaUpload'), { ssr: false });
+const CloudinaryMultiImageUpload = dynamic(() => import('@/frontend/components/admin/CloudinaryMultiImageUpload'), { ssr: false });
+const CloudinaryMediaManager = dynamic(() => import('@/frontend/components/admin/CloudinaryMediaManager'), { ssr: false });
+const TurnstileCaptcha = dynamic(() => import('@/frontend/components/TurnstileCaptcha'), { ssr: false });
+import { DEFAULT_NAV_MENUS, DEFAULT_FEATURE_FLAGS } from '@/shared/types/cms';
 
 interface ProductItem {
   id: string;
@@ -130,6 +137,9 @@ export default function AdminClient() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [showResetConfirmPassword, setShowResetConfirmPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [requires2fa, setRequires2fa] = useState(false);
@@ -137,6 +147,13 @@ export default function AdminClient() {
   const [twoFaToken, setTwoFaToken] = useState('');
   const [twoFaHint, setTwoFaHint] = useState('');
   const [adminTurnstileToken, setAdminTurnstileToken] = useState('');
+  const [forgotMode, setForgotMode] = useState<'none' | 'request' | 'reset'>('none');
+  const [resetOtp, setResetOtp] = useState('');
+  const [resetOtpToken, setResetOtpToken] = useState('');
+  const [resetNewPassword, setResetNewPassword] = useState('');
+  const [resetConfirmPassword, setResetConfirmPassword] = useState('');
+  const [resetHint, setResetHint] = useState('');
+  const [loginSuccess, setLoginSuccess] = useState('');
 
   // Active navigation tab & collapsible sidebar submenu groups
   const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'returns' | 'coupons' | 'customers' | 'abandoned' | 'reviews' | 'cms' | 'videos' | 'media' | 'flags' | 'errors' | 'database'>('overview');
@@ -426,6 +443,78 @@ export default function AdminClient() {
       }
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoggingIn(true);
+    setLoginError('');
+    setLoginSuccess('');
+
+    try {
+      if (forgotMode === 'request') {
+        const res = await fetch('/api/admin/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            step: 'forgot-password-request',
+            email: loginEmail,
+            turnstileToken: adminTurnstileToken || undefined,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          setResetOtpToken(data.otpToken || '');
+          setResetHint(
+            data.devOtp
+              ? `${data.message} (Dev OTP: ${data.devOtp})`
+              : data.message || '6-digit reset code sent to your admin email.'
+          );
+          setForgotMode('reset');
+        } else {
+          setLoginError(data.message || 'Unable to send reset code.');
+        }
+      } else if (forgotMode === 'reset') {
+        if (resetNewPassword.length < 8) {
+          setLoginError('New password must be at least 8 characters long.');
+          setIsLoggingIn(false);
+          return;
+        }
+        if (resetNewPassword !== resetConfirmPassword) {
+          setLoginError('Passwords do not match.');
+          setIsLoggingIn(false);
+          return;
+        }
+        const res = await fetch('/api/admin/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            step: 'forgot-password-reset',
+            email: loginEmail,
+            otp: resetOtp.trim(),
+            otpToken: resetOtpToken,
+            newPassword: resetNewPassword,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          setForgotMode('none');
+          setResetOtp('');
+          setResetOtpToken('');
+          setResetNewPassword('');
+          setResetConfirmPassword('');
+          setResetHint('');
+          setLoginPassword('');
+          setLoginSuccess(data.message || 'Password updated! Please log in with your new password.');
+        } else {
+          setLoginError(data.message || 'Failed to reset password.');
+        }
+      }
+    } catch {
+      setLoginError('Server error processing password reset');
+    } finally {
+      setIsLoggingIn(false);
     }
   };
 
@@ -902,14 +991,7 @@ export default function AdminClient() {
 
   // 1. Loading check
   if (isAuthenticated === null) {
-    return (
-      <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center text-white">
-        <div className="flex items-center gap-3 font-mono text-sm">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#EB1B23]" />
-          <span>Verifying Admin Session...</span>
-        </div>
-      </div>
-    );
+    return <AdminPageSkeleton />;
   }
 
   // 2. Unauthenticated Login Screen
@@ -934,6 +1016,120 @@ export default function AdminClient() {
             </div>
           )}
 
+          {loginSuccess && (
+            <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+              {loginSuccess}
+            </div>
+          )}
+
+          {forgotMode !== 'none' ? (
+            <form onSubmit={handleForgotPassword} className="space-y-4">
+              {forgotMode === 'request' ? (
+                <>
+                  <div>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">Admin Email</label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="Enter your admin email"
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#E6E2DA] text-xs text-[#111111] font-semibold focus:outline-none focus:border-[#111111]"
+                    />
+                  </div>
+                  <TurnstileCaptcha
+                    onVerify={(token) => setAdminTurnstileToken(token)}
+                    onExpire={() => setAdminTurnstileToken('')}
+                  />
+                </>
+              ) : (
+                <>
+                  {resetHint && (
+                    <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-xl">
+                      {resetHint}
+                    </p>
+                  )}
+                  <div>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">6-Digit Reset OTP</label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      required
+                      autoFocus
+                      placeholder="Enter 6-digit code"
+                      value={resetOtp}
+                      onChange={(e) => setResetOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#E6E2DA] text-base text-center tracking-[0.4em] text-[#111111] font-mono font-bold focus:outline-none focus:border-[#111111]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">New Password (min 8 chars)</label>
+                    <div className="relative">
+                      <input
+                        type={showResetPassword ? 'text' : 'password'}
+                        required
+                        minLength={8}
+                        value={resetNewPassword}
+                        onChange={(e) => setResetNewPassword(e.target.value)}
+                        className="w-full px-4 py-2.5 pr-10 rounded-xl border border-[#E6E2DA] text-xs text-[#111111] font-mono focus:outline-none focus:border-[#111111]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowResetPassword((prev) => !prev)}
+                        aria-label={showResetPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C5954] hover:text-[#111111] cursor-pointer"
+                      >
+                        {showResetPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">Confirm New Password</label>
+                    <div className="relative">
+                      <input
+                        type={showResetConfirmPassword ? 'text' : 'password'}
+                        required
+                        minLength={8}
+                        value={resetConfirmPassword}
+                        onChange={(e) => setResetConfirmPassword(e.target.value)}
+                        className="w-full px-4 py-2.5 pr-10 rounded-xl border border-[#E6E2DA] text-xs text-[#111111] font-mono focus:outline-none focus:border-[#111111]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowResetConfirmPassword((prev) => !prev)}
+                        aria-label={showResetConfirmPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C5954] hover:text-[#111111] cursor-pointer"
+                      >
+                        {showResetConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <ProcessButton
+                type="submit"
+                loading={isLoggingIn}
+                loadingLabel="PROCESSING..."
+                className="w-full py-3 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold tracking-wider uppercase cursor-pointer disabled:opacity-60"
+              >
+                {forgotMode === 'request' ? 'SEND RESET CODE' : 'UPDATE ADMIN PASSWORD'}
+              </ProcessButton>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setForgotMode('none');
+                  setLoginError('');
+                  setResetHint('');
+                }}
+                className="w-full text-center text-xs font-semibold text-slate-500 hover:text-[#111111] underline cursor-pointer"
+              >
+                &larr; Back to login
+              </button>
+            </form>
+          ) : (
           <form onSubmit={handleLogin} className="space-y-4">
             {!requires2fa ? (
               <>
@@ -949,14 +1145,37 @@ export default function AdminClient() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#111111] mb-1">Secret Access Key / Password</label>
-                  <input
-                    type="password"
-                    required
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#E6E2DA] text-xs text-[#111111] font-mono focus:outline-none focus:border-[#111111]"
-                  />
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-[#111111]">Secret Access Key / Password</label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForgotMode('request');
+                        setLoginError('');
+                        setLoginSuccess('');
+                      }}
+                      className="text-[11px] font-semibold text-[#C81E25] hover:underline cursor-pointer"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <input
+                      type={showLoginPassword ? 'text' : 'password'}
+                      required
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className="w-full px-4 py-2.5 pr-10 rounded-xl border border-[#E6E2DA] text-xs text-[#111111] font-mono focus:outline-none focus:border-[#111111]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPassword((prev) => !prev)}
+                      aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C5954] hover:text-[#111111] cursor-pointer"
+                    >
+                      {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
 
                 <TurnstileCaptcha
@@ -1002,18 +1221,16 @@ export default function AdminClient() {
               </div>
             )}
 
-            <button
+            <ProcessButton
               type="submit"
-              disabled={isLoggingIn}
-              className="w-full py-3 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:opacity-50"
+              loading={isLoggingIn}
+              loadingLabel="AUTHENTICATING..."
+              className="w-full py-3 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold tracking-wider uppercase cursor-pointer disabled:opacity-60"
             >
-              {isLoggingIn
-                ? 'AUTHENTICATING...'
-                : requires2fa
-                ? 'VERIFY 2FA & ENTER'
-                : 'ENTER ADMIN PORTAL'}
-            </button>
+              {requires2fa ? 'VERIFY 2FA & ENTER' : 'ENTER ADMIN PORTAL'}
+            </ProcessButton>
           </form>
+          )}
 
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-medium">
             <span className="flex items-center gap-1 text-emerald-600 font-bold">
@@ -1327,14 +1544,16 @@ export default function AdminClient() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              onClick={fetchAllData}
-              disabled={loading}
-              className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-all cursor-pointer shadow-2xs"
-              title="Refresh Live Data"
-            >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#EB1B23]' : ''}`} />
-            </button>
+            <Tooltip label="Refresh Live Data" position="bottom">
+              <button
+                onClick={fetchAllData}
+                disabled={loading}
+                className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-all cursor-pointer shadow-2xs"
+                aria-label="Refresh Live Data"
+              >
+                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#EB1B23]' : ''}`} />
+              </button>
+            </Tooltip>
 
             <div className="flex items-center gap-2 pl-3 border-l border-slate-200">
               <div className="w-8 h-8 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center shadow-xs">
@@ -1673,16 +1892,15 @@ export default function AdminClient() {
             
             {/* Header with Search and Add Product Button */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="relative flex-1 max-w-sm">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-                <input
-                  type="text"
-                  placeholder="Search products by name or category..."
-                  value={productSearch}
-                  onChange={(e) => setProductSearch(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#050505] bg-white shadow-2xs"
-                />
-              </div>
+              <ExpandingSearchBar
+                value={productSearch}
+                onChange={setProductSearch}
+                placeholder="Search products by name or category..."
+                ariaLabel="Search products"
+                variant="light"
+                align="left"
+                expandedWidthClass="w-full sm:w-80"
+              />
 
               <button
                 onClick={() => setShowAddProductModal(true)}
@@ -1808,20 +2026,24 @@ export default function AdminClient() {
                             </p>
                           </td>
                           <td className="py-3.5 px-4 text-right space-x-2">
-                            <button
-                              onClick={() => setEditingProduct(product)}
-                              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#050505] cursor-pointer"
-                              title="Edit Product"
-                            >
-                              <Edit className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={() => handleDeleteProduct(product.id)}
-                              className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer"
-                              title="Delete Product"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            <Tooltip label="Edit Product" position="top">
+                              <button
+                                onClick={() => setEditingProduct(product)}
+                                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#050505] cursor-pointer"
+                                aria-label="Edit Product"
+                              >
+                                <Edit className="w-3.5 h-3.5" />
+                              </button>
+                            </Tooltip>
+                            <Tooltip label="Delete Product" position="top">
+                              <button
+                                onClick={() => handleDeleteProduct(product.id)}
+                                className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer"
+                                aria-label="Delete Product"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </Tooltip>
                           </td>
                         </tr>
                       ));
@@ -1879,37 +2101,33 @@ export default function AdminClient() {
             
             {/* Filters Row */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                {['all', 'pending', 'confirmed', 'dispatched', 'in_transit', 'delivered', 'return_requested', 'returned', 'rto'].map((st) => (
-                  <button
-                    key={st}
-                    onClick={() => {
-                      setOrderStatusFilter(st);
-                      fetchAllData();
-                    }}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition-colors cursor-pointer whitespace-nowrap ${
-                      orderStatusFilter === st
-                        ? 'bg-[#050505] text-white shadow-xs'
-                        : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
-                    }`}
-                  >
-                    {st.replace('_', ' ')}
-                  </button>
-                ))}
+              <div className="overflow-visible sm:overflow-x-auto pb-1 scrollbar-none">
+                <GlidingTabs
+                  items={['all', 'pending', 'confirmed', 'dispatched', 'in_transit', 'delivered', 'return_requested', 'returned', 'rto'].map((st) => ({
+                    id: st,
+                    label: st.replace('_', ' '),
+                  }))}
+                  activeId={orderStatusFilter}
+                  onChange={(st) => {
+                    setOrderStatusFilter(st);
+                    fetchAllData();
+                  }}
+                  className="inline-flex gap-1.5 bg-slate-100/90 border border-slate-200 p-1.5 rounded-full shadow-[inset_0_1px_2px_rgba(15,23,42,0.05)]"
+                  buttonClassName="px-4 py-2 text-xs font-bold capitalize rounded-full"
+                  inactiveTextClassName="text-slate-600 hover:text-[#050505] hover:bg-black/[0.04]"
+                />
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <div className="relative max-w-xs flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-                  <input
-                    type="text"
-                    placeholder="Search by order ID, name, phone..."
-                    value={orderSearch}
-                    onChange={(e) => setOrderSearch(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') fetchAllData(); }}
-                    className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#050505] bg-white shadow-2xs"
-                  />
-                </div>
+              <div className="flex flex-wrap items-center justify-end gap-2 w-full sm:w-auto">
+                <ExpandingSearchBar
+                  value={orderSearch}
+                  onChange={setOrderSearch}
+                  onSubmit={() => fetchAllData()}
+                  placeholder="Search by order ID, name, phone..."
+                  ariaLabel="Search orders"
+                  variant="light"
+                  expandedWidthClass="w-full sm:w-72"
+                />
                 <button
                   type="button"
                   onClick={() =>
@@ -3416,17 +3634,15 @@ export default function AdminClient() {
                   Track who logged in and which products each customer viewed. Click any name for full page details.
                 </p>
               </div>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <div className="relative max-w-xs flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                  <input
-                    type="text"
-                    placeholder="Search by name, phone, email, city..."
-                    value={customerSearch}
-                    onChange={(e) => setCustomerSearch(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#050505] bg-white shadow-2xs"
-                  />
-                </div>
+              <div className="flex flex-wrap items-center justify-end gap-2 w-full sm:w-auto">
+                <ExpandingSearchBar
+                  value={customerSearch}
+                  onChange={setCustomerSearch}
+                  placeholder="Search by name, phone, email, city..."
+                  ariaLabel="Search customers"
+                  variant="light"
+                  expandedWidthClass="w-full sm:w-72"
+                />
                 <button
                   type="button"
                   onClick={() =>
@@ -4130,15 +4346,14 @@ export default function AdminClient() {
                   />
                   <span>New Arrival Badge</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-700">
+                  <SquashToggle
                     checked={Boolean((editingProduct as any).coverVideo)}
-                    onChange={(e) => setEditingProduct({ ...editingProduct, coverVideo: e.target.checked } as any)}
-                    className="rounded border-slate-300"
+                    onChange={(val) => setEditingProduct({ ...editingProduct, coverVideo: val } as any)}
+                    label="Use Video as Card Cover"
+                    activeColorClass="bg-[#EB1B23]"
                   />
-                  <span>Use Video as Card Cover</span>
-                </label>
+                </div>
               </div>
 
               <CloudinaryMediaUpload
@@ -4339,15 +4554,14 @@ export default function AdminClient() {
                   />
                   <span>New Arrival Badge</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-700">
+                  <SquashToggle
                     checked={Boolean((newProductData as any).coverVideo)}
-                    onChange={(e) => setNewProductData({ ...newProductData, coverVideo: e.target.checked })}
-                    className="rounded border-slate-300"
+                    onChange={(val) => setNewProductData({ ...newProductData, coverVideo: val })}
+                    label="Use Video as Card Cover"
+                    activeColorClass="bg-[#EB1B23]"
                   />
-                  <span>Use Video as Card Cover</span>
-                </label>
+                </div>
               </div>
 
               <CloudinaryMediaUpload

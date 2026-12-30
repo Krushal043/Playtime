@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
 import {
   ArrowRight,
   ShieldCheck,

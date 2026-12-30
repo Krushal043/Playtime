@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import { verifyAdminRequest } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import { verifyAdminRequest } from '@/backend/lib/auth';
 
 export async function GET(request: Request) {
   try {

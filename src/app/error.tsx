@@ -2,9 +2,9 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
-import PromoBanner from '@/components/PromoBanner';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import PromoBanner from '@/frontend/components/PromoBanner';
+import Navbar from '@/frontend/components/Navbar';
+import Footer from '@/frontend/components/Footer';
 import {
   AlertTriangle,
   RotateCcw,

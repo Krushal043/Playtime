@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import ErrorLog from '@/models/ErrorLog';
-import { verifyAdminRequest } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import ErrorLog from '@/backend/models/ErrorLog';
+import { verifyAdminRequest } from '@/backend/lib/auth';
 
 export async function GET(request: Request) {
   try {

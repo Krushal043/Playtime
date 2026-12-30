@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Order from '@/models/Order';
-import { checkRateLimit } from '@/lib/auth';
-import { getClientIp, hasNoSqlInjection, normalizeIndianPhone } from '@/lib/security';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Order from '@/backend/models/Order';
+import { checkRateLimit } from '@/backend/lib/auth';
+import { getClientIp, hasNoSqlInjection, normalizeIndianPhone } from '@/backend/lib/security';
 
 export async function POST(request: Request) {
   try {

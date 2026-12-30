@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Customer from '@/models/Customer';
-import Order from '@/models/Order';
-import { verifyAdminRequest } from '@/lib/auth';
-import { normalizeIndianPhone } from '@/lib/security';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Customer from '@/backend/models/Customer';
+import Order from '@/backend/models/Order';
+import { verifyAdminRequest } from '@/backend/lib/auth';
+import { normalizeIndianPhone } from '@/backend/lib/security';
 
 export async function GET(request: Request) {
   try {

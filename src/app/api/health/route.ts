@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import { getCircuitStates } from '@/lib/circuitBreaker';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import { getCircuitStates } from '@/backend/lib/circuitBreaker';
 
 export const dynamic = 'force-dynamic';
 

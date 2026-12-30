@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Product from '@/models/Product';
-import { checkRateLimit } from '@/lib/auth';
-import { getClientIp } from '@/lib/security';
-import { enqueueBackgroundTask } from '@/lib/queue';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Product from '@/backend/models/Product';
+import { checkRateLimit } from '@/backend/lib/auth';
+import { getClientIp } from '@/backend/lib/security';
+import { enqueueBackgroundTask } from '@/backend/lib/queue';
 
 export async function POST(
   request: Request,

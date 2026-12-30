@@ -3,8 +3,8 @@ import {
   uploadBufferToCloudinary,
   generateCloudinarySignature,
   detectMediaTypeFromMagicBytes,
-} from '@/lib/cloudinary';
-import { verifyAdminRequest } from '@/lib/auth';
+} from '@/backend/lib/cloudinary';
+import { verifyAdminRequest } from '@/backend/lib/auth';
 
 export const dynamic = 'force-dynamic';
 

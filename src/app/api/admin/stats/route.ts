@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Order from '@/models/Order';
-import Product from '@/models/Product';
-import Coupon from '@/models/Coupon';
-import Customer from '@/models/Customer';
-import { verifyAdminRequest } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Order from '@/backend/models/Order';
+import Product from '@/backend/models/Product';
+import Coupon from '@/backend/models/Coupon';
+import Customer from '@/backend/models/Customer';
+import { verifyAdminRequest } from '@/backend/lib/auth';
 
 export async function GET(request: Request) {
   try {

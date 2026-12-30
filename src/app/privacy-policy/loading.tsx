@@ -1,5 +1,5 @@
 import React from 'react';
-import { PrivacyPolicySkeleton } from '@/components/Skeleton';
+import { PrivacyPolicySkeleton } from '@/frontend/components/Skeleton';
 
 export default function Loading() {
   return <PrivacyPolicySkeleton />;

@@ -4,13 +4,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCart } from '@/context/CartContext';
-import { useAuth } from '@/context/AuthContext';
-import { Address, Order, OrderItem } from '@/types';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import TurnstileCaptcha from '@/components/TurnstileCaptcha';
-import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { useCart } from '@/frontend/context/CartContext';
+import { useAuth } from '@/frontend/context/AuthContext';
+import { Address, Order, OrderItem } from '@/shared/types';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import ProcessButton from '@/frontend/components/common/ProcessButton';
+import TurnstileCaptcha from '@/frontend/components/TurnstileCaptcha';
+import { fetchWithTimeout } from '@/frontend/lib/fetchWithTimeout';
 import {
   ShieldCheck,
   EyeOff,
@@ -129,12 +130,26 @@ export default function CheckoutClient() {
         : `idem_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
   }, [cart, paymentMethod, promoCode]);
 
-  // Sync user addresses if available
+  // Sync user addresses if available & auto-advance Buy Now to Payment
+  const expressAppliedRef = useRef(false);
+
   useEffect(() => {
     if (user?.addresses && user.addresses.length > 0) {
       const defaultAddr = user.addresses.find((a) => a.isDefault) || user.addresses[0];
       setSelectedAddressId(defaultAddr.id);
       setIsAddingNewAddress(false);
+
+      if (
+        !expressAppliedRef.current &&
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('express') === '1'
+      ) {
+        expressAppliedRef.current = true;
+        setUnmarkedBox(true);
+        setDiscreteCallOnArrival(true);
+        setHideContentsFromPartner(true);
+        setActiveStep(3);
+      }
     } else {
       setIsAddingNewAddress(true);
     }
@@ -1298,17 +1313,16 @@ export default function CheckoutClient() {
                     <ArrowLeft className="w-3.5 h-3.5" /> Back to Preferences
                   </button>
 
-                  <button
+                  <ProcessButton
                     type="button"
-                    disabled={isSubmitting}
+                    loading={isSubmitting}
+                    loadingLabel="Securing Order..."
                     onClick={handlePlaceOrder}
-                    className="py-4 px-8 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg hover:shadow-xl cursor-pointer disabled:opacity-50 transition-all"
+                    className="py-4 px-8 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold uppercase tracking-wider shadow-lg hover:shadow-xl cursor-pointer disabled:opacity-75"
                   >
                     <ShieldCheck className="w-4 h-4" />
-                    <span>
-                      {isSubmitting ? 'Securing Order...' : `Pay & Place Order (₹${payableTotal.toLocaleString('en-IN')})`}
-                    </span>
-                  </button>
+                    <span>{`Pay & Place Order (₹${payableTotal.toLocaleString('en-IN')})`}</span>
+                  </ProcessButton>
                 </div>
               </div>
             )}
@@ -1494,17 +1508,16 @@ export default function CheckoutClient() {
         )}
 
         {activeStep === 3 && (
-          <button
+          <ProcessButton
             type="button"
-            disabled={isSubmitting}
+            loading={isSubmitting}
+            loadingLabel="Placing..."
             onClick={handlePlaceOrder}
-            className="flex-1 max-w-[230px] py-3 px-4 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+            className="flex-1 max-w-[230px] py-3 px-4 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs font-bold cursor-pointer disabled:opacity-75"
           >
             <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>
-              {isSubmitting ? 'Placing...' : `Pay ₹${payableTotal.toLocaleString('en-IN')}`}
-            </span>
-          </button>
+            <span>{`Pay ₹${payableTotal.toLocaleString('en-IN')}`}</span>
+          </ProcessButton>
         )}
       </div>
 

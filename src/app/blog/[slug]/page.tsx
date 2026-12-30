@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BLOG_POSTS, getBlogPostBySlug, getAllBlogSlugs } from '@/data/blogPosts';
+import { BLOG_POSTS, getBlogPostBySlug, getAllBlogSlugs } from '@/shared/data/blogPosts';
 import BlogPostClient from './BlogPostClient';
 
 interface BlogPostPageProps {

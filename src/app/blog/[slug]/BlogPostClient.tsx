@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Tooltip from '@/frontend/components/common/Tooltip';
+import LiquidHeart from '@/frontend/components/common/LiquidHeart';
 import { 
   BookOpen, 
   Clock, 
@@ -21,16 +23,16 @@ import {
   HelpCircle,
   PackageCheck
 } from 'lucide-react';
-import { BlogPost, BLOG_POSTS } from '@/data/blogPosts';
-import { LAUNCH_PRODUCTS } from '@/data/products';
-import { useCart } from '@/context/CartContext';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import AgeVerificationModal from '@/components/AgeVerificationModal';
-import DoctorConsultationDrawer from '@/components/DoctorConsultationDrawer';
-import CartDrawer from '@/components/CartDrawer';
-import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-import MobileAutoCarousel from '@/components/MobileAutoCarousel';
+import { BlogPost, BLOG_POSTS } from '@/shared/data/blogPosts';
+import { LAUNCH_PRODUCTS } from '@/shared/data/products';
+import { useCart } from '@/frontend/context/CartContext';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import AgeVerificationModal from '@/frontend/components/AgeVerificationModal';
+import DoctorConsultationDrawer from '@/frontend/components/DoctorConsultationDrawer';
+import CartDrawer from '@/frontend/components/CartDrawer';
+import WhatsAppChatButton from '@/frontend/components/WhatsAppChatButton';
+import MobileAutoCarousel from '@/frontend/components/MobileAutoCarousel';
 
 interface BlogPostClientProps {
   post: BlogPost;
@@ -169,23 +171,27 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
                 <span>Ask Doctor</span>
               </button>
 
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
-                title="Copy Article Link"
-              >
-                {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              </button>
+              <Tooltip label={copiedLink ? 'Copied!' : 'Copy Article Link'} position="bottom">
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+                  aria-label="Copy Article Link"
+                >
+                  {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </Tooltip>
 
-              <button
-                type="button"
-                onClick={() => setIsFavorite(!isFavorite)}
-                className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
-                title="Bookmark"
-              >
-                <Heart className={`w-4 h-4 ${isFavorite ? 'fill-[#EB1B23] text-[#EB1B23]' : ''}`} />
-              </button>
+              <Tooltip label={isFavorite ? 'Bookmarked' : 'Bookmark Article'} position="bottom">
+                <button
+                  type="button"
+                  onClick={() => setIsFavorite(!isFavorite)}
+                  className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+                  aria-label="Bookmark"
+                >
+                  <LiquidHeart liked={isFavorite} className="w-4 h-4" fillColor="#EB1B23" strokeColor="#475569" />
+                </button>
+              </Tooltip>
             </div>
           </div>
 

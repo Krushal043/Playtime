@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import AbandonedCart from '@/models/AbandonedCart';
-import { checkRateLimit } from '@/lib/auth';
-import { getClientIp, hasNoSqlInjection, normalizeIndianPhone } from '@/lib/security';
-import { enqueueBackgroundTask } from '@/lib/queue';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import AbandonedCart from '@/backend/models/AbandonedCart';
+import { checkRateLimit } from '@/backend/lib/auth';
+import { getClientIp, hasNoSqlInjection, normalizeIndianPhone } from '@/backend/lib/security';
+import { enqueueBackgroundTask } from '@/backend/lib/queue';
 
 export async function POST(request: Request) {
   try {

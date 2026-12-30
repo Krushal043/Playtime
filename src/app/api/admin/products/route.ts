@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Product from '@/models/Product';
-import { verifyAdminRequest } from '@/lib/auth';
-import { hasNoSqlInjection, isPayloadTooLarge, claimRequestLock } from '@/lib/security';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Product from '@/backend/models/Product';
+import { verifyAdminRequest } from '@/backend/lib/auth';
+import { hasNoSqlInjection, isPayloadTooLarge, claimRequestLock } from '@/backend/lib/security';
 
 function normalizeProduct(prod: any) {
   const p = typeof prod.toObject === 'function' ? prod.toObject() : { ...prod };

@@ -3,10 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useAuth } from '@/context/AuthContext';
-import { Address } from '@/types';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
+import { useAuth } from '@/frontend/context/AuthContext';
+import { useCart } from '@/frontend/context/CartContext';
+import { useWishlist } from '@/frontend/context/WishlistContext';
+import { ALL_PRODUCTS } from '@/shared/data/products';
+import { Address } from '@/shared/types';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
 import {
   Package,
   MapPin,
@@ -21,7 +24,9 @@ import {
   User as UserIcon,
   Zap,
   CheckCircle2,
-  Clock
+  Clock,
+  Heart,
+  ShoppingBag
 } from 'lucide-react';
 
 export default function AccountClient() {
@@ -35,7 +40,11 @@ export default function AccountClient() {
     setDefaultAddress
   } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<'orders' | 'addresses' | 'privacy'>('orders');
+  const { addToCart } = useCart();
+  const { wishlistIds, toggleWishlist } = useWishlist();
+  const savedProducts = ALL_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+
+  const [activeTab, setActiveTab] = useState<'orders' | 'wishlist' | 'addresses' | 'privacy'>('orders');
   const [showAddAddressModal, setShowAddAddressModal] = useState(false);
 
   const [newAddr, setNewAddr] = useState<Omit<Address, 'id'>>({
@@ -155,6 +164,16 @@ export default function AccountClient() {
           </button>
 
           <button
+            onClick={() => setActiveTab('wishlist')}
+            className={`pb-3 border-b-2 flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
+              activeTab === 'wishlist' ? 'border-[#EB1B23] text-[#EB1B23] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
+            }`}
+          >
+            <Heart className="w-4 h-4" />
+            <span>Wishlist ({savedProducts.length})</span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('addresses')}
             className={`pb-3 border-b-2 flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
               activeTab === 'addresses' ? 'border-[#EB1B23] text-[#EB1B23] font-black' : 'border-transparent text-slate-500 hover:text-[#0A0A0A]'
@@ -251,6 +270,84 @@ export default function AccountClient() {
                   </div>
                 </div>
               ))
+            )}
+          </div>
+        )}
+
+        {/* TAB: WISHLIST */}
+        {activeTab === 'wishlist' && (
+          <div className="space-y-4">
+            {savedProducts.length === 0 ? (
+              <div className="glass-card-elevated rounded-3xl p-12 text-center border border-white/90 shadow-2xl space-y-4">
+                <Heart className="w-12 h-12 text-slate-400 mx-auto" />
+                <h3 className="font-black text-[#0A0A0A] text-base">Your Wishlist is Empty</h3>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                  Tap the heart icon on any formulation to save it here for quick access.
+                </p>
+                <Link
+                  href="/catalog"
+                  className="inline-block px-6 py-2.5 rounded-full btn-gradient text-white text-xs font-black tracking-wider uppercase shadow-md"
+                >
+                  Explore Formulations
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {savedProducts.map((prod) => {
+                  const firstPack = prod.packs?.[0] || {
+                    packSize: 1,
+                    label: 'Standard Pack',
+                    price: prod.basePrice,
+                    originalPrice: prod.originalPrice || Math.round(prod.basePrice * 1.4),
+                    discount: '',
+                  };
+                  return (
+                    <div
+                      key={prod.id}
+                      className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm flex flex-col justify-between gap-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Link
+                          href={`/products/${prod.id}`}
+                          className="relative w-16 h-16 rounded-xl bg-[#F8F7F4] overflow-hidden shrink-0"
+                        >
+                          <Image src={prod.image} alt={prod.name} fill sizes="64px" className="object-cover" />
+                        </Link>
+                        <div className="min-w-0 flex-1">
+                          <Link href={`/products/${prod.id}`}>
+                            <h4 className="text-xs font-bold text-[#0A0A0A] hover:text-[#EB1B23] truncate">
+                              {prod.name}
+                            </h4>
+                          </Link>
+                          <p className="text-[11px] text-slate-500 truncate mt-0.5">{prod.tagline}</p>
+                          <p className="text-xs font-black text-[#0A0A0A] mt-1">
+                            ₹{firstPack.price.toLocaleString('en-IN')}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => addToCart(prod, firstPack, 1)}
+                          className="flex-1 py-2 px-3 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <span>Add to Bag</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleWishlist(prod.id, prod.name)}
+                          className="p-2 rounded-full border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-500 cursor-pointer transition-colors"
+                          aria-label="Remove from Wishlist"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             )}
           </div>
         )}

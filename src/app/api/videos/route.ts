@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import VideoReel from '@/models/VideoReel';
-import { INFLUENCER_VIDEOS } from '@/data/influencerVideos';
-import { optimizeCloudinaryUrl } from '@/lib/cloudinary';
-import { withCircuitBreaker } from '@/lib/circuitBreaker';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import VideoReel from '@/backend/models/VideoReel';
+import { INFLUENCER_VIDEOS } from '@/shared/data/influencerVideos';
+import { optimizeCloudinaryUrl } from '@/backend/lib/cloudinary';
+import { withCircuitBreaker } from '@/backend/lib/circuitBreaker';
 
 const PUBLIC_CACHE_HEADERS = {
   'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',

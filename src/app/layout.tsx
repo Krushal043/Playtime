@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Cormorant_Garamond, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import ClientProviders from "@/components/ClientProviders";
+import ClientProviders from "@/frontend/components/ClientProviders";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",

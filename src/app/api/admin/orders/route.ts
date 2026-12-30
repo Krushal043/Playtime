@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
-import { connectToDatabase } from '@/lib/mongodb';
-import Order from '@/models/Order';
-import { verifyAdminRequest, escapeRegex } from '@/lib/auth';
-import { hasNoSqlInjection, isPayloadTooLarge } from '@/lib/security';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Order from '@/backend/models/Order';
+import { verifyAdminRequest, escapeRegex } from '@/backend/lib/auth';
+import { hasNoSqlInjection, isPayloadTooLarge } from '@/backend/lib/security';
 
 export async function GET(request: Request) {
   try {

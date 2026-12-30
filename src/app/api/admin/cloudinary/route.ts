@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import cloudinary from '@/lib/cloudinary';
-import { verifyAdminRequest } from '@/lib/auth';
+import cloudinary from '@/backend/lib/cloudinary';
+import { verifyAdminRequest } from '@/backend/lib/auth';
 
 export const dynamic = 'force-dynamic';
 

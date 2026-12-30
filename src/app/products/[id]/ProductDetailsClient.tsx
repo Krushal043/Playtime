@@ -1,24 +1,27 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getProductById, ALL_PRODUCTS } from '@/data/products';
-import { Product } from '@/types';
-import { useCart } from '@/context/CartContext';
-import { useAuth } from '@/context/AuthContext';
-import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-const FloatingStickyBuyBar = dynamic(() => import('@/components/FloatingStickyBuyBar'), { ssr: false });
-const DiscreetBillingPreviewModal = dynamic(() => import('@/components/DiscreetBillingPreviewModal'), { ssr: false });
-import MobileAutoCarousel from '@/components/MobileAutoCarousel';
-import ProductBadges from '@/components/ProductBadges';
-import ProductRecommendationCarousel from '@/components/ProductRecommendationCarousel';
-import { recordProductView, shouldIncrementServerView } from '@/lib/viewHistory';
+import { getProductById, ALL_PRODUCTS } from '@/shared/data/products';
+import { Product } from '@/shared/types';
+import { useCart } from '@/frontend/context/CartContext';
+import { useAuth } from '@/frontend/context/AuthContext';
+import { fetchWithTimeout } from '@/frontend/lib/fetchWithTimeout';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import WhatsAppChatButton from '@/frontend/components/WhatsAppChatButton';
+const FloatingStickyBuyBar = dynamic(() => import('@/frontend/components/FloatingStickyBuyBar'), { ssr: false });
+const DiscreetBillingPreviewModal = dynamic(() => import('@/frontend/components/DiscreetBillingPreviewModal'), { ssr: false });
+import MobileAutoCarousel from '@/frontend/components/MobileAutoCarousel';
+import ProductBadges from '@/frontend/components/ProductBadges';
+import CarouselDots from '@/frontend/components/CarouselDots';
+import LiquidHeart from '@/frontend/components/common/LiquidHeart';
+import { useWishlist } from '@/frontend/context/WishlistContext';
+import ProductRecommendationCarousel from '@/frontend/components/ProductRecommendationCarousel';
+import { recordProductView, shouldIncrementServerView } from '@/frontend/lib/viewHistory';
 import {
   Star,
   ShieldCheck,
@@ -38,6 +41,9 @@ import {
   Plus,
   Play,
   Leaf,
+  Copy,
+  Check,
+  Tag,
 } from 'lucide-react';
 
 const PRODUCT_GALLERY: Record<string, { url: string; label: string }[]> = {
@@ -163,7 +169,8 @@ export default function ProductDetailsClient({
 }) {
   const params = useParams();
   const router = useRouter();
-  const { addToCart } = useCart();
+  const { addToCart, setIsCartOpen } = useCart();
+  const { isWishlisted, toggleWishlist } = useWishlist();
 
   const productId = (params?.id as string) || 'pt-extend-spray';
   const product: Product =
@@ -325,6 +332,43 @@ export default function ProductDetailsClient({
 
   const [selectedPackIndex, setSelectedPackIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const couponCarouselRef = useRef<HTMLDivElement>(null);
+  const [isCouponPaused, setIsCouponPaused] = useState(false);
+  const [coupons, setCoupons] = useState<
+    { code: string; discountType: string; discountValue: number; minSpend: number }[]
+  >([
+    { code: 'PLAY10', discountType: 'percentage', discountValue: 10, minSpend: 0 },
+    { code: 'MATCH10', discountType: 'percentage', discountValue: 10, minSpend: 499 },
+    { code: 'VIP20', discountType: 'percentage', discountValue: 20, minSpend: 999 },
+  ]);
+
+  useEffect(() => {
+    fetchWithTimeout('/api/coupons', undefined, 4000)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.coupons) && data.coupons.length > 0) {
+          setCoupons(data.coupons);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (isCouponPaused || coupons.length <= 1) return;
+    const timer = setInterval(() => {
+      const el = couponCarouselRef.current;
+      if (!el) return;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+      if (atEnd) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        const step = Math.round(el.clientWidth * 0.85);
+        el.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isCouponPaused, coupons.length]);
   const [addedToast, setAddedToast] = useState(false);
 
   const [activeTab, setActiveTab] = useState<'overview' | 'howToUse' | 'specs' | 'faq'>('overview');
@@ -344,8 +388,9 @@ export default function ProductDetailsClient({
   };
 
   const handleBuyNow = () => {
-    addToCart(product, selectedPack, quantity);
-    router.push('/checkout');
+    addToCart(product, selectedPack, quantity, false);
+    setIsCartOpen(false);
+    router.push('/checkout?express=1');
   };
 
   const handlePincodeCheck = (e: React.FormEvent) => {
@@ -394,11 +439,11 @@ export default function ProductDetailsClient({
 
       {/* Main Content */}
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 pt-0 pb-24 sm:py-8 space-y-6 sm:space-y-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-start">
           {/* LEFT SECTION: Mobile Full-Bleed Swipeable Gallery | Desktop 6-Slot 2-Col Grid */}
           <div className="lg:col-span-7">
             {/* MOBILE VIEW (< sm): Clean Full-Bleed Edge-to-Edge Swipe Gallery */}
-            <div className="sm:hidden -mx-4 relative bg-[#F1EFEA]">
+            <div className="sm:hidden -mx-4 relative bg-white border-b border-[#E6E2DA]">
               <div
                 onScroll={(e) => {
                   const el = e.currentTarget;
@@ -412,7 +457,7 @@ export default function ProductDetailsClient({
                   <div
                     key={idx}
                     onClick={() => setPreviewIndex(idx)}
-                    className="relative w-full h-[300px] shrink-0 snap-center flex items-center justify-center cursor-pointer"
+                    className="relative w-full h-[235px] shrink-0 snap-center flex items-center justify-center cursor-pointer bg-white"
                   >
                     {slot.type === 'video' ? (
                       <video
@@ -430,37 +475,28 @@ export default function ProductDetailsClient({
                         fill
                         priority={idx === 0}
                         sizes="100vw"
-                        className="object-contain p-5"
+                        className="object-cover object-center"
                       />
                     )}
                   </div>
                 ))}
               </div>
 
-              {/* Minimal Floating Pill Dots + Counter */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md">
-                {mediaSlots.map((slot, idx) => (
-                  <span
-                    key={idx}
-                    className={`h-1.5 rounded-full transition-all duration-200 ${
-                      mobileSlideIndex === idx
-                        ? 'w-5 bg-white'
-                        : slot.type === 'video'
-                        ? 'w-1.5 bg-[#C81E25]'
-                        : 'w-1.5 bg-white/45'
-                    }`}
-                  />
-                ))}
-              </div>
+              {/* Clean Bottom-Right Slide Counter Pill (e.g. 1/6) */}
+              {mediaSlots.length > 1 && (
+                <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#E6E2DA] text-[#111111] text-[11px] font-bold shadow-xs pointer-events-none">
+                  {mobileSlideIndex + 1}/{mediaSlots.length}
+                </div>
+              )}
 
-              {/* Subtle Top-Right Zoom Hint */}
+              {/* Top-Right Wishlist Heart */}
               <button
                 type="button"
-                onClick={() => setPreviewIndex(mobileSlideIndex)}
-                className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/85 backdrop-blur-sm text-[#111111] flex items-center justify-center shadow-xs"
-                aria-label="Zoom media"
+                onClick={() => toggleWishlist(product.id, product.name)}
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E6E2DA] flex items-center justify-center shadow-xs cursor-pointer active:scale-90 transition-transform"
+                aria-label="Wishlist"
               >
-                <ZoomIn className="w-3.5 h-3.5" />
+                <LiquidHeart liked={isWishlisted(product.id)} className="w-4 h-4" />
               </button>
             </div>
 
@@ -515,7 +551,7 @@ export default function ProductDetailsClient({
 
           {/* RIGHT SECTION: Clean Editorial Info on Mobile | Card on Desktop */}
           <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
-            <div className="sm:bg-white sm:rounded-2xl sm:p-6 sm:border sm:border-[#E6E2DA] space-y-4">
+            <div className="sm:bg-white sm:rounded-2xl sm:p-6 sm:border sm:border-[#E6E2DA] space-y-2.5 sm:space-y-4">
               {/* Category + Rating */}
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C81E25]">
@@ -526,34 +562,39 @@ export default function ProductDetailsClient({
                   className="flex items-center gap-1 text-xs font-semibold text-[#111111] hover:text-[#C81E25]"
                 >
                   <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                  <span>{product.rating}</span>
+                  <span>{Number(product.rating || 4.9).toFixed(1)}</span>
                   <span className="text-[#8E8980] font-normal">
-                    ({(product.reviewsCount || 0).toLocaleString()})
+                    ({(product.reviewsCount || 0).toLocaleString()} verified reviews)
                   </span>
                 </a>
               </div>
 
-              {/* Badges */}
-              <ProductBadges product={product} pack={selectedPack} size="md" />
+              {/* Badges + In Stock */}
+              <div className="flex flex-wrap items-center gap-2">
+                <ProductBadges product={product} pack={selectedPack} size="md" />
+                <span className="text-[11px] font-semibold text-[#1F5E43] bg-[#1F5E43]/10 px-2.5 py-1 rounded-full shrink-0">
+                  In Stock
+                </span>
+              </div>
 
               {/* Title + 1-line tagline */}
               <div>
-                <h1 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#111111] tracking-tight leading-snug">
+                <h1 className="text-lg sm:text-2xl lg:text-[26px] font-bold text-[#111111] tracking-tight leading-snug">
                   {product.name}
                 </h1>
-                <p className="text-xs sm:text-sm text-[#5C5954] mt-1 line-clamp-2">
+                <p className="text-xs sm:text-sm text-[#5C5954] mt-0.5 line-clamp-1 sm:line-clamp-2">
                   {product.tagline}
                 </p>
               </div>
 
-              {/* Price Row */}
-              <div className="flex items-center justify-between gap-3 py-3 border-y border-[#E6E2DA]">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-2xl sm:text-3xl font-bold text-[#111111]">
+              {/* Price Row: Price + Discount + In Stock + Quick Add to Bag */}
+              <div className="flex items-center justify-between gap-2 py-2.5 border-y border-[#E6E2DA]">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-xl sm:text-3xl font-bold text-[#111111]">
                     ₹{selectedPack.price.toLocaleString('en-IN')}
                   </span>
                   {selectedPack.originalPrice > selectedPack.price && (
-                    <span className="text-sm text-[#8E8980] line-through">
+                    <span className="text-xs sm:text-sm text-[#8E8980] line-through">
                       ₹{selectedPack.originalPrice.toLocaleString('en-IN')}
                     </span>
                   )}
@@ -563,102 +604,209 @@ export default function ProductDetailsClient({
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] font-semibold text-[#1F5E43] bg-[#1F5E43]/10 px-2.5 py-1 rounded-full">
-                  In Stock
-                </span>
+
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className="shrink-0 h-10 px-10 sm:px-14 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-xs sm:text-sm font-bold tracking-wide transition-colors cursor-pointer flex items-center justify-center gap-2 active:scale-[0.97] shadow-sm"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Add to Bag</span>
+                </button>
               </div>
 
-              {/* Pack Selector: Horizontal Scrollable Pills on Mobile | Grid on Desktop */}
+              {/* Multiple Coupons Carousel */}
+              <div className="space-y-1.5">
+                <div
+                  ref={couponCarouselRef}
+                  onMouseEnter={() => setIsCouponPaused(true)}
+                  onMouseLeave={() => setIsCouponPaused(false)}
+                  onTouchStart={() => setIsCouponPaused(true)}
+                  onTouchEnd={() => setIsCouponPaused(false)}
+                  className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scrollbar-none pt-2.5 pb-1"
+                >
+                  {coupons.map((c) => {
+                    const offerLabel =
+                      c.discountType === 'percentage'
+                        ? `Get ${c.discountValue}% OFF`
+                        : `Get ₹${c.discountValue} OFF`;
+                    const conditionText =
+                      c.minSpend > 0
+                        ? `On orders ₹${c.minSpend.toLocaleString('en-IN')}+`
+                        : 'Valid on all orders';
+                    const isCopied = copiedCode === c.code;
+
+                    return (
+                      <div
+                        key={c.code}
+                        className="relative w-[86%] sm:w-[82%] shrink-0 snap-start rounded-xl border border-dashed border-[#C81E25]/40 bg-[#C81E25]/[0.03] px-3.5 pt-4 pb-2.5 flex items-center justify-between gap-2.5"
+                      >
+                        <span className="absolute -top-2.5 left-3 px-2.5 py-0.5 rounded-full bg-[#111111] text-white text-[10px] font-bold tracking-wide">
+                          {offerLabel}
+                        </span>
+
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className="w-7 h-7 rounded-full bg-[#C81E25]/10 text-[#C81E25] flex items-center justify-center shrink-0">
+                            <Tag className="w-3.5 h-3.5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-[#111111] truncate">{offerLabel}</p>
+                            <p className="text-[11px] text-[#5C5954] truncate">{conditionText}</p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(c.code);
+                            setCopiedCode(c.code);
+                            setTimeout(() => setCopiedCode(null), 1800);
+                          }}
+                          className="shrink-0 px-3 py-1.5 rounded-full bg-[#111111] hover:bg-[#C81E25] text-white text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="w-3 h-3 text-emerald-400" />
+                              <span>Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3 h-3" />
+                              <span>{c.code}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+                {coupons.length > 1 && (
+                  <CarouselDots containerRef={couponCarouselRef} count={coupons.length} />
+                )}
+              </div>
+
+              {/* Pack Selector: Clean Cards with Save Badge */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="font-semibold text-[#111111]">Select Pack</span>
+                  <span className="font-semibold text-[#111111]">
+                    Select Pack: <span className="text-[#C81E25]">{selectedPack.label}</span>
+                  </span>
                   <span className="text-[#5C5954]">₹{unitPrice}/unit</span>
                 </div>
 
                 <div
-                  className={`flex sm:grid gap-2 overflow-x-auto sm:overflow-x-visible scrollbar-none pb-0.5 sm:pb-0 ${
+                  className={`grid gap-2 ${
                     safePacks.length === 2
-                      ? 'sm:grid-cols-2'
+                      ? 'grid-cols-2'
                       : safePacks.length === 1
-                      ? 'sm:grid-cols-1'
-                      : 'sm:grid-cols-3'
+                      ? 'grid-cols-1'
+                      : 'grid-cols-3'
                   }`}
                 >
                   {safePacks.map((pack, index) => {
                     const isSelected = selectedPackIndex === index;
+                    const pct =
+                      pack.originalPrice > pack.price
+                        ? Math.round(((pack.originalPrice - pack.price) / pack.originalPrice) * 100)
+                        : 0;
                     return (
                       <button
                         key={pack.packSize}
                         type="button"
                         onClick={() => setSelectedPackIndex(index)}
-                        className={`shrink-0 sm:shrink px-4 py-2.5 sm:p-3 rounded-full sm:rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2 sm:block ${
+                        className={`relative pt-4 pb-2.5 px-2.5 sm:px-3 rounded-xl border text-center transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#111111] text-white border-[#111111]'
+                            ? 'bg-[#111111] text-white border-[#111111] shadow-md'
                             : 'bg-white hover:bg-[#F8F7F4] border-[#E6E2DA] text-[#111111]'
                         }`}
                       >
-                        <p className="text-xs sm:text-[11px] font-semibold whitespace-nowrap sm:truncate">
+                        {pct > 0 && (
+                          <span
+                            className={`absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wide ${
+                              isSelected
+                                ? 'bg-[#C81E25] text-white'
+                                : 'bg-[#1F5E43] text-white'
+                            }`}
+                          >
+                            Save {pct}%
+                          </span>
+                        )}
+                        <p className="text-[11px] font-semibold truncate">
                           {pack.packSize}x Pack
                         </p>
-                        <p className="text-xs sm:text-sm font-bold sm:mt-0.5 shrink-0">
+                        <p className="text-sm font-extrabold mt-0.5">
                           ₹{pack.price.toLocaleString('en-IN')}
                         </p>
+                        {pack.originalPrice > pack.price && (
+                          <p className={`text-[10px] line-through ${isSelected ? 'text-neutral-400' : 'text-[#8E8980]'}`}>
+                            ₹{pack.originalPrice.toLocaleString('en-IN')}
+                          </p>
+                        )}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Quantity + Add to Bag / Buy Now */}
-              <div className="space-y-3 pt-1">
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-semibold text-[#111111]">Qty</span>
-                    <div className="flex items-center border border-[#D5CFC4] rounded-full bg-white font-semibold">
-                      <button
-                        type="button"
-                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        className="p-1.5 px-3 text-[#5C5954] hover:text-[#111111] cursor-pointer"
-                        aria-label="Decrease quantity"
-                      >
-                        <Minus className="w-3 h-3" />
-                      </button>
-                      <span className="px-2">{quantity}</span>
-                      <button
-                        type="button"
-                        onClick={() => setQuantity((q) => q + 1)}
-                        className="p-1.5 px-3 text-[#5C5954] hover:text-[#111111] cursor-pointer"
-                        aria-label="Increase quantity"
-                      >
-                        <Plus className="w-3 h-3" />
-                      </button>
-                    </div>
-                  </div>
-                  {totalSavings > 0 && (
+              {/* Quantity + Signature Buy Now */}
+              <div className="space-y-2.5 pt-1">
+                {totalSavings > 0 && (
+                  <div className="flex items-center justify-end">
                     <span className="text-xs font-semibold text-[#1F5E43]">
-                      You save ₹{totalSavings.toLocaleString('en-IN')}
+                      You save ₹{totalSavings.toLocaleString('en-IN')} on this pack
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleAddToCart}
-                    className="w-full py-3.5 px-4 rounded-full bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Bag</span>
-                  </button>
+                <div className="flex items-center gap-2.5 pt-1.5">
+                  <div className="flex items-center border border-[#D5CFC4] rounded-full bg-[#F8F7F4] font-bold h-12 px-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      className="p-2 text-[#5C5954] hover:text-[#111111] cursor-pointer"
+                      aria-label="Decrease quantity"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="px-2.5 text-xs text-[#111111]">{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => q + 1)}
+                      className="p-2 text-[#5C5954] hover:text-[#111111] cursor-pointer"
+                      aria-label="Increase quantity"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={handleBuyNow}
-                    className="w-full py-3.5 px-4 rounded-full bg-[#C81E25] hover:bg-[#A6161C] text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <Zap className="w-4 h-4" />
-                    <span>Buy Now</span>
-                  </button>
+                  {/* Signature BUY NOW Button with Prepaid Offer & UPI Badges */}
+                  <div className="relative flex-1 min-w-0">
+                    <span className="absolute -top-2.5 left-3.5 z-10 px-2 py-0.5 rounded-full bg-[#1F5E43] text-white text-[9px] sm:text-[10px] font-bold tracking-wide shadow-xs whitespace-nowrap">
+                      Extra 5% Off on Prepaid / UPI
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleBuyNow}
+                      className="w-full h-12 px-4 sm:px-5 rounded-full bg-gradient-to-r from-[#C81E25] via-[#B81920] to-[#9E141A] hover:from-[#D6242C] hover:to-[#B81920] text-white shadow-lg shadow-[#C81E25]/25 transition-all cursor-pointer flex items-center justify-between gap-2 active:scale-[0.98]"
+                    >
+                      <span className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider whitespace-nowrap">
+                        <Zap className="w-4 h-4 fill-white shrink-0" />
+                        <span>Buy Now</span>
+                      </span>
+
+                      <span className="flex items-center gap-1 shrink-0">
+                        <span className="px-1.5 py-0.5 rounded bg-white text-[#111111] text-[9px] font-black tracking-tight">
+                          UPI
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded bg-white text-[#111111] text-[9px] font-black tracking-tight">
+                          GPay
+                        </span>
+                        <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-white text-[#5F259F] text-[9px] font-black tracking-tight">
+                          PhonePe
+                        </span>
+                      </span>
+                    </button>
+                  </div>
                 </div>
 
                 {addedToast && (

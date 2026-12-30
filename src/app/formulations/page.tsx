@@ -2,12 +2,12 @@
 
 import React from 'react';
 import Link from 'next/link';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import AeroBentoCategories from '@/components/AeroBentoCategories';
-import CustomBundleBuilder from '@/components/CustomBundleBuilder';
-import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-import { useCart } from '@/context/CartContext';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import AeroBentoCategories from '@/frontend/components/AeroBentoCategories';
+import CustomBundleBuilder from '@/frontend/components/CustomBundleBuilder';
+import WhatsAppChatButton from '@/frontend/components/WhatsAppChatButton';
+import { useCart } from '@/frontend/context/CartContext';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 

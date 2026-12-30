@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
-import { checkRateLimit } from '@/lib/auth';
+import { checkRateLimit } from '@/backend/lib/auth';
 import {
   getClientIp,
   hasNoSqlInjection,
   isPayloadTooLarge,
   verifyEmailAddress,
   claimRequestLock,
-} from '@/lib/security';
-import { createOtpToken, generateNumericOtp } from '@/lib/emailOtp';
-import { withCircuitBreaker } from '@/lib/circuitBreaker';
+} from '@/backend/lib/security';
+import { createOtpToken, generateNumericOtp } from '@/backend/lib/emailOtp';
+import { withCircuitBreaker } from '@/backend/lib/circuitBreaker';
 
 export async function POST(request: Request) {
   try {

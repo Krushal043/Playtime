@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { connectToDatabase } from '@/lib/mongodb';
-import Customer from '@/models/Customer';
-import { checkRateLimit, createCustomerToken, CUSTOMER_COOKIE_NAME } from '@/lib/auth';
-import { getClientIp, hasNoSqlInjection, normalizeIndianPhone } from '@/lib/security';
-import { enqueueBackgroundTask } from '@/lib/queue';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Customer from '@/backend/models/Customer';
+import { checkRateLimit, createCustomerToken, CUSTOMER_COOKIE_NAME } from '@/backend/lib/auth';
+import { getClientIp, hasNoSqlInjection, normalizeIndianPhone } from '@/backend/lib/security';
+import { enqueueBackgroundTask } from '@/backend/lib/queue';
 
 /**
  * POST /api/customers

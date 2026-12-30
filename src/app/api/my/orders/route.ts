@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
-import { connectToDatabase } from '@/lib/mongodb';
-import Order from '@/models/Order';
-import { verifyCustomerRequest } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Order from '@/backend/models/Order';
+import { verifyCustomerRequest } from '@/backend/lib/auth';
 
 /**
  * GET /api/my/orders

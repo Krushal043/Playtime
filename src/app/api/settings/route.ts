@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Setting from '@/models/Setting';
-import { withCircuitBreaker } from '@/lib/circuitBreaker';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Setting from '@/backend/models/Setting';
+import { withCircuitBreaker } from '@/backend/lib/circuitBreaker';
 
 const PUBLIC_CACHE_HEADERS = {
   'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',

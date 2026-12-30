@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import AeroTechnologyGrid from '@/components/AeroTechnologyGrid';
-import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-import { useCart } from '@/context/CartContext';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import AeroTechnologyGrid from '@/frontend/components/AeroTechnologyGrid';
+import WhatsAppChatButton from '@/frontend/components/WhatsAppChatButton';
+import { useCart } from '@/frontend/context/CartContext';
 import {
   ChevronRight,
   CheckCircle2,

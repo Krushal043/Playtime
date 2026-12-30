@@ -2,31 +2,32 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { LAUNCH_PRODUCTS } from '@/data/products';
-import { Product, ProductPack, CategoryType } from '@/types';
-import { useCart } from '@/context/CartContext';
-import { useDebounce } from '@/hooks/useDebounce';
-import { useScrollRestoration } from '@/hooks/useScrollRestoration';
-import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroHeroIsland from '@/components/AeroHeroIsland';
-import AeroSearchCategoryBar from '@/components/AeroSearchCategoryBar';
-import AeroBestsellersRow from '@/components/AeroBestsellersRow';
-import AeroTrustStrip from '@/components/AeroTrustStrip';
-import AeroFooter from '@/components/AeroFooter';
+import { ALL_PRODUCTS } from '@/shared/data/products';
+import { Product, ProductPack, CategoryType } from '@/shared/types';
+import { useCart } from '@/frontend/context/CartContext';
+import { useDebounce } from '@/frontend/hooks/useDebounce';
+import { useScrollRestoration } from '@/frontend/hooks/useScrollRestoration';
+import { fetchWithTimeout } from '@/frontend/lib/fetchWithTimeout';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroHeroIsland from '@/frontend/components/AeroHeroIsland';
+import AeroSearchCategoryBar from '@/frontend/components/AeroSearchCategoryBar';
+import AeroBestsellersRow from '@/frontend/components/AeroBestsellersRow';
+import AeroTrustStrip from '@/frontend/components/AeroTrustStrip';
+import AeroFooter from '@/frontend/components/AeroFooter';
 
-const AeroBentoCategories = dynamic(() => import('@/components/AeroBentoCategories'));
-const AeroTechnologyGrid = dynamic(() => import('@/components/AeroTechnologyGrid'));
-const CustomerReviews = dynamic(() => import('@/components/CustomerReviews'));
-const CustomBundleBuilder = dynamic(() => import('@/components/CustomBundleBuilder'));
-const InfluencerVideoSection = dynamic(() => import('@/components/home/InfluencerVideoSection'));
-const ProductRecommendationCarousel = dynamic(() => import('@/components/ProductRecommendationCarousel'));
+const AeroBentoCategories = dynamic(() => import('@/frontend/components/AeroBentoCategories'));
+const AeroTechnologyGrid = dynamic(() => import('@/frontend/components/AeroTechnologyGrid'));
+const CustomerReviews = dynamic(() => import('@/frontend/components/CustomerReviews'));
+const CustomBundleBuilder = dynamic(() => import('@/frontend/components/CustomBundleBuilder'));
+const InfluencerVideoSection = dynamic(() => import('@/frontend/components/home/InfluencerVideoSection'));
+const ProductRecommendationCarousel = dynamic(() => import('@/frontend/components/ProductRecommendationCarousel'));
 
-const DiscreetBillingPreviewModal = dynamic(() => import('@/components/DiscreetBillingPreviewModal'), { ssr: false });
-const AgeVerificationModal = dynamic(() => import('@/components/AgeVerificationModal'), { ssr: false });
-const IntimacyQuizModal = dynamic(() => import('@/components/IntimacyQuizModal'), { ssr: false });
-const DoctorConsultationDrawer = dynamic(() => import('@/components/DoctorConsultationDrawer'), { ssr: false });
-const ProductQuickView = dynamic(() => import('@/components/ProductQuickView'), { ssr: false });
+const DiscreetBillingPreviewModal = dynamic(() => import('@/frontend/components/DiscreetBillingPreviewModal'), { ssr: false });
+const AgeVerificationModal = dynamic(() => import('@/frontend/components/AgeVerificationModal'), { ssr: false });
+const IntimacyQuizModal = dynamic(() => import('@/frontend/components/IntimacyQuizModal'), { ssr: false });
+const DoctorConsultationDrawer = dynamic(() => import('@/frontend/components/DoctorConsultationDrawer'), { ssr: false });
+const ProductQuickView = dynamic(() => import('@/frontend/components/ProductQuickView'), { ssr: false });
+const WhatsAppChatButton = dynamic(() => import('@/frontend/components/WhatsAppChatButton'), { ssr: false });
 
 export default function Home() {
   const { addToCart, setIsCartOpen } = useCart();
@@ -34,8 +35,8 @@ export default function Home() {
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [isDoctorDrawerOpen, setIsDoctorDrawerOpen] = useState(false);
   
-  // Live products from MongoDB
-  const [products, setProducts] = useState<Product[]>(LAUNCH_PRODUCTS);
+  // Live products from MongoDB (start with 4 fallback products for instant render)
+  const [products, setProducts] = useState<Product[]>(ALL_PRODUCTS.slice(0, 4));
   const [loadingProducts, setLoadingProducts] = useState(true);
   useScrollRestoration('home', !loadingProducts);
 
@@ -52,7 +53,14 @@ export default function Home() {
       .then((res) => res.json())
       .then((data) => {
         if (data.success && Array.isArray(data.products) && data.products.length > 0) {
-          setProducts(data.products);
+          const live: Product[] = data.products;
+          if (live.length < 4) {
+            const existingIds = new Set(live.map((p) => p.id));
+            const extras = ALL_PRODUCTS.filter((p) => !existingIds.has(p.id)).slice(0, 4 - live.length);
+            setProducts([...live, ...extras]);
+          } else {
+            setProducts(live);
+          }
         }
       })
       .catch((err) => console.error('Failed to fetch live products:', err))
@@ -220,6 +228,9 @@ export default function Home() {
           onAddToCart={(p, pack, qty) => handleAddToCart(p, pack, qty)}
         />
       )}
+
+      {/* Floating Bot (Left) + WhatsApp & Instagram (Right) */}
+      <WhatsAppChatButton />
 
     </div>
   );

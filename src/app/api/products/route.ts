@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Product from '@/models/Product';
-import { ALL_PRODUCTS } from '@/data/products';
-import { optimizeCloudinaryUrl } from '@/lib/cloudinary';
-import { withCircuitBreaker } from '@/lib/circuitBreaker';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Product from '@/backend/models/Product';
+import { ALL_PRODUCTS } from '@/shared/data/products';
+import { optimizeCloudinaryUrl } from '@/backend/lib/cloudinary';
+import { withCircuitBreaker } from '@/backend/lib/circuitBreaker';
 
 function normalizeProduct(prod: any) {
   const p = typeof prod.toObject === 'function' ? prod.toObject() : { ...prod };

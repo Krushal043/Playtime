@@ -1,9 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import MobileAutoCarousel from '@/components/MobileAutoCarousel';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import MobileAutoCarousel from '@/frontend/components/MobileAutoCarousel';
 import {
   ShieldCheck,
   EyeOff,

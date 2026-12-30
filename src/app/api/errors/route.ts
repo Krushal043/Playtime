@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import ErrorLog from '@/models/ErrorLog';
-import { checkRateLimit } from '@/lib/auth';
-import { getClientIp, hasNoSqlInjection } from '@/lib/security';
-import { enqueueBackgroundTask } from '@/lib/queue';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import ErrorLog from '@/backend/models/ErrorLog';
+import { checkRateLimit } from '@/backend/lib/auth';
+import { getClientIp, hasNoSqlInjection } from '@/backend/lib/security';
+import { enqueueBackgroundTask } from '@/backend/lib/queue';
 
 export async function POST(request: Request) {
   try {

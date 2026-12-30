@@ -1,5 +1,5 @@
 import React from 'react';
-import { ProductDetailSkeleton } from '@/components/Skeleton';
+import { ProductDetailSkeleton } from '@/frontend/components/Skeleton';
 
 export default function Loading() {
   return <ProductDetailSkeleton />;

@@ -53,8 +53,27 @@ export default function AdminCustomerDetailsPage() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         {loading ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm font-semibold text-slate-500">
-            Loading customer details...
+          <div className="space-y-6">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-2xl skeleton-shimmer shrink-0" />
+                <div className="space-y-2 flex-1">
+                  <div className="h-5 w-48 rounded-lg skeleton-shimmer" />
+                  <div className="h-3.5 w-64 rounded-lg skeleton-shimmer" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div className="h-16 rounded-xl skeleton-shimmer" />
+                <div className="h-16 rounded-xl skeleton-shimmer" />
+                <div className="h-16 rounded-xl skeleton-shimmer" />
+                <div className="h-16 rounded-xl skeleton-shimmer" />
+              </div>
+            </div>
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+              <div className="h-5 w-40 rounded-lg skeleton-shimmer" />
+              <div className="h-14 w-full rounded-xl skeleton-shimmer" />
+              <div className="h-14 w-full rounded-xl skeleton-shimmer" />
+            </div>
           </div>
         ) : error || !customer ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">

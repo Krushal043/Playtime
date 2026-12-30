@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next';
-import { ALL_PRODUCTS } from '@/data/products';
-import { BLOG_POSTS } from '@/data/blogPosts';
-import { connectToDatabase } from '@/lib/mongodb';
-import ProductModel from '@/models/Product';
+import { ALL_PRODUCTS } from '@/shared/data/products';
+import { BLOG_POSTS } from '@/shared/data/blogPosts';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import ProductModel from '@/backend/models/Product';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const rawBase = process.env.NEXT_PUBLIC_SITE_URL || 'https://raftaar.in';

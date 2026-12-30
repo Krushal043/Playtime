@@ -1,5 +1,5 @@
 import React from 'react';
-import { AccountPageSkeleton } from '@/components/Skeleton';
+import { AccountPageSkeleton } from '@/frontend/components/Skeleton';
 
 export default function Loading() {
   return <AccountPageSkeleton />;

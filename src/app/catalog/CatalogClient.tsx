@@ -3,19 +3,25 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ALL_PRODUCTS } from '@/data/products';
-import { Product, ProductPack, CategoryType } from '@/types';
-import { useCart } from '@/context/CartContext';
-import { useDebounce } from '@/hooks/useDebounce';
-import { useScrollRestoration } from '@/hooks/useScrollRestoration';
-import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import ProductQuickView from '@/components/ProductQuickView';
-import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-import { ProductCardSkeleton } from '@/components/Skeleton';
-import ProductBadges from '@/components/ProductBadges';
-import EmptyState from '@/components/common/EmptyState';
+import { ALL_PRODUCTS } from '@/shared/data/products';
+import { Product, ProductPack, CategoryType } from '@/shared/types';
+import { useCart } from '@/frontend/context/CartContext';
+import { useDebounce } from '@/frontend/hooks/useDebounce';
+import { useScrollRestoration } from '@/frontend/hooks/useScrollRestoration';
+import { fetchWithTimeout } from '@/frontend/lib/fetchWithTimeout';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import ExpandingSearchBar from '@/frontend/components/common/ExpandingSearchBar';
+import StoreProductCard from '@/frontend/components/common/StoreProductCard';
+import GlidingTabs from '@/frontend/components/common/GlidingTabs';
+import SquashToggle from '@/frontend/components/common/SquashToggle';
+import LiquidHeart from '@/frontend/components/common/LiquidHeart';
+import { useWishlist } from '@/frontend/context/WishlistContext';
+import ProductQuickView from '@/frontend/components/ProductQuickView';
+import WhatsAppChatButton from '@/frontend/components/WhatsAppChatButton';
+import { ProductCardSkeleton } from '@/frontend/components/Skeleton';
+import ProductBadges, { getProductBadgeFlags } from '@/frontend/components/ProductBadges';
+import EmptyState from '@/frontend/components/common/EmptyState';
 import {
   Search,
   SlidersHorizontal,
@@ -27,6 +33,8 @@ import {
   RotateCcw,
   ChevronRight,
   ChevronDown,
+  ArrowDown,
+  ArrowUpDown,
 } from 'lucide-react';
 
 type PriceRange = 'all' | 'under500' | '500to1000' | 'above1000';
@@ -34,6 +42,7 @@ type SortOption = 'featured' | 'most-viewed' | 'price-asc' | 'price-desc' | 'rat
 
 export default function CatalogClient() {
   const { addToCart, setIsCartOpen } = useCart();
+  const { isWishlisted, toggleWishlist } = useWishlist();
 
   const [products, setProducts] = useState<Product[]>(ALL_PRODUCTS.slice(0, 6));
   const [totalCount, setTotalCount] = useState<number>(ALL_PRODUCTS.length);
@@ -68,6 +77,21 @@ export default function CatalogClient() {
   const toggleSection = (key: string) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [hoveredProductId, setHoveredProductId] = useState<string | null>(null);
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(Boolean(searchQuery));
+  const sortMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!sortMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (sortMenuRef.current && !sortMenuRef.current.contains(e.target as Node)) {
+        setSortMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [sortMenuOpen]);
   const [selectedPackIndexMap, setSelectedPackIndexMap] = useState<Record<string, number>>({});
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
 
@@ -342,15 +366,14 @@ export default function CatalogClient() {
           />
         </button>
         {openSections.availability && (
-          <label className="flex items-center justify-between text-xs font-semibold text-[#111111] cursor-pointer mt-2.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#111111] mt-2.5">
             <span>In Stock Only</span>
-            <input
-              type="checkbox"
+            <SquashToggle
               checked={inStockOnly}
-              onChange={(e) => setInStockOnly(e.target.checked)}
-              className="accent-[#111111] w-4 h-4 rounded"
+              onChange={setInStockOnly}
+              ariaLabel="In Stock Only"
             />
-          </label>
+          </div>
         )}
       </div>
 
@@ -386,7 +409,7 @@ export default function CatalogClient() {
             <span className="font-semibold text-[#111111]">Catalog</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="hidden sm:flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 className="text-lg sm:text-2xl font-bold text-[#111111] tracking-tight">
                 All Formulations
@@ -396,65 +419,187 @@ export default function CatalogClient() {
               </p>
             </div>
 
-            {/* Search & Sort Bar */}
-            <div className="flex items-center gap-2.5 w-full sm:w-auto">
-              <div className="relative flex-1 sm:w-64">
-                <Search className="w-3.5 h-3.5 text-[#8E8980] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search products..."
-                  className="w-full pl-9 pr-3 py-2 rounded-full border border-[#D5CFC4] bg-[#F8F7F4] focus:bg-white text-xs text-[#111111] focus:outline-none focus:border-[#111111]"
-                />
-              </div>
+            {/* Desktop/Tablet Search & Sort Bar */}
+            <div className="hidden sm:flex flex-wrap items-center justify-end gap-2.5 w-auto">
+              <ExpandingSearchBar
+                value={searchQuery}
+                onChange={setSearchQuery}
+                placeholder="Search products..."
+                ariaLabel="Search products"
+                variant="light"
+                expandedWidthClass="w-64"
+              />
 
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="px-3.5 py-2 rounded-full border border-[#D5CFC4] bg-white text-xs font-semibold text-[#111111] focus:outline-none cursor-pointer"
-                aria-label="Sort products"
-              >
-                <option value="featured">Sort: Featured</option>
-                <option value="most-viewed">Most Viewed</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
-              </select>
+              <div ref={sortMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setSortMenuOpen((prev) => !prev)}
+                  aria-label="Sort products"
+                  aria-expanded={sortMenuOpen}
+                  className="h-9 px-4 rounded-full border border-[#D5CFC4] hover:border-[#111111] bg-white text-xs font-semibold text-[#111111] flex items-center gap-2 cursor-pointer transition-colors shadow-2xs whitespace-nowrap"
+                >
+                  <span>
+                    {sortBy === 'featured'
+                      ? 'Sort: Featured'
+                      : sortBy === 'most-viewed'
+                      ? 'Most Viewed'
+                      : sortBy === 'price-asc'
+                      ? 'Price: Low to High'
+                      : sortBy === 'price-desc'
+                      ? 'Price: High to Low'
+                      : 'Top Rated'}
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[#5C5954] transition-transform duration-200 ${
+                      sortMenuOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <div
+                  className={`origin-top-right absolute right-0 top-11 w-48 rounded-2xl bg-white border border-[#E6E2DA] shadow-xl shadow-black/10 py-1.5 z-30 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    sortMenuOpen
+                      ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+                      : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'
+                  }`}
+                >
+                  {(
+                    [
+                      { value: 'featured', label: 'Sort: Featured' },
+                      { value: 'most-viewed', label: 'Most Viewed' },
+                      { value: 'price-asc', label: 'Price: Low to High' },
+                      { value: 'price-desc', label: 'Price: High to Low' },
+                      { value: 'rating', label: 'Top Rated' },
+                    ] as { value: SortOption; label: string }[]
+                  ).map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => {
+                        setSortBy(opt.value);
+                        setSortMenuOpen(false);
+                      }}
+                      className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                        sortBy === opt.value
+                          ? 'bg-[#F8F7F4] text-[#111111] font-bold'
+                          : 'text-[#5C5954] hover:bg-[#F8F7F4] hover:text-[#111111]'
+                      }`}
+                    >
+                      <span>{opt.label}</span>
+                      {sortBy === opt.value && <Check className="w-3.5 h-3.5 text-[#C81E25]" />}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Mobile Quick Category Pills + Filter Drawer Trigger */}
-          <div className="flex lg:hidden items-center gap-2 mt-4 overflow-x-auto scrollbar-none pb-1">
-            <button
-              type="button"
-              onClick={() => setMobileFiltersOpen(true)}
-              className="shrink-0 px-3.5 py-2 rounded-full bg-[#111111] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
-            </button>
+          {/* Mobile Single-Row Compact Toolbar: Filters Icon + Category + Search Icon + Sort Icon */}
+          <div className="flex lg:hidden items-center justify-between gap-2 mt-2 sm:mt-4">
+            <div className="flex items-center gap-2 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(true)}
+                aria-label="Open filters"
+                className="relative w-9 h-9 sm:w-auto sm:px-3.5 shrink-0 rounded-full bg-[#111111] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">
+                  Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+                </span>
+                {activeFilterCount > 0 && (
+                  <span className="sm:hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C81E25] text-white text-[9px] font-bold flex items-center justify-center">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
 
-            {categories.map((cat) => {
-              const active =
-                cat.id === 'all'
-                  ? selectedCategories.length === 0
-                  : selectedCategories.includes(cat.id);
-              return (
+              {!mobileSearchOpen && (
+                <GlidingTabs
+                  items={categories.map((cat) => ({
+                    id: cat.id,
+                    label: cat.label,
+                  }))}
+                  activeId={
+                    selectedCategories.length === 1
+                      ? selectedCategories[0]
+                      : 'all'
+                  }
+                  onChange={(id) => {
+                    if (id === 'all') {
+                      setSelectedCategories([]);
+                    } else {
+                      setSelectedCategories([id as CategoryType]);
+                    }
+                  }}
+                  className="flex-nowrap gap-1 bg-[#EFECE6]/90 border border-[#E2DDD3] p-1 rounded-full overflow-x-auto scrollbar-none"
+                  buttonClassName="px-3.5 py-1.5 text-xs font-semibold rounded-full"
+                />
+              )}
+            </div>
+
+            <div className="flex sm:hidden items-center gap-1.5 shrink-0">
+              <ExpandingSearchBar
+                value={searchQuery}
+                onChange={setSearchQuery}
+                onExpandChange={setMobileSearchOpen}
+                placeholder="Search products..."
+                ariaLabel="Search products"
+                variant="light"
+                expandedWidthClass="w-[calc(100vw-8.5rem)]"
+              />
+
+              <div className="relative">
                 <button
-                  key={cat.id}
                   type="button"
-                  onClick={() => toggleCategory(cat.id)}
-                  className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[#C81E25] text-white border-[#C81E25]'
-                      : 'bg-white text-[#5C5954] border-[#E6E2DA]'
+                  onClick={() => setSortMenuOpen((prev) => !prev)}
+                  aria-label="Sort products"
+                  aria-expanded={sortMenuOpen}
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer transition-colors shadow-2xs ${
+                    sortBy !== 'featured'
+                      ? 'bg-[#111111] border-[#111111] text-white'
+                      : 'bg-white border-[#D5CFC4] text-[#111111]'
                   }`}
                 >
-                  {cat.label}
+                  <ArrowUpDown className="w-3.5 h-3.5" />
                 </button>
-              );
-            })}
+
+                <div
+                  className={`origin-top-right absolute right-0 top-11 w-44 rounded-2xl bg-white border border-[#E6E2DA] shadow-xl shadow-black/10 py-1.5 z-40 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    sortMenuOpen
+                      ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+                      : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'
+                  }`}
+                >
+                  {(
+                    [
+                      { value: 'featured', label: 'Featured' },
+                      { value: 'most-viewed', label: 'Most Viewed' },
+                      { value: 'price-asc', label: 'Price: Low to High' },
+                      { value: 'price-desc', label: 'Price: High to Low' },
+                      { value: 'rating', label: 'Top Rated' },
+                    ] as { value: SortOption; label: string }[]
+                  ).map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => {
+                        setSortBy(opt.value);
+                        setSortMenuOpen(false);
+                      }}
+                      className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                        sortBy === opt.value
+                          ? 'bg-[#F8F7F4] text-[#111111] font-bold'
+                          : 'text-[#5C5954] hover:bg-[#F8F7F4] hover:text-[#111111]'
+                      }`}
+                    >
+                      <span>{opt.label}</span>
+                      {sortBy === opt.value && <Check className="w-3.5 h-3.5 text-[#C81E25]" />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -504,143 +649,17 @@ export default function CatalogClient() {
               />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-                {products.map((product) => {
-                  const packs =
-                    product.packs && product.packs.length > 0
-                      ? product.packs
-                      : [
-                          {
-                            packSize: 1,
-                            label: 'Single Pack',
-                            price: product.basePrice || 499,
-                            originalPrice:
-                              product.originalPrice || Math.round((product.basePrice || 499) * 1.4),
-                            discount: 'Special Deal',
-                          },
-                        ];
-                  const currentPackIdx = selectedPackIndexMap[product.id] ?? 0;
-                  const pack = packs[currentPackIdx] || packs[0];
-                  const isAdded = addedIds[product.id];
-
-                  return (
-                    <div
-                      key={product.id}
-                      className="group rounded-2xl bg-white border border-[#E6E2DA] hover:border-[#D5CFC4] p-4 flex flex-col justify-between transition-all"
-                    >
-                      <div>
-                        <div className="flex items-start justify-between gap-2 mb-3 min-h-[26px]">
-                          <ProductBadges product={product} pack={pack} />
-                          <div className="flex items-center gap-1 text-xs font-semibold text-[#111111] shrink-0">
-                            <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                            <span>{product.rating}</span>
-                          </div>
-                        </div>
-
-                        <div className="relative aspect-square w-full rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] overflow-hidden">
-                          <Link href={`/products/${product.id}`} className="relative w-full h-full block">
-                            {product.coverVideo && product.videoUrl ? (
-                              <video
-                                src={product.videoUrl}
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <Image
-                                src={product.image}
-                                alt={product.name}
-                                fill
-                                sizes="(max-width: 640px) 92vw, (max-width: 1280px) 45vw, 300px"
-                                className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
-                              />
-                            )}
-                          </Link>
-
-                          <button
-                            type="button"
-                            onClick={() => setQuickViewProduct(product)}
-                            className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 border border-[#E6E2DA] text-[#111111] flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer hover:bg-[#111111] hover:text-white"
-                            title="Quick View"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-
-                        <div className="mt-3.5">
-                          <Link href={`/products/${product.id}`}>
-                            <h2 className="text-sm font-bold text-[#111111] group-hover:text-[#C81E25] transition-colors line-clamp-1">
-                              {product.name}
-                            </h2>
-                          </Link>
-                          <p className="text-xs text-[#5C5954] line-clamp-1 mt-0.5">
-                            {product.tagline}
-                          </p>
-
-                          {packs.length > 1 && (
-                            <div className="flex flex-wrap items-center gap-1.5 mt-3">
-                              {packs.map((p, pIdx) => (
-                                <button
-                                  key={p.packSize}
-                                  type="button"
-                                  onClick={() =>
-                                    setSelectedPackIndexMap((prev) => ({
-                                      ...prev,
-                                      [product.id]: pIdx,
-                                    }))
-                                  }
-                                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
-                                    currentPackIdx === pIdx
-                                      ? 'bg-[#111111] text-white'
-                                      : 'bg-[#F1EFEA] text-[#5C5954] hover:text-[#111111]'
-                                  }`}
-                                >
-                                  {p.packSize}x
-                                </button>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-[#E6E2DA] flex items-center justify-between gap-2">
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-base font-bold text-[#111111]">
-                            ₹{pack.price.toLocaleString('en-IN')}
-                          </span>
-                          {pack.originalPrice > pack.price && (
-                            <span className="text-xs text-[#8E8980] line-through">
-                              ₹{pack.originalPrice.toLocaleString('en-IN')}
-                            </span>
-                          )}
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => handleAdd(product, pack, 1)}
-                          className={`py-2 px-4 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                            isAdded
-                              ? 'bg-[#1F5E43] text-white'
-                              : 'bg-[#111111] hover:bg-[#C81E25] text-white'
-                          }`}
-                        >
-                          {isAdded ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              <span>Added</span>
-                            </>
-                          ) : (
-                            <>
-                              <ShoppingBag className="w-3.5 h-3.5" />
-                              <span>Add</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+                {products.map((product) => (
+                  <StoreProductCard
+                    key={product.id}
+                    product={product}
+                    onAddToCart={(p, chosenPack) => handleAdd(p, chosenPack, 1)}
+                    onQuickView={setQuickViewProduct}
+                    imageAspectClass="aspect-[1/0.92] sm:aspect-square"
+                    className="max-w-[310px] mx-auto w-full sm:max-w-none"
+                    imageSizes="(max-width: 640px) 92vw, (max-width: 1280px) 45vw, 300px"
+                  />
+                ))}
               </div>
             )}
 

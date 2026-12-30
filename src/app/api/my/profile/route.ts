@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Customer from '@/models/Customer';
-import { verifyCustomerRequest } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Customer from '@/backend/models/Customer';
+import { verifyCustomerRequest } from '@/backend/lib/auth';
 
 /**
  * GET /api/my/profile

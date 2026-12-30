@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
 import mongoose from 'mongoose';
 import { notFound } from 'next/navigation';
-import { getProductById, ALL_PRODUCTS } from '@/data/products';
-import { connectToDatabase } from '@/lib/mongodb';
-import ProductModel from '@/models/Product';
-import { Product } from '@/types';
+import { getProductById, ALL_PRODUCTS } from '@/shared/data/products';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import ProductModel from '@/backend/models/Product';
+import { Product } from '@/shared/types';
 import ProductDetailsClient from './ProductDetailsClient';
 
 interface Props {

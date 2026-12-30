@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Review from '@/models/Review';
-import { checkRateLimit } from '@/lib/auth';
-import { getClientIp, hasNoSqlInjection, claimRequestLock } from '@/lib/security';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Review from '@/backend/models/Review';
+import { checkRateLimit } from '@/backend/lib/auth';
+import { getClientIp, hasNoSqlInjection, claimRequestLock } from '@/backend/lib/security';
 
 export async function GET(request: Request) {
   try {

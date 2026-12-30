@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import AeroTrustStrip from '@/components/AeroTrustStrip';
-import DiscreetBillingPreviewModal from '@/components/DiscreetBillingPreviewModal';
-import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-import { useCart } from '@/context/CartContext';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import AeroTrustStrip from '@/frontend/components/AeroTrustStrip';
+import DiscreetBillingPreviewModal from '@/frontend/components/DiscreetBillingPreviewModal';
+import WhatsAppChatButton from '@/frontend/components/WhatsAppChatButton';
+import { useCart } from '@/frontend/context/CartContext';
 import { ChevronRight, EyeOff, Lock, Truck, ShieldCheck, ExternalLink, ArrowRight } from 'lucide-react';
 
 export default function DiscretionPage() {

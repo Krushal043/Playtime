@@ -5,7 +5,7 @@ import {
   TechnologyGridSkeleton,
   ReviewsSkeleton,
   FooterSkeleton,
-} from '@/components/Skeleton';
+} from '@/frontend/components/Skeleton';
 
 export default function Loading() {
   return (

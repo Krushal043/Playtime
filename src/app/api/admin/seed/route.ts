@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import Product from '@/models/Product';
-import Order from '@/models/Order';
-import Coupon from '@/models/Coupon';
-import Setting from '@/models/Setting';
-import VideoReel from '@/models/VideoReel';
-import { ALL_PRODUCTS } from '@/data/products';
-import { INFLUENCER_VIDEOS } from '@/data/influencerVideos';
-import { DEFAULT_NAV_MENUS, DEFAULT_FOOTER_CONFIG } from '@/types/cms';
-import { verifyAdminRequest } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Product from '@/backend/models/Product';
+import Order from '@/backend/models/Order';
+import Coupon from '@/backend/models/Coupon';
+import Setting from '@/backend/models/Setting';
+import VideoReel from '@/backend/models/VideoReel';
+import { ALL_PRODUCTS } from '@/shared/data/products';
+import { INFLUENCER_VIDEOS } from '@/shared/data/influencerVideos';
+import { DEFAULT_NAV_MENUS, DEFAULT_FOOTER_CONFIG } from '@/shared/types/cms';
+import { verifyAdminRequest } from '@/backend/lib/auth';
 
 export async function POST(request: Request) {
   try {

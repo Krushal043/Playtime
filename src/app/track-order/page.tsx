@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import { fetchWithTimeout } from '@/frontend/lib/fetchWithTimeout';
 import { Package, Truck, CheckCircle2, Search, ShieldCheck } from 'lucide-react';
 
 const STEPS = [

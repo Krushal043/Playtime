@@ -17,14 +17,16 @@ import {
   TrendingUp,
   Stethoscope
 } from 'lucide-react';
-import { BLOG_POSTS, BlogPost } from '@/data/blogPosts';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import AgeVerificationModal from '@/components/AgeVerificationModal';
-import DoctorConsultationDrawer from '@/components/DoctorConsultationDrawer';
-import CartDrawer from '@/components/CartDrawer';
-import WhatsAppChatButton from '@/components/WhatsAppChatButton';
-import MobileAutoCarousel from '@/components/MobileAutoCarousel';
+import { BLOG_POSTS, BlogPost } from '@/shared/data/blogPosts';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import ExpandingSearchBar from '@/frontend/components/common/ExpandingSearchBar';
+import GlidingTabs from '@/frontend/components/common/GlidingTabs';
+import AgeVerificationModal from '@/frontend/components/AgeVerificationModal';
+import DoctorConsultationDrawer from '@/frontend/components/DoctorConsultationDrawer';
+import CartDrawer from '@/frontend/components/CartDrawer';
+import WhatsAppChatButton from '@/frontend/components/WhatsAppChatButton';
+import MobileAutoCarousel from '@/frontend/components/MobileAutoCarousel';
 
 export default function BlogHubPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -113,35 +115,28 @@ export default function BlogHubPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
           
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-            {categories.map((cat) => {
-              const isActive = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-95 ${
-                    isActive
-                      ? 'bg-[#0A0A0A] text-white shadow-xs'
-                      : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200/80 hover:text-[#0A0A0A] shadow-2xs'
-                  }`}
-                >
-                  {cat === 'All' ? 'All Articles' : cat}
-                </button>
-              );
-            })}
+          <div className="overflow-visible sm:overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+            <GlidingTabs
+              items={categories.map((cat) => ({
+                id: cat,
+                label: cat === 'All' ? 'All Articles' : cat,
+              }))}
+              activeId={selectedCategory}
+              onChange={(cat) => setSelectedCategory(cat)}
+              className="inline-flex gap-1.5 bg-[#EFECE6]/90 border border-[#E2DDD3] p-1.5 rounded-full shadow-[inset_0_1px_2px_rgba(17,17,17,0.05)]"
+              buttonClassName="px-5 py-2 text-xs sm:text-[13px] font-semibold rounded-full"
+            />
           </div>
 
           {/* Search Bar */}
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
+          <div className="flex items-center justify-end w-full md:w-auto">
+            <ExpandingSearchBar
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={setSearchQuery}
               placeholder="Search clinical topics..."
-              className="w-full bg-white border border-slate-200/90 rounded-full pl-9 pr-4 py-2 text-xs font-medium text-[#0A0A0A] placeholder-slate-400 focus:outline-none focus:border-[#EB1B23] focus:ring-2 focus:ring-[#EB1B23]/20 shadow-2xs transition-all"
+              ariaLabel="Search clinical topics"
+              variant="light"
+              expandedWidthClass="w-[calc(100vw-2.5rem)] sm:w-72"
             />
           </div>
         </div>

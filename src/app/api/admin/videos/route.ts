@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/mongodb';
-import VideoReel from '@/models/VideoReel';
-import { INFLUENCER_VIDEOS } from '@/data/influencerVideos';
-import { verifyAdminRequest } from '@/lib/auth';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import VideoReel from '@/backend/models/VideoReel';
+import { INFLUENCER_VIDEOS } from '@/shared/data/influencerVideos';
+import { verifyAdminRequest } from '@/backend/lib/auth';
 
 export async function GET(request: Request) {
   try {

@@ -4,12 +4,13 @@ import React, { Suspense } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useAuth } from '@/context/AuthContext';
-import { Order } from '@/types';
-import AeroNavbar from '@/components/AeroNavbar';
-import AeroFooter from '@/components/AeroFooter';
-import { OrderSuccessSkeleton } from '@/components/Skeleton';
-import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { useAuth } from '@/frontend/context/AuthContext';
+import { Order } from '@/shared/types';
+import { useToast } from '@/frontend/context/ToastContext';
+import AeroNavbar from '@/frontend/components/AeroNavbar';
+import AeroFooter from '@/frontend/components/AeroFooter';
+import { OrderSuccessSkeleton } from '@/frontend/components/Skeleton';
+import { fetchWithTimeout } from '@/frontend/lib/fetchWithTimeout';
 import {
   CheckCircle2,
   Package,
@@ -91,9 +92,127 @@ function OrderSuccessContent() {
   }, [orderId, localOrder, token]);
 
   const order: Order | undefined = localOrder || dbOrder;
+  const { showToast } = useToast();
+  const autoDownloadedRef = React.useRef(false);
 
-  const handlePrint = () => {
-    window.print();
+  const downloadInvoice = React.useCallback((targetOrder: Order) => {
+    const safe = (v: unknown) =>
+      String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const rowsHtml = targetOrder.items
+      .map(
+        (item) => `
+          <tr>
+            <td style="padding:10px 8px;border-bottom:1px solid #e6e2da;">
+              <strong>${safe(item.productName)}</strong><br/>
+              <span style="color:#5c5954;font-size:12px;">${safe(item.packLabel)}</span>
+            </td>
+            <td style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:center;">${item.quantity}</td>
+            <td style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:right;">₹${(item.price * item.quantity).toLocaleString('en-IN')}</td>
+          </tr>`
+      )
+      .join('');
+
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice ${safe(targetOrder.id)}</title>
+</head>
+<body style="font-family:system-ui,-apple-system,sans-serif;background:#f8f7f4;color:#111;padding:24px;margin:0;">
+  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #e6e2da;border-radius:16px;padding:28px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e6e2da;padding-bottom:16px;margin-bottom:20px;">
+      <div>
+        <h1 style="margin:0;font-size:20px;">PT Logistics — Discreet Invoice</h1>
+        <p style="margin:4px 0 0;font-size:12px;color:#5c5954;">Confidential Lifestyle Goods Receipt</p>
+      </div>
+      <div style="text-align:right;font-size:12px;">
+        <div><strong>Order ID:</strong> ${safe(targetOrder.id)}</div>
+        <div><strong>Date:</strong> ${new Date(targetOrder.createdAt || Date.now()).toLocaleDateString('en-IN')}</div>
+        <div><strong>Status:</strong> ${safe(targetOrder.status)}</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:20px;font-size:12px;">
+      <div>
+        <div style="color:#5c5954;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Billed &amp; Shipped To</div>
+        <div><strong>${safe(targetOrder.shippingAddress.fullName)}</strong></div>
+        <div>${safe(targetOrder.shippingAddress.addressLine1)}</div>
+        <div>${safe(targetOrder.shippingAddress.city)}, ${safe(targetOrder.shippingAddress.state)} - ${safe(targetOrder.shippingAddress.pincode)}</div>
+        <div>Phone: ${safe(targetOrder.shippingAddress.phone)}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="color:#5c5954;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Payment</div>
+        <div>Method: <strong>${safe(targetOrder.paymentMethod)}</strong></div>
+        <div>Status: <strong>${safe(targetOrder.paymentStatus)}</strong></div>
+        <div>Billing Name: ${safe(targetOrder.billingDescriptor || 'PT Logistics')}</div>
+      </div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">
+      <thead>
+        <tr style="background:#f8f7f4;text-align:left;">
+          <th style="padding:10px 8px;border-bottom:1px solid #e6e2da;">Item</th>
+          <th style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:center;">Qty</th>
+          <th style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:right;">Amount</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+
+    <div style="max-width:260px;margin-left:auto;font-size:13px;">
+      <div style="display:flex;justify-content:space-between;padding:4px 0;">
+        <span style="color:#5c5954;">Subtotal</span>
+        <span>₹${(targetOrder.subtotal || 0).toLocaleString('en-IN')}</span>
+      </div>
+      ${targetOrder.discount > 0 ? `<div style="display:flex;justify-content:space-between;padding:4px 0;color:#1f5e43;"><span>Discount</span><span>-₹${targetOrder.discount.toLocaleString('en-IN')}</span></div>` : ''}
+      <div style="display:flex;justify-content:space-between;padding:4px 0;">
+        <span style="color:#5c5954;">Discreet Shipping</span>
+        <span>${targetOrder.shippingFee === 0 ? 'FREE' : `₹${targetOrder.shippingFee}`}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0 0;margin-top:6px;border-top:1px solid #e6e2da;font-size:15px;font-weight:800;">
+        <span>Total</span>
+        <span>₹${(targetOrder.totalAmount || 0).toLocaleString('en-IN')}</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Raftaar-Invoice-${targetOrder.id}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, []);
+
+  React.useEffect(() => {
+    if (!order || accessDenied || autoDownloadedRef.current) return;
+    const storageKey = `raftaar_invoice_dl_${order.id}`;
+    if (typeof window !== 'undefined' && sessionStorage.getItem(storageKey)) {
+      autoDownloadedRef.current = true;
+      return;
+    }
+    autoDownloadedRef.current = true;
+    const timer = setTimeout(() => {
+      downloadInvoice(order);
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem(storageKey, '1');
+      }
+      showToast(`Invoice for ${order.id} downloaded`, 'success');
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [order, accessDenied, downloadInvoice, showToast]);
+
+  const handleDownloadInvoice = () => {
+    if (order) downloadInvoice(order);
   };
 
   if (accessDenied) {
@@ -345,11 +464,11 @@ function OrderSuccessContent() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
           <button
             type="button"
-            onClick={handlePrint}
+            onClick={handleDownloadInvoice}
             className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/80 hover:bg-white border border-slate-300/80 text-[#0A0A0A] text-xs font-black flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg transition-all"
           >
             <Download className="w-4 h-4 text-slate-500" />
-            <span>Download Invoice (PDF)</span>
+            <span>Download Invoice</span>
           </button>
 
           <Link

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { checkRateLimit } from '@/lib/auth';
-import { getClientIp, hasNoSqlInjection, isPayloadTooLarge } from '@/lib/security';
-import { createEmailVerifiedToken, verifyOtpToken } from '@/lib/emailOtp';
+import { checkRateLimit } from '@/backend/lib/auth';
+import { getClientIp, hasNoSqlInjection, isPayloadTooLarge } from '@/backend/lib/security';
+import { createEmailVerifiedToken, verifyOtpToken } from '@/backend/lib/emailOtp';
 
 export async function POST(request: Request) {
   try {

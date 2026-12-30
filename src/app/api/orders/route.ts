@@ -1,18 +1,18 @@
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
-import { connectToDatabase } from '@/lib/mongodb';
-import Order from '@/models/Order';
-import Product from '@/models/Product';
-import Coupon from '@/models/Coupon';
-import Setting from '@/models/Setting';
-import AbandonedCart from '@/models/AbandonedCart';
-import { ALL_PRODUCTS } from '@/data/products';
+import { connectToDatabase } from '@/backend/lib/mongodb';
+import Order from '@/backend/models/Order';
+import Product from '@/backend/models/Product';
+import Coupon from '@/backend/models/Coupon';
+import Setting from '@/backend/models/Setting';
+import AbandonedCart from '@/backend/models/AbandonedCart';
+import { ALL_PRODUCTS } from '@/shared/data/products';
 import {
   verifyAdminRequest,
   checkRateLimit,
   createOrderAccessToken,
   verifyOrderAccessToken,
-} from '@/lib/auth';
+} from '@/backend/lib/auth';
 import {
   getClientIp,
   hasNoSqlInjection,
@@ -22,10 +22,10 @@ import {
   normalizeIndianPhone,
   verifyEmailAddress,
   verifyTurnstileToken,
-} from '@/lib/security';
-import { verifyEmailVerifiedToken } from '@/lib/emailOtp';
-import { enqueueBackgroundTask } from '@/lib/queue';
-import { withCircuitBreaker } from '@/lib/circuitBreaker';
+} from '@/backend/lib/security';
+import { verifyEmailVerifiedToken } from '@/backend/lib/emailOtp';
+import { enqueueBackgroundTask } from '@/backend/lib/queue';
+import { withCircuitBreaker } from '@/backend/lib/circuitBreaker';
 
 /**
  * Helper to mask phone numbers for public/unauthenticated views
