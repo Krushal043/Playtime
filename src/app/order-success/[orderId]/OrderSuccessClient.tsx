@@ -95,103 +95,323 @@ function OrderSuccessContent() {
   const { showToast } = useToast();
   const autoDownloadedRef = React.useRef(false);
 
-  const downloadInvoice = React.useCallback((targetOrder: Order) => {
-    const safe = (v: unknown) =>
-      String(v ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-
-    const rowsHtml = targetOrder.items
-      .map(
-        (item) => `
-          <tr>
-            <td style="padding:10px 8px;border-bottom:1px solid #e6e2da;">
-              <strong>${safe(item.productName)}</strong><br/>
-              <span style="color:#5c5954;font-size:12px;">${safe(item.packLabel)}</span>
-            </td>
-            <td style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:center;">${item.quantity}</td>
-            <td style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:right;">₹${(item.price * item.quantity).toLocaleString('en-IN')}</td>
-          </tr>`
-      )
-      .join('');
-
-    const html = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>Invoice ${safe(targetOrder.id)}</title>
-</head>
-<body style="font-family:system-ui,-apple-system,sans-serif;background:#f8f7f4;color:#111;padding:24px;margin:0;">
-  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #e6e2da;border-radius:16px;padding:28px;">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e6e2da;padding-bottom:16px;margin-bottom:20px;">
-      <div>
-        <h1 style="margin:0;font-size:20px;">PT Logistics — Discreet Invoice</h1>
-        <p style="margin:4px 0 0;font-size:12px;color:#5c5954;">Confidential Lifestyle Goods Receipt</p>
-      </div>
-      <div style="text-align:right;font-size:12px;">
-        <div><strong>Order ID:</strong> ${safe(targetOrder.id)}</div>
-        <div><strong>Date:</strong> ${new Date(targetOrder.createdAt || Date.now()).toLocaleDateString('en-IN')}</div>
-        <div><strong>Status:</strong> ${safe(targetOrder.status)}</div>
-      </div>
-    </div>
-
-    <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:20px;font-size:12px;">
-      <div>
-        <div style="color:#5c5954;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Billed &amp; Shipped To</div>
-        <div><strong>${safe(targetOrder.shippingAddress.fullName)}</strong></div>
-        <div>${safe(targetOrder.shippingAddress.addressLine1)}</div>
-        <div>${safe(targetOrder.shippingAddress.city)}, ${safe(targetOrder.shippingAddress.state)} - ${safe(targetOrder.shippingAddress.pincode)}</div>
-        <div>Phone: ${safe(targetOrder.shippingAddress.phone)}</div>
-      </div>
-      <div style="text-align:right;">
-        <div style="color:#5c5954;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Payment</div>
-        <div>Method: <strong>${safe(targetOrder.paymentMethod)}</strong></div>
-        <div>Status: <strong>${safe(targetOrder.paymentStatus)}</strong></div>
-        <div>Billing Name: ${safe(targetOrder.billingDescriptor || 'PT Logistics')}</div>
-      </div>
-    </div>
-
-    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">
-      <thead>
-        <tr style="background:#f8f7f4;text-align:left;">
-          <th style="padding:10px 8px;border-bottom:1px solid #e6e2da;">Item</th>
-          <th style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:center;">Qty</th>
-          <th style="padding:10px 8px;border-bottom:1px solid #e6e2da;text-align:right;">Amount</th>
-        </tr>
-      </thead>
-      <tbody>${rowsHtml}</tbody>
-    </table>
-
-    <div style="max-width:260px;margin-left:auto;font-size:13px;">
-      <div style="display:flex;justify-content:space-between;padding:4px 0;">
-        <span style="color:#5c5954;">Subtotal</span>
-        <span>₹${(targetOrder.subtotal || 0).toLocaleString('en-IN')}</span>
-      </div>
-      ${targetOrder.discount > 0 ? `<div style="display:flex;justify-content:space-between;padding:4px 0;color:#1f5e43;"><span>Discount</span><span>-₹${targetOrder.discount.toLocaleString('en-IN')}</span></div>` : ''}
-      <div style="display:flex;justify-content:space-between;padding:4px 0;">
-        <span style="color:#5c5954;">Discreet Shipping</span>
-        <span>${targetOrder.shippingFee === 0 ? 'FREE' : `₹${targetOrder.shippingFee}`}</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;padding:8px 0 0;margin-top:6px;border-top:1px solid #e6e2da;font-size:15px;font-weight:800;">
-        <span>Total</span>
-        <span>₹${(targetOrder.totalAmount || 0).toLocaleString('en-IN')}</span>
-      </div>
-    </div>
-  </div>
-</body>
-</html>`;
-
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Raftaar-Invoice-${targetOrder.id}.html`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+  const loadLogoPngDataUrl = React.useCallback((): Promise<string | null> => {
+    return new Promise((resolve) => {
+      if (typeof window === 'undefined') {
+        resolve(null);
+        return;
+      }
+      const img = new window.Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 614;
+          canvas.height = 200;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(null);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/png'));
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = '/logo.svg';
+    });
   }, []);
+
+  const downloadInvoice = React.useCallback(async (targetOrder: Order) => {
+    const siteUrl = 'https://raftaargroup.in';
+    const [{ jsPDF }, QRCode, logoDataUrl] = await Promise.all([
+      import('jspdf'),
+      import('qrcode'),
+      loadLogoPngDataUrl(),
+    ]);
+    const qrDataUrl = await QRCode.toDataURL(siteUrl, {
+      width: 240,
+      margin: 1,
+      color: {
+        dark: '#111111',
+        light: '#FFFFFF',
+      },
+    });
+
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 40;
+    const contentWidth = pageWidth - margin * 2;
+    const formatRs = (amount: number) => `Rs. ${(amount || 0).toLocaleString('en-IN')}`;
+    const orderDate = new Date(targetOrder.createdAt || Date.now()).toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+
+    // Top brand accent strip
+    doc.setFillColor(200, 30, 37);
+    doc.rect(0, 0, pageWidth, 6, 'F');
+
+    let y = 34;
+
+    // Left: Raftaar Logo + Seller Info
+    if (logoDataUrl) {
+      doc.addImage(logoDataUrl, 'PNG', margin, y, 118, 38);
+    } else {
+      doc.setFillColor(17, 17, 17);
+      doc.roundedRect(margin, y, 118, 34, 8, 8, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(255, 255, 255);
+      doc.text('RAFTAAR', margin + 59, y + 22, { align: 'center' });
+    }
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(17, 17, 17);
+    doc.text('PT Logistics (Discreet Fulfillment Partner)', margin, y + 54);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(92, 89, 84);
+    doc.text('Confidential Lifestyle & Wellness Goods  |  support@raftaar.club', margin, y + 67);
+
+    // Right: Invoice Title & Metadata
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(20);
+    doc.setTextColor(17, 17, 17);
+    doc.text('INVOICE', pageWidth - margin, y + 18, { align: 'right' });
+
+    const isPaid = targetOrder.paymentStatus === 'Paid';
+    doc.setFillColor(isPaid ? 232 : 254, isPaid ? 245 : 243, isPaid ? 238 : 199);
+    doc.roundedRect(pageWidth - margin - 68, y + 25, 68, 16, 4, 4, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(isPaid ? 31 : 180, isPaid ? 122 : 83, isPaid ? 76 : 9);
+    doc.text(isPaid ? 'PAID' : 'COD', pageWidth - margin - 34, y + 36, { align: 'center' });
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(92, 89, 84);
+    doc.text(`Invoice No: INV-${targetOrder.id}`, pageWidth - margin, y + 54, { align: 'right' });
+    doc.text(`Order ID: ${targetOrder.id}   |   Date: ${orderDate}`, pageWidth - margin, y + 67, { align: 'right' });
+
+    y += 84;
+    doc.setDrawColor(230, 226, 218);
+    doc.setLineWidth(1);
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 18;
+
+    // Two-column info card
+    const addrText = targetOrder.shippingAddress.addressLine1 || '';
+    const addrLines = doc.splitTextToSize(addrText, 220);
+    const cardHeight = Math.max(96, 62 + addrLines.length * 12);
+
+    doc.setFillColor(248, 247, 244);
+    doc.setDrawColor(230, 226, 218);
+    doc.roundedRect(margin, y, contentWidth, cardHeight, 8, 8, 'FD');
+
+    const colLeft = margin + 16;
+    const colRight = margin + contentWidth / 2 + 12;
+    let cardY = y + 18;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(200, 30, 37);
+    doc.text('BILLED & SHIPPED TO', colLeft, cardY);
+    doc.text('ORDER & DISPATCH DETAILS', colRight, cardY);
+
+    cardY += 15;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(17, 17, 17);
+    doc.text(targetOrder.shippingAddress.fullName || 'Valued Customer', colLeft, cardY);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(17, 17, 17);
+    doc.text(`Payment Method: ${targetOrder.paymentMethod}`, colRight, cardY);
+
+    cardY += 14;
+    doc.setFontSize(9);
+    doc.setTextColor(70, 67, 63);
+    doc.text(addrLines, colLeft, cardY);
+    doc.text(`Billing Descriptor: ${targetOrder.billingDescriptor || 'PT Logistics'}`, colRight, cardY);
+
+    const cityLineY = cardY + addrLines.length * 12;
+    doc.text(
+      `${targetOrder.shippingAddress.city || ''}, ${targetOrder.shippingAddress.state || ''} - ${targetOrder.shippingAddress.pincode || ''}`,
+      colLeft,
+      cityLineY
+    );
+    doc.text(`Tracking ID: ${targetOrder.trackingNumber || 'Assigned at dispatch'}`, colRight, cardY + 14);
+    doc.text(`Phone: ${targetOrder.shippingAddress.phone || ''}`, colLeft, cityLineY + 13);
+    doc.text('Packaging: 100% Unmarked Plain Box', colRight, cardY + 28);
+
+    y += cardHeight + 22;
+
+    // Table Header
+    doc.setFillColor(17, 17, 17);
+    doc.roundedRect(margin, y, contentWidth, 26, 5, 5, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(255, 255, 255);
+    doc.text('#', margin + 12, y + 16);
+    doc.text('ITEM DESCRIPTION', margin + 34, y + 16);
+    doc.text('UNIT PRICE', pageWidth - margin - 145, y + 16, { align: 'right' });
+    doc.text('QTY', pageWidth - margin - 92, y + 16, { align: 'center' });
+    doc.text('TOTAL', pageWidth - margin - 12, y + 16, { align: 'right' });
+
+    y += 26;
+
+    // Table Rows
+    targetOrder.items.forEach((item, index) => {
+      if (y > pageHeight - 190) {
+        doc.addPage();
+        y = 44;
+      }
+      const nameLines = doc.splitTextToSize(item.productName || '', contentWidth - 250);
+      const rowHeight = Math.max(36, nameLines.length * 12 + 22);
+
+      if (index % 2 === 1) {
+        doc.setFillColor(250, 249, 246);
+        doc.rect(margin, y, contentWidth, rowHeight, 'F');
+      }
+
+      const rowTextY = y + 16;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(92, 89, 84);
+      doc.text(String(index + 1), margin + 12, rowTextY);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(17, 17, 17);
+      doc.text(nameLines, margin + 34, rowTextY);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(92, 89, 84);
+      doc.text(item.packLabel || '', margin + 34, rowTextY + nameLines.length * 12);
+
+      doc.setFontSize(9);
+      doc.setTextColor(17, 17, 17);
+      doc.text(formatRs(item.price), pageWidth - margin - 145, rowTextY, { align: 'right' });
+      doc.text(String(item.quantity), pageWidth - margin - 92, rowTextY, { align: 'center' });
+
+      doc.setFont('helvetica', 'bold');
+      doc.text(formatRs(item.price * item.quantity), pageWidth - margin - 12, rowTextY, { align: 'right' });
+
+      y += rowHeight;
+      doc.setDrawColor(230, 226, 218);
+      doc.line(margin, y, pageWidth - margin, y);
+    });
+
+    y += 22;
+
+    // Bottom section: Discreet Guarantee + Website QR (Left) & Totals Box (Right)
+    const totalsWidth = 220;
+    const totalsX = pageWidth - margin - totalsWidth;
+    const noteWidth = contentWidth - totalsWidth - 20;
+
+    doc.setFillColor(244, 249, 246);
+    doc.setDrawColor(209, 231, 221);
+    doc.roundedRect(margin, y, noteWidth, 64, 8, 8, 'FD');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(31, 122, 76);
+    doc.text('100% DISCREET DISPATCH GUARANTEE', margin + 12, y + 17);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(60, 75, 68);
+    const guaranteeLines = doc.splitTextToSize(
+      'Your parcel ships in a plain unmarked brown box with zero product names or Raftaar branding on the outside. Bank statement shows PT Logistics.',
+      noteWidth - 24
+    );
+    doc.text(guaranteeLines, margin + 12, y + 30);
+
+    // Website QR Code Box below Discreet Guarantee
+    const qrBoxY = y + 74;
+    doc.setFillColor(248, 247, 244);
+    doc.setDrawColor(230, 226, 218);
+    doc.roundedRect(margin, qrBoxY, noteWidth, 68, 8, 8, 'FD');
+    if (qrDataUrl) {
+      doc.addImage(qrDataUrl, 'PNG', margin + 10, qrBoxY + 8, 52, 52);
+    }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(17, 17, 17);
+    doc.text('SCAN TO VISIT RAFTAAR', margin + 72, qrBoxY + 23);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(92, 89, 84);
+    doc.text(siteUrl.replace(/^https?:\/\//, ''), margin + 72, qrBoxY + 36);
+    const qrHintLines = doc.splitTextToSize(
+      'Track your parcel, reorder discreetly & explore formulations.',
+      noteWidth - 84
+    );
+    doc.text(qrHintLines, margin + 72, qrBoxY + 48);
+
+    let sumY = y + 14;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.setTextColor(92, 89, 84);
+    doc.text('Subtotal', totalsX, sumY);
+    doc.setTextColor(17, 17, 17);
+    doc.text(formatRs(targetOrder.subtotal || 0), pageWidth - margin - 8, sumY, { align: 'right' });
+
+    if ((targetOrder.discount || 0) > 0) {
+      sumY += 18;
+      doc.setTextColor(31, 122, 76);
+      doc.text(
+        targetOrder.couponCode ? `Discount (${targetOrder.couponCode})` : 'Discount & Savings',
+        totalsX,
+        sumY
+      );
+      doc.text(`-${formatRs(targetOrder.discount)}`, pageWidth - margin - 8, sumY, { align: 'right' });
+    }
+
+    sumY += 18;
+    doc.setTextColor(92, 89, 84);
+    doc.text('Discreet Shipping', totalsX, sumY);
+    doc.setTextColor(17, 17, 17);
+    doc.text(
+      targetOrder.shippingFee === 0 ? 'FREE' : formatRs(targetOrder.shippingFee),
+      pageWidth - margin - 8,
+      sumY,
+      { align: 'right' }
+    );
+
+    sumY += 14;
+    doc.setFillColor(17, 17, 17);
+    doc.roundedRect(totalsX - 8, sumY, totalsWidth + 8, 30, 6, 6, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(255, 255, 255);
+    doc.text('TOTAL PAID', totalsX + 2, sumY + 19);
+    doc.text(formatRs(targetOrder.totalAmount || 0), pageWidth - margin - 8, sumY + 19, {
+      align: 'right',
+    });
+
+    // Footer
+    const footerY = pageHeight - 46;
+    doc.setDrawColor(230, 226, 218);
+    doc.line(margin, footerY - 14, pageWidth - margin, footerY - 14);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(130, 126, 120);
+    doc.text(
+      'This is a computer-generated invoice and does not require a physical signature.',
+      margin,
+      footerY
+    );
+    doc.text('Thank you for trusting Raftaar.', pageWidth - margin, footerY, { align: 'right' });
+
+    doc.save(`Raftaar-Invoice-${targetOrder.id}.pdf`);
+  }, [loadLogoPngDataUrl]);
 
   React.useEffect(() => {
     if (!order || accessDenied || autoDownloadedRef.current) return;
@@ -200,19 +420,25 @@ function OrderSuccessContent() {
       autoDownloadedRef.current = true;
       return;
     }
-    autoDownloadedRef.current = true;
     const timer = setTimeout(() => {
-      downloadInvoice(order);
+      if (autoDownloadedRef.current) return;
+      autoDownloadedRef.current = true;
       if (typeof window !== 'undefined') {
         sessionStorage.setItem(storageKey, '1');
       }
-      showToast(`Invoice for ${order.id} downloaded`, 'success');
+      void downloadInvoice(order)
+        .then(() => {
+          showToast(`Invoice PDF for ${order.id} downloaded`, 'success');
+        })
+        .catch(() => {
+          autoDownloadedRef.current = false;
+        });
     }, 600);
     return () => clearTimeout(timer);
   }, [order, accessDenied, downloadInvoice, showToast]);
 
   const handleDownloadInvoice = () => {
-    if (order) downloadInvoice(order);
+    if (order) void downloadInvoice(order);
   };
 
   if (accessDenied) {

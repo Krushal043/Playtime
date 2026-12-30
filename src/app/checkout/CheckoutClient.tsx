@@ -26,7 +26,10 @@ import {
   Banknote,
   MapPin,
   Tag,
-  Zap
+  Zap,
+  AlertTriangle,
+  RotateCcw,
+  CheckCircle2
 } from 'lucide-react';
 
 export default function CheckoutClient() {
@@ -75,6 +78,8 @@ export default function CheckoutClient() {
   const [honeypot, setHoneypot] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [orderError, setOrderError] = useState<string | null>(null);
+  const [isOrderRedirecting, setIsOrderRedirecting] = useState(false);
+  const [paymentFailed, setPaymentFailed] = useState<{ title: string; message: string } | null>(null);
   const [contactEmail, setContactEmail] = useState(user?.email || '');
   const [otpInput, setOtpInput] = useState('');
   const [otpToken, setOtpToken] = useState('');
@@ -310,6 +315,7 @@ export default function CheckoutClient() {
   const handlePlaceOrder = async () => {
     setIsSubmitting(true);
     setOrderError(null);
+    setPaymentFailed(null);
 
     const shippingAddress = getEffectiveAddress();
     const orderId = `PT-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -406,7 +412,12 @@ export default function CheckoutClient() {
 
       const data = await res.json();
       if (!res.ok || data?.success === false) {
-        setOrderError(data?.message || 'Unable to place order. Please check your details.');
+        const errMsg = data?.message || 'Unable to complete your payment. Please check your details and try again.';
+        setOrderError(errMsg);
+        setPaymentFailed({
+          title: paymentMethod === 'COD' ? 'Order Could Not Be Placed' : 'Payment Failed',
+          message: errMsg,
+        });
         setIsSubmitting(false);
         return;
       }
@@ -414,20 +425,43 @@ export default function CheckoutClient() {
       const confirmedOrderId = data.orderId || orderId;
       const tokenQuery = data.accessToken ? `?token=${encodeURIComponent(data.accessToken)}` : '';
 
+      setIsOrderRedirecting(true);
       addOrder(newOrder);
       clearCart();
       setIsSubmitting(false);
       router.push(`/order-success/${confirmedOrderId}${tokenQuery}`);
     } catch (err) {
-      console.error('Order API error, continuing with local confirmation:', err);
-      addOrder(newOrder);
-      clearCart();
+      console.error('Order API error:', err);
+      const errMsg = 'We could not reach the payment server in time. Your bag is safe — please retry or switch to Cash on Delivery.';
+      setOrderError(errMsg);
+      setPaymentFailed({
+        title: paymentMethod === 'COD' ? 'Connection Timeout' : 'Payment Could Not Be Verified',
+        message: errMsg,
+      });
       setIsSubmitting(false);
-      router.push(`/order-success/${orderId}`);
     }
   };
 
   if (cart.length === 0) {
+    if (isOrderRedirecting) {
+      return (
+        <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
+          <AeroNavbar />
+          <div className="flex-1 max-w-md mx-auto px-4 py-20 text-center space-y-6 flex items-center justify-center">
+            <div className="rounded-2xl p-8 sm:p-10 bg-white border border-[#E6E2DA] shadow-sm space-y-4 w-full">
+              <div className="w-14 h-14 rounded-2xl bg-[#1F7A4C]/10 text-[#1F7A4C] flex items-center justify-center mx-auto">
+                <CheckCircle2 className="w-7 h-7 animate-pulse" />
+              </div>
+              <h2 className="text-2xl font-bold text-[#111111]">Order Confirmed</h2>
+              <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+                Preparing your order summary &amp; discreet dispatch details...
+              </p>
+            </div>
+          </div>
+          <AeroFooter />
+        </div>
+      );
+    }
     return (
       <div className="min-h-screen bg-[#F8F7F4] text-[#111111] flex flex-col selection:bg-[#C81E25]/15 selection:text-[#111111]">
         <AeroNavbar />
@@ -1301,6 +1335,62 @@ export default function CheckoutClient() {
                     >
                       {isSubmitting ? 'Retrying...' : 'Try Again'}
                     </button>
+                  </div>
+                )}
+
+                {paymentFailed && (
+                  <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+                    <div className="w-full max-w-md rounded-2xl bg-white border border-[#E6E2DA] shadow-2xl p-6 sm:p-7 space-y-5 animate-in fade-in zoom-in-95 duration-200">
+                      <div className="flex flex-col items-center text-center space-y-3">
+                        <div className="w-14 h-14 rounded-2xl bg-[#C81E25]/10 text-[#C81E25] flex items-center justify-center">
+                          <AlertTriangle className="w-7 h-7" />
+                        </div>
+                        <h3 className="text-xl font-bold text-[#111111]">{paymentFailed.title}</h3>
+                        <p className="text-xs sm:text-sm text-[#5C5954] leading-relaxed">
+                          {paymentFailed.message}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl bg-[#F8F7F4] border border-[#E6E2DA] p-3.5 text-[11px] text-[#5C5954] leading-relaxed">
+                        Your bag and delivery address are saved. No order was placed — if any amount was debited, it will be auto-refunded within 3–5 business days.
+                      </div>
+
+                      <div className="space-y-2.5">
+                        <button
+                          type="button"
+                          disabled={isSubmitting}
+                          onClick={handlePlaceOrder}
+                          className="w-full py-3 rounded-full bg-[#C81E25] hover:bg-[#A6161C] text-white text-xs font-bold tracking-wide transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                        >
+                          <RotateCcw className="w-4 h-4" />
+                          {isSubmitting ? 'Retrying...' : 'Retry Payment'}
+                        </button>
+
+                        {paymentMethod !== 'COD' && (
+                          <button
+                            type="button"
+                            disabled={isSubmitting}
+                            onClick={() => {
+                              setPaymentMethod('COD');
+                              setPaymentFailed(null);
+                              setOrderError(null);
+                            }}
+                            className="w-full py-3 rounded-full bg-[#111111] hover:bg-[#2A2825] text-white text-xs font-bold tracking-wide transition-colors cursor-pointer disabled:opacity-50"
+                          >
+                            Switch to Cash on Delivery (COD)
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          disabled={isSubmitting}
+                          onClick={() => setPaymentFailed(null)}
+                          className="w-full py-2.5 rounded-full border border-[#E6E2DA] hover:bg-[#F8F7F4] text-[#111111] text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          Choose Another Payment Method
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
 
